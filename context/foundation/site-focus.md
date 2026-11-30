@@ -8,8 +8,8 @@ przegląd własnych decyzji tego samego dnia (p. 11).
 
 ## 1. Cel i odbiorca
 
-- **Cel zawodowy (12 mies.):** rola full-stack (Laravel + Vue) w firmie produktowej, z backendem
-  jako najmocniejszą stroną.
+- **Cel zawodowy (12 mies.):** rola backend developera (PHP / Laravel) w firmie produktowej.
+  Frontend (Vue) jest umiejętnością uzupełniającą, nie częścią tytułu (2026-11-30).
   Nie rola „AI engineer”. AI jest sposobem pracy, nie tożsamością.
 - **Odbiorca 1 (15 sekund):** rekruter. Szuka: rola, lata, stack, obecny pracodawca,
   CV, kontakt. Obsługuje go hero i panel „W skrócie”. Język tych dwóch elementów jest
@@ -21,7 +21,7 @@ przegląd własnych decyzji tego samego dnia (p. 11).
 
 ## 2. Teza strony (jedno zdanie)
 
-> Full-stack developer PHP/Laravel + Vue z 4 latami w produkcyjnym produkcie (PanelAlpha,
+> Backend developer PHP/Laravel z 4 latami w produkcyjnym produkcie (PanelAlpha,
 > ModulesGarden). Kod pisze z agentami AI w udokumentowanym procesie, który ma publiczne,
 > weryfikowalne dowody.
 
@@ -61,10 +61,10 @@ projekty poboczne (pisane z agentami, pokazują proces, nie talent do kodowania)
 | Prerender | Tak, osobna zmiana. Treść jest statycznym JSON-em, więc prerender po buildzie jest tani i odblokowuje sens JSON-LD, sitemapy i `llms.txt`. |
 | Baza prac | Od `development`. Z `design/hero-variants` przenosimy wybrane elementy (p. 6). |
 | Redesign | Nie. Zostaje dark / mono / czerwony akcent. Wyróżniają autentyczne artefakty, nie layout. |
-| Rola (2026-11-25) | Full-stack, spójnie z LinkedInem (24.11) i GitHubem: Sebastian odpowiada też za frontend PanelAlpha (migracja na Vue 3 + TypeScript, panel Single Server Edition). |
+| Rola (2026-11-30, rewizja) | ~~Full-stack, spójnie z LinkedInem (24.11).~~ Backend Developer (PHP / Laravel): tak Sebastian się widzi; frontend umie, ale nie jest jego najmocniejszą stroną. Frontend zostaje jako fakt (migracja PanelAlpha na Vue 3 + TypeScript, „Frontend uzupełniający” w umiejętnościach). Tytuł stanowiska w karcie PanelAlpha („Full-stack Developer”) zostaje, bo to nazwa stanowiska z LinkedIna. Test: `positioning.spec.ts`. |
 | Zgoda na migrację (2026-11-25) | Zgoda ModulesGarden na opis migracji jest. |
 | PanelAlpha Engine (2026-11-25, rewizja) | Nadal bez osobnej karty i bez linku do commitów, ale blok open source w karcie PanelAlpha linkuje do repo Engine i Single Server Edition. |
-| Formuła „Laravel + Vue” (2026-11-25) | Tylko w trzech miejscach: etykieta hero, wiersz „Rola” w „W skrócie” i metadane. Gdzie indziej: „backend w Laravelu, interfejs w Vue”. |
+| Formuła „Laravel + Vue” (2026-11-25) | ~~Tylko w trzech miejscach: etykieta hero, wiersz „Rola” w „W skrócie” i metadane.~~ 2026-11-30: nigdzie. W tych miejscach „Backend Developer (PHP / Laravel)”. |
 | `/cv` (2026-11-25) | Nadal ukryte. |
 | Własne produkty na home (2026-11-25) | Trzy teasery (Skarbnik, Root Keeper, Menu Maker), bo wszystkie trzy działają na produkcji. Siatka trzykolumnowa od `lg`, niżej jedna kolumna. |
 | ModulesGarden i PanelAlpha (2026-11-25) | Dwa projekty tego samego pracodawcy, jak dwa stanowiska na LinkedInie: ModulesGarden (moduły WHMCS, 07–11.2022), potem PanelAlpha. Karta PanelAlpha bez „ModulesGarden /”, JSON-LD `worksFor` = PanelAlpha (jak `company` na GitHubie). |
@@ -240,3 +240,10 @@ Każda zmiana cytuje ten dokument w `change.md`.
   Design zamiast Cursora; trzy własne produkty na produkcji (Menu Maker z linkiem live,
   dużą kartą na `/projects` i trzecim teaserem na home); Nawigator dnia w siatce projektów; formuła „Laravel + Vue” tylko w etykiecie hero, wierszu „Rola”
   i metadanych; zgoda ModulesGarden na opis migracji jest; `/cv` nadal ukryte.
+- **2026-11-30, zmiana `feat/backend-role`.** Powrót do roli backend z odniesieniem do PHP
+  (decyzja Sebastiana: czuje się backend developerem, frontend jest umiejętnością uzupełniającą).
+  Zmieniono: etykieta hero, wiersz „Rola”, metadane i OG (także `og-image.png`), opis `/cv`,
+  stopka, „O mnie”, opisy umiejętności i pierwsza usługa we „Współpracy” wracają do backendu.
+  Zostają fakty z `update-v1`: hosting projektów z Gita, migracja frontendu PanelAlpha na Vue 3
+  (jako praca uzupełniająca), trzy produkty, Claude Design. Tytuł stanowiska w karcie PanelAlpha
+  bez zmian. LinkedIn nadal mówi „Full-stack”; spójność wymaga zmiany po stronie profilu.

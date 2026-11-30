@@ -25,4 +25,27 @@ describe.each(Object.keys(dictionaries))('positioning (%s)', (locale) => {
       expect(content.meta.description).toContain(term)
     }
   })
+
+  // 2026-11-30: Sebastian presents himself as a PHP backend developer; frontend is a supporting
+  // skill. The PanelAlpha job title in the experience card stays as it is on LinkedIn.
+  it('presents the role as a PHP backend developer', () => {
+    expect(content.hero.label).toMatch(/^Backend Developer \/ PHP/)
+    const role = content.summary.items[0]!
+    expect(role.value).toMatch(/^Backend Developer \(PHP/)
+    for (const description of [content.meta.description, content.routes.home.description]) {
+      expect(description).toMatch(/^Backend Developer \(PHP/)
+    }
+  })
+
+  it('does not call the role full-stack outside the PanelAlpha job title', () => {
+    const { featured, ...rest } = content.projects
+    const { context, ...featuredRest } = featured
+    const { role: _jobTitle, ...contextRest } = context
+    const copy = JSON.stringify({
+      ...content,
+      projects: { ...rest, featured: { ...featuredRest, context: contextRest } },
+    })
+    expect(copy).not.toMatch(/full[- ]?stack/i)
+    expect(copy).not.toContain('Laravel + Vue')
+  })
 })
