@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "Sebastian Kostecki — Laravel + Vue developer: hosting panels, WHMCS, PowerDNS",
-    "description": "Full-stack Laravel + Vue developer: hosting control panel integrations (cPanel, Plesk, DirectAdmin), WHMCS and PowerDNS, hosting projects from Git. PanelAlpha and my own products.",
+    "title": "Sebastian Kostecki — PHP & Laravel backend: hosting panels, WHMCS, PowerDNS",
+    "description": "Backend Developer (PHP / Laravel): hosting control panel integrations (cPanel, Plesk, DirectAdmin), WHMCS and PowerDNS, hosting projects from Git. PanelAlpha and my own products.",
     "lang": "en"
   },
   "routes": {
     "home": {
-      "title": "Sebastian Kostecki — Laravel + Vue developer: hosting panels, WHMCS, PowerDNS",
-      "description": "Full-stack Laravel + Vue developer: hosting control panel integrations (cPanel, Plesk, DirectAdmin), WHMCS and PowerDNS, hosting projects from Git. PanelAlpha and my own products."
+      "title": "Sebastian Kostecki — PHP & Laravel backend: hosting panels, WHMCS, PowerDNS",
+      "description": "Backend Developer (PHP / Laravel): hosting control panel integrations (cPanel, Plesk, DirectAdmin), WHMCS and PowerDNS, hosting projects from Git. PanelAlpha and my own products."
     },
     "projects": {
       "title": "Projects — Sebastian Kostecki",
@@ -19,7 +19,7 @@
     },
     "contact": {
       "title": "Contact — Sebastian Kostecki",
-      "description": "Interested in working together or chatting about Laravel and Vue? Reach out on LinkedIn, GitHub or by e-mail."
+      "description": "Interested in working together or chatting about PHP and Laravel backends? Reach out on LinkedIn, GitHub or by e-mail."
     },
     "notFound": {
       "title": "Not found — kostecki.dev",
@@ -27,7 +27,7 @@
     },
     "cv": {
       "title": "CV — Sebastian Kostecki",
-      "description": "CV of Sebastian Kostecki, Full-stack Developer (Laravel + Vue): experience, products of his own and stack. Print and PDF ready."
+      "description": "CV of Sebastian Kostecki, Backend Developer (PHP / Laravel): experience, products of his own and stack. Print and PDF ready."
     }
   },
   "ui": {
@@ -50,7 +50,7 @@
     "notFoundTitle": "Page not found",
     "notFoundBody": "The page you're looking for doesn't exist or has been moved.",
     "brandName": "kostecki.dev",
-    "footerTagline": "Full-stack developer — APIs, integrations and interfaces in Laravel and Vue.",
+    "footerTagline": "PHP & Laravel backend developer — APIs, integrations and infrastructure automation.",
     "footerStack": "Laravel · PHP · Docker",
     "siteSource": "Source",
     "featuredProjectLabel": "Personal project in production",
@@ -81,11 +81,11 @@
     }
   ],
   "hero": {
-    "label": "Full-stack Developer / PHP · Laravel · Vue",
+    "label": "Backend Developer / PHP · Laravel",
     "name": "Sebastian Kostecki",
-    "valueProp": "Laravel and Vue applications",
+    "valueProp": "PHP and Laravel backends",
     "valuePropAccent": "that run in production.",
-    "subtitle": "Hosting control panel integrations, WHMCS modules, features from the data model to the Vue interface. I write code with AI agents, in a process with tests and review that leaves public evidence.",
+    "subtitle": "Hosting control panel integrations, WHMCS modules, features from the data model to logic running for customers. I write code with AI agents, in a process with tests and review that leaves public evidence.",
     "ctaPrimary": {
       "label": "Let's talk",
       "href": "/contact"
@@ -96,7 +96,7 @@
     "items": [
       {
         "label": "Role",
-        "value": "Full-stack Developer (PHP / Laravel + Vue), PanelAlpha"
+        "value": "Backend Developer (PHP / Laravel), PanelAlpha"
       },
       {
         "label": "Experience",
@@ -137,8 +137,8 @@
     "index": "01 / About",
     "title": "Who I am",
     "paragraphs": [
-      "For {years:modulesGarden} I've been building applications in PHP and Laravel, with interfaces in Vue. I work on PanelAlpha, a platform for hosting projects on your own servers, from WordPress to any app from Git. I'm closest to hosting control panel integrations (cPanel, Plesk, DirectAdmin), and I also contribute to the open-source PanelAlpha Engine. I've always wanted to program and build things of my own: I like technology and solving problems.",
-      "I like owning a feature from the backend layer through to the Vue interface; lately I've been migrating the PanelAlpha frontend to Vue 3 and TypeScript. In working with others I value directness. I take responsibility for a task and see it through to the end; I work on a live product, so I care about code that actually works for customers.",
+      "For {years:modulesGarden} I've been building PHP backends, mostly in Laravel. I work on PanelAlpha, a platform for hosting projects on your own servers, from WordPress to any app from Git. I'm closest to hosting control panel integrations (cPanel, Plesk, DirectAdmin), and I also contribute to the open-source PanelAlpha Engine. I've always wanted to program and build things of my own: I like technology and solving problems.",
+      "I like owning a feature from the data model through to working business logic. When needed, I do frontend work too: lately I've been migrating the PanelAlpha interface to Vue 3 and TypeScript. In working with others I value directness. I take responsibility for a task and see it through to the end; I work on a live product, so I care about code that actually works for customers.",
       "After hours I build three products of my own that run in production, Domowy Skarbnik, Root Keeper and Menu Maker, on my own VPS behind Traefik. I keep learning to work with AI: I read, test tools and take part in courses (10xDevs among them). I write code with AI agents in a process with tests and review — I'm the one accountable for what reaches production.",
       "I live in Lublin. Outside of code — family, walks and the mountains, working outdoors, and a good book."
     ]
@@ -253,9 +253,9 @@
   "skills": {
     "index": "03 / Skills",
     "title": "Skills & Tools",
-    "subtitle": "The stack I use to build and maintain production applications: a Laravel backend and a Vue frontend — plus supporting competencies from commercial work.",
+    "subtitle": "The stack I use to build and maintain production backends — plus supporting competencies from commercial work.",
     "coreTitle": "Core stack",
-    "coreDescription": "The stack I use to build and maintain production applications: a Laravel backend and a Vue frontend.",
+    "coreDescription": "The stack I use to build and maintain production backends — and frontend when a feature requires it.",
     "competenciesLabel": "Competencies",
     "core": [
       {
@@ -297,7 +297,7 @@
       {
         "name": "Vue.js",
         "icon": "simple-icons:vuedotjs",
-        "level": "Product interfaces",
+        "level": "Feature frontends",
         "usedIn": "PanelAlpha, Domowy Skarbnik, this site"
       }
     ],
@@ -330,8 +330,8 @@
         "tags": ["WHMCS", "Stripe"]
       },
       {
-        "name": "Frontend (Vue 3 + TypeScript)",
-        "description": "I build and migrate interfaces in Vue 3 and TypeScript, including features that span the backend.",
+        "name": "Supporting frontend",
+        "description": "I implement UI work in Vue 3 and TypeScript when a feature spans both backend and frontend changes.",
         "tags": [
           "Vue.js",
           "React",
@@ -571,9 +571,9 @@
     "subtitle": "After hours, I take on projects in two areas.",
     "services": [
       {
-        "title": "Backend and interface for your product",
-        "scope": "From the data model through the Vue interface to deployment.",
-        "outcome": "You get an application that runs in production, with tests in CI, documented decisions and a repeatable deploy."
+        "title": "Laravel backend for your product",
+        "scope": "From the data model to deployment.",
+        "outcome": "You get a backend that runs in production, with tests in CI, documented decisions and a repeatable deploy."
       },
       {
         "title": "AI agents in your team's workflow",
@@ -589,7 +589,7 @@
   "contact": {
     "index": "04 / Contact",
     "title": "Let's talk",
-    "subtitle": "Interested in working together or chatting about Laravel and Vue? Get in touch — I usually reply within a day.",
+    "subtitle": "Interested in working together or chatting about PHP and Laravel backends? Get in touch — I usually reply within a day.",
     "methods": [
       {
         "type": "linkedin",
@@ -614,7 +614,7 @@
   "footer": {
     "servicesTitle": "Specialization",
     "services": [
-      "Production apps: Laravel backend, Vue interface",
+      "Production PHP backends (Laravel)",
       "APIs, external integrations, and project hosting"
     ],
     "mediaTitle": "Profiles",

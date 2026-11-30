@@ -44,13 +44,8 @@ describe.each(Object.keys(dictionaries))('LinkedIn consistency (%s)', (locale) =
   const content = dictionaries[locale]!
   const serialized = JSON.stringify(content)
 
-  it('has no Cursor and no backend developer role', () => {
+  it('has no Cursor', () => {
     expect(serialized).not.toContain('Cursor')
-    expect(serialized).not.toMatch(/backend developer/i)
-  })
-
-  it('presents the role as Full-stack Developer', () => {
-    expect(content.hero.label.startsWith('Full-stack Developer')).toBe(true)
   })
 
   it('does not repeat the PanelAlpha duration and does not say B2B in the summary', () => {
