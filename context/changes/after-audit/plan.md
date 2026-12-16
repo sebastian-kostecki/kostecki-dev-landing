@@ -1061,15 +1061,15 @@ E2E w Playwright, na zbudowanym `dist/`, przy 1440 i 375 px:
 
 #### Automated
 
-- [ ] 1.1 Testy jednostkowe przechodzą: `pnpm test`
-- [ ] 1.2 Type-check i lint przechodzą: `pnpm type-check && pnpm lint`
-- [ ] 1.3 Build przechodzi: `pnpm build`
-- [ ] 1.4 Test startowy E2E przechodzi na desktop i mobile: `pnpm test:e2e`
+- [x] 1.1 Testy jednostkowe przechodzą: `pnpm test`
+- [x] 1.2 Type-check i lint przechodzą: `pnpm type-check && pnpm lint`
+- [x] 1.3 Build przechodzi: `pnpm build`
+- [x] 1.4 Test startowy E2E przechodzi na desktop i mobile: `pnpm test:e2e`
 
 #### Manual
 
-- [ ] 1.5 `site-focus.md` po rewizji nie zawiera sprzecznych decyzji (rola, zdjęcie, tokeny)
-- [ ] 1.6 Workflow CI na PR pokazuje krok E2E i jest zielony
+- [x] 1.5 `site-focus.md` po rewizji nie zawiera sprzecznych decyzji (rola, zdjęcie, tokeny)
+- [x] 1.6 Workflow CI na PR pokazuje krok E2E i jest zielony
 
 ### Phase 2: Rola, daty i fakty dla rekrutera
 

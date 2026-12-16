@@ -1,7 +1,7 @@
 ---
 change_id: after-audit
 title: Poprawki po audycie wizualnym kostecki.dev
-status: planned
+status: implementing
 created: 2026-12-04
 updated: 2026-12-16
 archived_at: null

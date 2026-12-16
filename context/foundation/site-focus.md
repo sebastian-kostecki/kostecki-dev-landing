@@ -55,31 +55,46 @@ projekty poboczne (pisane z agentami, pokazują proces, nie talent do kodowania)
 | Własne projekty na home | Teasery: nazwa, stack, jedno zdanie „co udowadnia” bez liczb. Pełne karty tylko na `/projects`. |
 | PanelAlpha Engine | Nie jest osobną kartą. To punkt w zakresie pracy przy PanelAlpha, bez osobnego linku do commitów. |
 | Liczby z PanelAlpha | Żadnych. Tylko zakres odpowiedzialności. |
-| Zdjęcie | Tak, w sekcji „O mnie”, duotone w stylu strony. |
+| Zdjęcie | ~~Tak, w sekcji „O mnie”, duotone w stylu strony.~~ 2026-12-04: zdjęcie w karcie „W skrócie” przy hero (twarz od pierwszego ekranu); duotone z czerwoną nakładką zostaje. Sekcja „O mnie” bez zdjęcia. |
 | Pisanie / blog | Nie teraz. Żadnej sekcji „notes” bez pierwszego tekstu. |
 | Źródło strony | Link „Źródło” w stopce do publicznego repo landing. Najtańszy autentyczny artefakt. |
 | Prerender | Tak, osobna zmiana. Treść jest statycznym JSON-em, więc prerender po buildzie jest tani i odblokowuje sens JSON-LD, sitemapy i `llms.txt`. |
 | Baza prac | Od `development`. Z `design/hero-variants` przenosimy wybrane elementy (p. 6). |
 | Redesign | Nie. Zostaje dark / mono / czerwony akcent. Wyróżniają autentyczne artefakty, nie layout. |
-| Rola (2026-11-30, rewizja) | ~~Full-stack, spójnie z LinkedInem (24.11).~~ Backend Developer (PHP / Laravel): tak Sebastian się widzi; frontend umie, ale nie jest jego najmocniejszą stroną. Frontend zostaje jako fakt (migracja PanelAlpha na Vue 3 + TypeScript, „Frontend uzupełniający” w umiejętnościach). Tytuł stanowiska w karcie PanelAlpha („Full-stack Developer”) zostaje, bo to nazwa stanowiska z LinkedIna. Test: `positioning.spec.ts`. |
+| Rola (2026-11-30, rewizja) | ~~Full-stack, spójnie z LinkedInem (24.11).~~ Backend Developer (PHP / Laravel): tak Sebastian się widzi; frontend umie, ale nie jest jego najmocniejszą stroną. Frontend zostaje jako fakt (migracja PanelAlpha na Vue 3 + TypeScript, „Frontend uzupełniający” w umiejętnościach). Tytuł stanowiska w karcie PanelAlpha („Full-stack Developer”) zostaje, bo to nazwa stanowiska z LinkedIna (2026-12-04: do czasu wpisania nazwy z umowy, faza 2 `after-audit`). Test: `positioning.spec.ts`. |
 | Zgoda na migrację (2026-11-25) | Zgoda ModulesGarden na opis migracji jest. |
 | PanelAlpha Engine (2026-11-25, rewizja) | Nadal bez osobnej karty i bez linku do commitów, ale blok open source w karcie PanelAlpha linkuje do repo Engine i Single Server Edition. |
 | Formuła „Laravel + Vue” (2026-11-25) | ~~Tylko w trzech miejscach: etykieta hero, wiersz „Rola” w „W skrócie” i metadane.~~ 2026-11-30: nigdzie. W tych miejscach „Backend Developer (PHP / Laravel)”. |
 | `/cv` (2026-11-25) | Nadal ukryte. |
 | Własne produkty na home (2026-11-25) | Trzy teasery (Skarbnik, Root Keeper, Menu Maker), bo wszystkie trzy działają na produkcji. Siatka trzykolumnowa od `lg`, niżej jedna kolumna. |
 | ModulesGarden i PanelAlpha (2026-11-25) | Dwa projekty tego samego pracodawcy, jak dwa stanowiska na LinkedInie: ModulesGarden (moduły WHMCS, 07–11.2022), potem PanelAlpha. Karta PanelAlpha bez „ModulesGarden /”, JSON-LD `worksFor` = PanelAlpha (jak `company` na GitHubie). |
+| Główny odbiorca (2026-12-04, audyt wizualny) | Rekruter. Klient dostaje krótką furtkę do kontaktu (jedno zdanie „Współpracy” i lista „co warto podać” na `/contact`), nie osobną sekcję sprzedażową. |
+| Rola i hasło (2026-12-04, potwierdzone 2026-12-16) | „Backend Developer (PHP / Laravel)” z hasłem „backends that run in production”. Audyt z 4.12 proponował „PHP / Laravel Developer”; Sebastian zostaje przy „Backend Developer” (decyzja z 16.12), więc potwierdza się decyzję z 2026-11-30. Etykieta hero: „Backend Developer / PHP · Laravel”. |
+| Znak (2026-12-04) | Monogram SK (ścieżki SVG, bez nawiasów) w headerze, stopce, favicon i obrazie OG. Zastępuje `</>` i specyfikację z chevronami (`docs/superpowers/specs/2026-05-31-brand-mark-design.md`, nigdy niewdrożoną). |
+| Sekcja AI (2026-12-04) | Skrócona: studium przypadku, licznik archiwum, cztery kroki i link do `/workflow`. Pełna lista wybranych zmian (5 folderów) przenosi się na podstronę `/workflow`. Zmienia p. 4 „Główny dowód w sekcji AI” tylko co do miejsca, nie co do wyboru zmian. |
+| „Współpraca” (2026-12-04) | Jedno zdanie (w czym można pomóc, czas odpowiedzi) i link do `/contact`. Zastępuje dwie usługi z 2026-11-16. Dalej bez słów hostingowych. |
+| CV (2026-12-04) | Dwa PDF-y (PL i EN) z osobnego, ręcznie utrzymywanego dokumentu (`context/cv/`), wystawione w `public/cv/`, pod przyciskiem „CV (PDF)” obok „Porozmawiajmy”. PDF-ów nie generujemy przy buildzie. Przycisk jest ukryty, dopóki `cv.pdf` jest pusty. `/cv` zostaje ukryte (patrz wyżej). |
+| Etykiety sekcji (2026-12-04) | Bez numerów („01 / About” → słowo). Numeracja psuje się przy zmianie kolejności sekcji. Numery kroków procesu AI zostają (to uporządkowana lista). |
+| Czerwień (2026-12-04) | Ograniczona do przycisków, zdjęcia, aktywnego wskaźnika nawigacji i 1–2 wyróżnień na ekran. Etykiety i linki w bieli lub szarości. Tło przycisków ciemniejsze (kontrast ≥ 4,5:1 z białym tekstem, także na hover). |
+| Adresy (2026-12-04) | Polska wersja w obecnych adresach, angielska pod `/en/…`. Język wynika z adresu, nie z localStorage ani języka przeglądarki. Każda strona ma `hreflang` pl/en/x-default i kanoniczny adres we własnym języku. Odwraca p. 6 „Lokalizacja w URL i `hreflang` odłożone”. |
 
 ## 5. Kolejność sekcji na stronie głównej
 
-1. **Hero** (rekruter): rola, staż, produkt i pracodawca, jedno zdanie o AI, CTA kontakt + CV,
-   panel „W skrócie”.
-2. **O mnie** (zaufanie): zdjęcie, trzy akapity, jedno zdanie osobiste. Tytuł sekcji nie
+Kolejność od 2026-12-04 (audyt wizualny). Poprzednia: Hero, O mnie, Doświadczenie, Praca z agentami AI, Własne produkty, Współpraca.
+
+1. **Hero** (rekruter): rola, staż, produkt i pracodawca, jedno zdanie o AI, CTA „Porozmawiajmy”
+   + „CV (PDF)”, panel „W skrócie” ze zdjęciem i lokalizacją.
+2. **O mnie** (zaufanie): trzy akapity, jedno zdanie osobiste, bez zdjęcia. Tytuł sekcji nie
    może brzmieć „Jak pracuję”, bo zderza się z sekcją AI. Propozycja: „O mnie”.
-3. **Doświadczenie** (dowód 1): PanelAlpha z zakresem, w tym Engine; moduły WHMCS.
-4. **Praca z agentami AI** (dowód 2): wybrane zmiany, licznik archiwum, cztery kroki.
-5. **Własne produkty** (dowód 3): teaser każdego produktu na produkcji (od 2026-11-25 trzy) z linią „co udowadnia”, link do `/projects`.
-6. **Kontakt**: e-mail pierwszy, kopiowanie, LinkedIn, GitHub.
-7. **Stopka**: link „Źródło” do repo landing.
+3. **Doświadczenie** (dowód 1): PanelAlpha z zakresem, w tym Engine; moduły WHMCS; miejsce
+   na rekomendację przełożonego (ukryte, dopóki nie ma tekstu).
+4. **Własne produkty** (dowód 3, przed metodologią): teaser każdego produktu na produkcji
+   (od 2026-11-25 trzy) z linią „co udowadnia”, link do `/projects`.
+5. **Praca z agentami AI** (dowód 2): studium przypadku, licznik archiwum, cztery kroki,
+   link do `/workflow` z pełną listą wybranych zmian.
+6. **Współpraca**: jedno zdanie i link do `/contact`.
+7. **Kontakt**: e-mail pierwszy, kopiowanie, LinkedIn, GitHub (podstrona `/contact`, z listą „co warto podać”).
+8. **Stopka**: znak SK, link „Źródło” do repo landing.
 
 ## 6. Co przenieść z `design/hero-variants`
 
@@ -99,7 +114,7 @@ Nie przenosimy: `CommitLog.vue` (zastępuje go licznik + wybrane zmiany), skrót
 klawiszowych 1-4 (`useNavShortcuts.ts`), `ProductionStatus.vue` w hero (status CI zostaje
 tylko jako mały badge na karcie Root Keepera).
 
-Spoza gałęzi, nowe: prerender (B1). Lokalizacja w URL i `hreflang` (B2) odłożone.
+Spoza gałęzi, nowe: prerender (B1). ~~Lokalizacja w URL i `hreflang` (B2) odłożone.~~ 2026-12-04: wchodzą pod `/en/…` (p. 4), po poprawkach wizualnych.
 
 ## 7. Szkic treści (PL, do dopracowania w zmianie; EN po zatwierdzeniu PL)
 
@@ -171,7 +186,8 @@ Spoza gałęzi, nowe: prerender (B1). Lokalizacja w URL i `hreflang` (B2) odło�
 - Hero i panel „W skrócie” mówią językiem rekrutera. Język procesu (research, plan, review,
   ADR) zaczyna się od sekcji AI.
 - Oba locale zmieniają się razem; `src/types/content.ts` aktualizowany przy nowych polach.
-- Design tokens z `src/assets/main.css` bez zmian.
+- Design tokens z `src/assets/main.css` zmieniają się tylko przez decyzję zapisaną w tym
+  dokumencie (p. 4). Dotąd: ciemniejsza czerwień tła przycisków (2026-12-04, kontrast AA).
 
 ## 9. Otwarte
 
@@ -247,3 +263,13 @@ Każda zmiana cytuje ten dokument w `change.md`.
   Zostają fakty z `update-v1`: hosting projektów z Gita, migracja frontendu PanelAlpha na Vue 3
   (jako praca uzupełniająca), trzy produkty, Claude Design. Tytuł stanowiska w karcie PanelAlpha
   bez zmian. LinkedIn nadal mówi „Full-stack”; spójność wymaga zmiany po stronie profilu.
+- **2026-12-04, zmiana `after-audit` (audyt wizualny `context/audit-kostecki-dev.md`).** Główny
+  odbiorca: rekruter. Zmieniono: zdjęcie przechodzi z „O mnie” do karty „W skrócie”; monogram SK
+  zamiast `</>`; sekcja AI skrócona, pełna lista zmian na `/workflow`; „Współpraca” jako jedno
+  zdanie; CV jako PDF EN/PL z osobnego dokumentu; etykiety sekcji bez numerów; czerwień
+  ograniczona (tokeny przycisków: ciemniejsza czerwień); adresy PL w root i EN pod `/en/`;
+  kolejność sekcji: produkty przed sekcją AI. Rola: audyt proponował „PHP / Laravel Developer”,
+  ale 2026-12-16 Sebastian potwierdził „Backend Developer (PHP / Laravel)” z hasłem
+  „backends that run in production” (potwierdzenie decyzji z 2026-11-30). Tytuł stanowiska w
+  karcie PanelAlpha zostanie zastąpiony nazwą z umowy (krok ręczny fazy 2). LinkedIn nadal
+  mówi „Full-stack”; spójność wymaga zmiany po stronie profilu (checklista fazy 7).
