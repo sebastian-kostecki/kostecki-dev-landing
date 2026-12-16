@@ -37,7 +37,7 @@
   "ui": {
     "skipToContent": "Przejdź do treści",
     "languageLabel": "Język",
-    "downloadCv": "CV",
+    "downloadCv": "CV (PDF)",
     "expand": "Rozwiń",
     "collapse": "Zwiń",
     "homeLabel": "Strona główna",
@@ -132,6 +132,7 @@
   },
   "cv": {
     "href": "",
+    "pdf": "",
     "title": "CV",
     "intro": "Wersja do druku tej strony. Wszystko poniżej pochodzi z tych samych danych co reszta serwisu.",
     "print": "Zapisz jako PDF",
@@ -588,10 +589,25 @@
       "href": "/contact"
     }
   },
+  "recommendation": {
+    "quote": "",
+    "author": "",
+    "role": "",
+    "url": ""
+  },
   "contact": {
     "index": "Kontakt",
     "title": "Porozmawiajmy",
     "subtitle": "Zainteresowany współpracą lub rozmową o backendzie w PHP i Laravelu? Napisz — zwykle odpisuję w ciągu dnia.",
+    "brief": {
+      "title": "Co warto podać w pierwszej wiadomości",
+      "items": [
+        "Cel: co ma powstać lub zmienić się w projekcie",
+        "Termin: kiedy ma być gotowe albo od kiedy zaczynamy",
+        "Budżet orientacyjny: widełki wystarczą",
+        "Obecny stack: język, framework i miejsce, gdzie to działa"
+      ]
+    },
     "methods": [
       {
         "type": "linkedin",

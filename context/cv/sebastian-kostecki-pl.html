@@ -31,12 +31,11 @@
 </style>
 </head>
 <body>
-
 <header>
   <h1>Sebastian Kostecki</h1>
   <div class="role">Backend Developer (PHP / Laravel)</div>
   <div class="contact">
-    Lublin, Polska · <a href="mailto:kontakt@kostecki.dev">kontakt@kostecki.dev</a> ·
+    Lublin, Polska · zdalnie / hybrydowo · <a href="mailto:kontakt@kostecki.dev">kontakt@kostecki.dev</a> ·
     <a href="https://kostecki.dev">kostecki.dev</a> ·
     <a href="https://www.linkedin.com/in/kostecki-sebastian">linkedin.com/in/kostecki-sebastian</a> ·
     <a href="https://github.com/sebastian-kostecki">github.com/sebastian-kostecki</a>
@@ -44,27 +43,28 @@
 </header>
 
 <h2>Profil</h2>
-<p>Od listopada 2022 buduję backend w PHP i Laravelu. Rozwijam PanelAlpha, platformę do automatyzacji zarządzania WordPress dla firm hostingowych: integracje z panelami hostingowymi, DNS, SSL, e-mail i backup, billing WHMCS. Dowożę feature od modelu danych po logikę działającą u klienta, a gdy trzeba, wchodzę we frontend (Vue, React). Biorę odpowiedzialność za zadanie i doprowadzam je do końca.</p>
-<p>Po godzinach utrzymuję dwa własne produkty na produkcji, na własnym VPS-ie. Kod piszę z agentami AI w procesie z kontekstem, planem, testami i review — to ja odpowiadam za to, co trafia na produkcję. Dowody tego procesu są w publicznych repozytoriach.</p>
+<p>Od lipca 2022 buduję backend w PHP i Laravelu. Od listopada 2022 rozwijam PanelAlpha, platformę do hostingu projektów na własnych serwerach, od WordPressa po dowolne aplikacje z Gita: integracje z panelami hostingowymi, DNS, SSL, e-mail i backup, billing WHMCS. Dowożę feature od modelu danych po działającą logikę biznesową, a gdy trzeba, wchodzę we frontend (Vue, React). Biorę odpowiedzialność za zadanie i doprowadzam je do końca.</p>
+<p>Poza pracą rozwijam trzy własne produkty na produkcji, na własnym VPS-ie. Kod piszę z agentami AI w procesie z kontekstem, planem, testami i review — to ja odpowiadam za to, co trafia na produkcję. Dowody tego procesu są w publicznych repozytoriach.</p>
 
 <h2>Doświadczenie</h2>
-<h3>ModulesGarden — Backend Developer (PHP / Laravel)</h3>
+<h3>PanelAlpha — Backend Developer</h3>
 <p class="meta">11.2022 – obecnie</p>
-
-<p><strong>PanelAlpha</strong> (05.2023 – obecnie). Produkcyjna platforma B2B do automatyzacji zarządzania WordPress dla firm hostingowych i agencji.</p>
+<p>Platforma do hostingu i zarządzania projektami na własnych serwerach, od WordPressa po dowolne aplikacje z Gita.</p>
 <ul>
   <li>Backend Laravel i rozwój API platformy.</li>
-  <li>Integracje z panelami hostingowymi (cPanel, Plesk, DirectAdmin) i PowerDNS oraz z usługami e-mail, SSL, backup i storage.</li>
-  <li>Cykl życia instancji WordPress i obsługa Git.</li>
-  <li>Integracja z WHMCS i powiązana logika billingowa.</li>
-  <li>Vue.js i Vuetify przy funkcjach obejmujących backend i UI.</li>
-  <li>Wkład w open-source'owy <strong>PanelAlpha Engine</strong> (Apache 2.0): auto-deploy po git push, menedżer plików, dyrektywy PHP per domena, statystyki transferu. Platforma do self-hostingu, którą agenci AI obsługują przez MCP.</li>
+  <li>Integracje z panelami hostingowymi (cPanel, Plesk, DirectAdmin), WP Cloud i DNS (PowerDNS, Cloudflare, Bunny DNS) oraz usługami e-mail, SSL, backup i storage.</li>
+  <li>Hosting projektów z Gita i WordPressa: cykl życia instancji.</li>
+  <li>Integracja WHMCS i powiązana logika billingowa.</li>
+  <li>Frontend platformy w Vue.js: migracja na Vue 3 i TypeScript.</li>
+  <li>Wkład w open-source'owy <strong>PanelAlpha Engine</strong> (Apache 2.0): platforma do self-hostingu, którą agenci AI obsługują też przez MCP.</li>
 </ul>
 
-<p><strong>Moduły WHMCS</strong> (11.2022 – 05.2023). Pięć modułów rozszerzających billing i automatyzację WHMCS, każdy zaimplementowany samodzielnie: Domain Data From Plesk, Invoice Sub Status, Automated Refunds, Auto Upgrade For Early Payments, BulkUpdater. PHP, Smarty, jQuery, WHMCS SDK.</p>
+<h3>ModulesGarden — PHP Developer</h3>
+<p class="meta">07–11.2022</p>
+<p>Pięć modułów rozszerzających billing i automatyzację WHMCS, każdy zaimplementowany samodzielnie: Domain Data From Plesk, Invoice Sub Status, Automated Refunds, Auto Upgrade For Early Payments, BulkUpdater. PHP, Smarty, jQuery, WHMCS SDK.</p>
 
 <h3><span class="todo">UZUPEŁNIJ</span> Wcześniejsze doświadczenie</h3>
-<p class="meta">Stanowiska sprzed 11.2022 z LinkedIn: firma, rola, daty, 1–2 zdania zakresu.</p>
+<p class="meta">Stanowiska sprzed 07.2022 z LinkedIna: firma, rola, daty, 1–2 zdania zakresu.</p>
 
 <h2>Własne produkty na produkcji</h2>
 <div class="product">
@@ -75,12 +75,16 @@
   <strong>Root Keeper</strong> <span class="links">· <a href="https://genealogy.kostecki.dev">genealogy.kostecki.dev</a> · <a href="https://github.com/sebastian-kostecki/root-keeper">GitHub</a></span><br>
   Drzewo genealogiczne, w którym każda data ma źródło w skanie aktu. Laravel 13, PostgreSQL, React 19, TypeScript, Inertia. Daty częściowe jak w aktach, reguły relacji pilnowane na serwerze, logowanie passkey. CI: lint, Larastan 7, Pest, e2e Playwright.
 </div>
-<p class="meta">Oba produkty działają na własnym VPS-ie: Traefik, Docker Compose, restic, systemd, Cloudflare.</p>
+<div class="product">
+  <strong>Menu Maker</strong> <span class="links">· <a href="https://menu.kostecki.dev">menu.kostecki.dev</a> · <a href="https://github.com/sebastian-kostecki/menu-maker">GitHub</a></span><br>
+  Tygodniowy jadłospis rodziny z własnych przepisów: składniki skalowane do domowników z pomocą AI i jeden PDF z planem i listą zakupów. Laravel 13, PostgreSQL, Vue 3, Inertia. Larastan, testy Pest i wizualna bramka Playwright w CI.
+</div>
+<p class="meta">Wszystkie trzy działają na własnym VPS-ie: Traefik, Docker Compose, restic, systemd, Cloudflare.</p>
 
 <h2>Praca z agentami AI</h2>
 <ul>
   <li>Kontekst przed kodem: słownik domeny, PRD i ADR w katalogu <code>context/</code>, reguły dla agentów w <code>CLAUDE.md</code>, dostęp agenta do aplikacji przez Laravel Boost (MCP).</li>
-  <li>Każda zmiana ma folder z researchem, planem i przeglądem implementacji. Ponad 100 takich zmian w dwóch publicznych repozytoriach.</li>
+  <li>Każda zmiana ma folder z researchem, planem i przeglądem implementacji, w publicznych repozytoriach.</li>
   <li>Bramki jakości w CI: lint, Larastan 7, Pest, Playwright. Czerwony test to sygnał, nie przeszkoda do obejścia.</li>
   <li>Narzędzia: Claude Code, Cursor, Laravel Boost (MCP), PhpStorm. Proces dopracowuję w kursie 10xDevs (2026).</li>
 </ul>
@@ -97,16 +101,16 @@
 </table>
 
 <h2>Wykształcenie <span class="todo">UZUPEŁNIJ</span></h2>
-<p class="meta">Uczelnia, kierunek, stopień, lata z LinkedIn.</p>
+<p class="meta">Uczelnia, kierunek, stopień, lata z LinkedIna.</p>
 
 <h2>Kursy</h2>
 <ul>
   <li>10xDevs — AI-assisted software development (2026, w trakcie).</li>
-  <li><span class="todo">UZUPEŁNIJ</span> certyfikaty z LinkedIn, jeśli są.</li>
+  <li><span class="todo">UZUPEŁNIJ</span> certyfikaty z LinkedIna, jeśli są.</li>
 </ul>
 
 <h2>Języki <span class="todo">UZUPEŁNIJ</span></h2>
-<p>Polski (ojczysty), angielski (poziom z LinkedIn).</p>
+<p>Polski (ojczysty), angielski (poziom z LinkedIna).</p>
 
 <p class="rodo">Wyrażam zgodę na przetwarzanie moich danych osobowych w celu prowadzenia rekrutacji na aplikowane przeze mnie stanowisko.</p>
 

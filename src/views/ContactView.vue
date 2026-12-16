@@ -19,6 +19,21 @@ const hasCv = computed(() => content.value.cv.href.length > 0)
         :subtitle="content.contact.subtitle"
         centered
       />
+      <section
+        v-if="content.contact.brief.items.length"
+        class="panel mb-8 rounded-md p-6"
+        aria-labelledby="contact-brief-title"
+      >
+        <h3 id="contact-brief-title" class="font-mono text-sm font-semibold text-foreground">
+          {{ content.contact.brief.title }}
+        </h3>
+        <ul class="mt-3 space-y-2 text-base leading-relaxed text-muted-foreground">
+          <li v-for="item in content.contact.brief.items" :key="item" class="flex gap-3">
+            <span aria-hidden="true" class="font-mono text-muted-foreground/60">/</span>
+            <span>{{ item }}</span>
+          </li>
+        </ul>
+      </section>
       <div class="grid gap-4">
         <SocialLinkRow
           v-for="method in content.contact.methods"

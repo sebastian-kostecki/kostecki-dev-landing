@@ -37,7 +37,7 @@
   "ui": {
     "skipToContent": "Skip to content",
     "languageLabel": "Language",
-    "downloadCv": "CV",
+    "downloadCv": "CV (PDF)",
     "expand": "Expand",
     "collapse": "Collapse",
     "homeLabel": "Home",
@@ -132,6 +132,7 @@
   },
   "cv": {
     "href": "",
+    "pdf": "",
     "title": "CV",
     "intro": "A print-ready version of this site, built from the same data as every other page.",
     "print": "Save as PDF",
@@ -588,10 +589,25 @@
       "href": "/contact"
     }
   },
+  "recommendation": {
+    "quote": "",
+    "author": "",
+    "role": "",
+    "url": ""
+  },
   "contact": {
     "index": "Contact",
     "title": "Let's talk",
     "subtitle": "Interested in working together or chatting about PHP and Laravel backends? Get in touch — I usually reply within a day.",
+    "brief": {
+      "title": "What to include in your first message",
+      "items": [
+        "Goal: what should be built or changed",
+        "Timeline: when it should be ready, or when you want to start",
+        "Rough budget: a range is enough",
+        "Current stack: language, framework and where it runs"
+      ]
+    },
     "methods": [
       {
         "type": "linkedin",

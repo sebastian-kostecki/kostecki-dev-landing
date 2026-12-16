@@ -1130,22 +1130,22 @@ E2E w Playwright, na zbudowanym `dist/`, przy 1440 i 375 px:
 
 #### Automated
 
-- [x] 6.1 Test znaku przechodzi (wcześniej czerwony): `pnpm test`
-- [x] 6.2 Testy E2E przechodzą, w tym wyrównanie znaku i budżet czerwieni
-- [x] 6.3 Type-check, lint i build przechodzą
+- [x] 6.1 Test znaku przechodzi (wcześniej czerwony): `pnpm test` — 62aad96
+- [x] 6.2 Testy E2E przechodzą, w tym wyrównanie znaku i budżet czerwieni — 62aad96
+- [x] 6.3 Type-check, lint i build przechodzą — 62aad96
 
 #### Manual
 
-- [x] 6.4 Znak czytelny w karcie przeglądarki (16 px), na ekranie głównym iOS (180 px) i w headerze
-- [x] 6.5 Obraz OG z nowym znakiem i rolą dobrze wygląda w podglądzie linku
+- [x] 6.4 Znak czytelny w karcie przeglądarki (16 px), na ekranie głównym iOS (180 px) i w headerze — 62aad96
+- [x] 6.5 Obraz OG z nowym znakiem i rolą dobrze wygląda w podglądzie linku — 62aad96
 
 ### Phase 7: CV, rekomendacja i `/contact`
 
 #### Automated
 
-- [ ] 7.1 Testy treści CV, rekomendacji i kontaktu przechodzą: `pnpm test`
+- [x] 7.1 Testy treści CV, rekomendacji i kontaktu przechodzą: `pnpm test`
 - [ ] 7.2 E2E przycisku CV przechodzi (z ustawionym `cv.pdf`): `pnpm test:e2e`
-- [ ] 7.3 Type-check, lint i build przechodzą
+- [x] 7.3 Type-check, lint i build przechodzą
 
 #### Manual
 

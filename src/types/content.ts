@@ -182,6 +182,19 @@ export interface CvCopy {
   generated: string
 }
 
+export interface Recommendation {
+  quote: string
+  author: string
+  role: string
+  /** Link to the recommendation on LinkedIn. */
+  url: string
+}
+
+export interface ContactBrief {
+  title: string
+  items: string[]
+}
+
 export interface Collaboration {
   index: string
   title: string
@@ -249,7 +262,11 @@ export interface SiteContent {
   }
   cv: {
     href: string
+    /** Path of the CV PDF in this language under `public/`; empty hides the download button. */
+    pdf: string
   } & CvCopy
+  /** Quote from a manager; an empty `quote` hides the block. */
+  recommendation: Recommendation
   about: {
     index: string
     title: string
@@ -288,6 +305,7 @@ export interface SiteContent {
     index: string
     title: string
     subtitle: string
+    brief: ContactBrief
     methods: ContactMethod[]
   }
   collaboration: Collaboration

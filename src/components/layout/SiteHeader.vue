@@ -15,6 +15,7 @@ const scrolledPastThreshold = ref(false)
 const isMobile = ref(false)
 
 const hasCv = computed(() => content.value.cv.href.length > 0)
+const hasCvPdf = computed(() => content.value.cv.pdf.length > 0)
 const isHome = computed(() => route.path === '/')
 const headerSolid = computed(() => {
   if (!isHome.value) return true
@@ -104,7 +105,19 @@ onUnmounted(() => {
 
       <div class="hidden items-center gap-3 md:flex">
         <LanguageSwitcher />
-        <RouterLink v-if="hasCv" :to="content.cv.href" class="btn-secondary !px-3 !py-1.5 text-xs">
+        <a
+          v-if="hasCvPdf"
+          :href="content.cv.pdf"
+          download
+          class="btn-secondary !px-3 !py-1.5 text-xs"
+        >
+          {{ content.ui.downloadCv }}
+        </a>
+        <RouterLink
+          v-else-if="hasCv"
+          :to="content.cv.href"
+          class="btn-secondary !px-3 !py-1.5 text-xs"
+        >
           {{ content.ui.downloadCv }}
         </RouterLink>
       </div>
@@ -138,8 +151,17 @@ onUnmounted(() => {
         </RouterLink>
         <div class="flex items-center gap-3 py-3">
           <LanguageSwitcher />
+          <a
+            v-if="hasCvPdf"
+            :href="content.cv.pdf"
+            download
+            class="btn-secondary !px-3 !py-1.5 text-xs"
+            @click="open = false"
+          >
+            {{ content.ui.downloadCv }}
+          </a>
           <RouterLink
-            v-if="hasCv"
+            v-else-if="hasCv"
             :to="content.cv.href"
             class="btn-secondary !px-3 !py-1.5 text-xs"
             @click="open = false"

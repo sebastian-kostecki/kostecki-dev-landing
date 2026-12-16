@@ -7,6 +7,7 @@ import SectionHeading from '@/components/ui/SectionHeading.vue'
 import PanelAlphaFeature from '@/components/ui/PanelAlphaFeature.vue'
 import CommercialProjectGroup from '@/components/ui/CommercialProjectGroup.vue'
 import ProductTeaser from '@/components/ui/ProductTeaser.vue'
+import RecommendationQuote from '@/components/ui/RecommendationQuote.vue'
 import AiWorkflowSection from '@/components/ui/AiWorkflowSection.vue'
 import CollaborationSection from '@/components/ui/CollaborationSection.vue'
 import { computed } from 'vue'
@@ -60,6 +61,10 @@ const featuredPersonal = computed(() =>
         />
         <div class="space-y-5">
           <PanelAlphaFeature :project="content.projects.featured" />
+          <RecommendationQuote
+            v-if="content.recommendation.quote.trim()"
+            :recommendation="content.recommendation"
+          />
           <CommercialProjectGroup :group="content.projects.commercialGroup" compact />
         </div>
       </div>

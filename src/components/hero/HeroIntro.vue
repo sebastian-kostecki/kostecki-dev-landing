@@ -39,7 +39,15 @@ const content = useContent()
         {{ content.hero.ctaPrimary.label }}
         <ArrowRight class="h-4 w-4" />
       </RouterLink>
-      <RouterLink v-if="content.cv.href" :to="content.cv.href" class="btn-secondary">
+      <a v-if="content.cv.pdf" :href="content.cv.pdf" download class="btn-secondary">
+        <FileText class="h-4 w-4" />
+        {{ content.ui.downloadCv }}
+      </a>
+      <RouterLink
+        v-else-if="content.cv.href"
+        :to="content.cv.href"
+        class="btn-secondary"
+      >
         <FileText class="h-4 w-4" />
         {{ content.ui.downloadCv }}
       </RouterLink>
