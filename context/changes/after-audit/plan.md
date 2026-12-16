@@ -1173,14 +1173,14 @@ E2E w Playwright, na zbudowanym `dist/`, przy 1440 i 375 px:
 
 #### Automated
 
-- [x] 9.1 Nowe testy treści i E2E przechodzą (wcześniej czerwone): `pnpm test && pnpm test:e2e`
-- [x] 9.2 Testy z faz 3–5 nadal przechodzą, w tym budżet czerwieni i kontrast
-- [x] 9.3 W `src` nie ma klas `grid-lines`, `corner-frame`, `duotone-scan`, `text-gradient`, `rule-accent`
-- [x] 9.4 Type-check, lint i build przechodzą
+- [x] 9.1 Nowe testy treści i E2E przechodzą (wcześniej czerwone): `pnpm test && pnpm test:e2e` — 604618b
+- [x] 9.2 Testy z faz 3–5 nadal przechodzą, w tym budżet czerwieni i kontrast — 604618b
+- [x] 9.3 W `src` nie ma klas `grid-lines`, `corner-frame`, `duotone-scan`, `text-gradient`, `rule-accent` — 604618b
+- [x] 9.4 Type-check, lint i build przechodzą — 604618b
 
 #### Manual
 
-- [x] 9.5 Strona nadal wygląda „developersko”: mono, ciemne tło, czerwone CTA
-- [x] 9.6 Przy 1440 i 375 px nic nie sugeruje kliknięcia tam, gdzie go nie ma
-- [x] 9.7 `/skills` czyta się jako lista przy 375 px
-- [x] 9.8 Teksty PL i EN bez powtarzających się myśli
+- [x] 9.5 Strona nadal wygląda „developersko”: mono, ciemne tło, czerwone CTA — 604618b
+- [x] 9.6 Przy 1440 i 375 px nic nie sugeruje kliknięcia tam, gdzie go nie ma — 604618b
+- [x] 9.7 `/skills` czyta się jako lista przy 375 px — 604618b
+- [x] 9.8 Teksty PL i EN bez powtarzających się myśli — 604618b
