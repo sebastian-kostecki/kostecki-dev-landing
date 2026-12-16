@@ -12,8 +12,10 @@ import AiWorkflowSection from '@/components/ui/AiWorkflowSection.vue'
 import CollaborationSection from '@/components/ui/CollaborationSection.vue'
 import { computed } from 'vue'
 import { useContent } from '@/composables/useContent'
+import { useLocalePaths } from '@/router/localized'
 
 const content = useContent()
+const { path } = useLocalePaths()
 
 const featuredPersonal = computed(() =>
   content.value.projects.personal.items.filter((project) => project.featured),
@@ -86,7 +88,7 @@ const featuredPersonal = computed(() =>
         </div>
         <div class="mt-10">
           <RouterLink
-            to="/projects"
+            :to="path('projects')"
             class="inline-flex min-h-6 items-center gap-2 font-mono text-sm font-semibold text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:text-primary-glow hover:decoration-primary-glow"
           >
             {{ content.ui.seeAllProjects }}

@@ -20,9 +20,20 @@ describe('buildLlmsTxt', () => {
     expect(text).toContain(`> ${content.meta.description}`)
   })
 
-  it('lists one link per static path under Pages', () => {
-    const links = section('Pages').match(/^- \[[^\]]+\]\([^)]+\)/gm) ?? []
-    expect(links).toHaveLength(staticPaths.length)
+  it('lists one link per English page under Pages, all under /en/', () => {
+    const links = section('Pages').match(/^- \[[^\]]+\]\(([^)]+)\)/gm) ?? []
+    const englishPaths = staticRoutes.filter((route) => route.locale === 'en').map((r) => r.path)
+    expect(links).toHaveLength(englishPaths.length)
+    expect(englishPaths.length).toBe(staticPaths.length / 2)
+    const urls = links.map((link) => /\(([^)]+)\)/.exec(link)![1])
+    expect(urls).toContain('https://kostecki.dev/en/')
+    expect(urls).toContain('https://kostecki.dev/en/projects')
+    for (const url of urls) expect(url).toMatch(/^https:\/\/kostecki\.dev\/en\//)
+  })
+
+  it('does not link to the Polish pages', () => {
+    expect(section('Pages')).not.toContain('(https://kostecki.dev/projects)')
+    expect(section('Pages')).not.toContain('(https://kostecki.dev/)')
   })
 
   it('lists the site repository under Public code', () => {

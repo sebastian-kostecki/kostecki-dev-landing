@@ -1143,9 +1143,9 @@ E2E w Playwright, na zbudowanym `dist/`, przy 1440 i 375 px:
 
 #### Automated
 
-- [x] 7.1 Testy treści CV, rekomendacji i kontaktu przechodzą: `pnpm test`
+- [x] 7.1 Testy treści CV, rekomendacji i kontaktu przechodzą: `pnpm test` — 0bce8b7
 - [ ] 7.2 E2E przycisku CV przechodzi (z ustawionym `cv.pdf`): `pnpm test:e2e`
-- [x] 7.3 Type-check, lint i build przechodzą
+- [x] 7.3 Type-check, lint i build przechodzą — 0bce8b7
 
 #### Manual
 
@@ -1158,15 +1158,15 @@ E2E w Playwright, na zbudowanym `dist/`, przy 1440 i 375 px:
 
 #### Automated
 
-- [ ] 8.1 Testy routingu i SEO przechodzą (wcześniej czerwone): `pnpm test`
-- [ ] 8.2 E2E języków przechodzi, a wcześniejsze E2E nadal przechodzą: `pnpm test:e2e`
-- [ ] 8.3 Build daje strony EN, a sitemap ma alternatywy
-- [ ] 8.4 Type-check i lint przechodzą
+- [x] 8.1 Testy routingu i SEO przechodzą (wcześniej czerwone): `pnpm test`
+- [x] 8.2 E2E języków przechodzi, a wcześniejsze E2E nadal przechodzą: `pnpm test:e2e`
+- [x] 8.3 Build daje strony EN, a sitemap ma alternatywy
+- [x] 8.4 Type-check i lint przechodzą
 
 #### Manual
 
-- [ ] 8.5 Link `/en/projects` otwiera wersję angielską w nowej przeglądarce, bez localStorage
-- [ ] 8.6 Przełącznik języka zachowuje bieżącą podstronę
+- [x] 8.5 Link `/en/projects` otwiera wersję angielską w nowej przeglądarce, bez localStorage
+- [x] 8.6 Przełącznik języka zachowuje bieżącą podstronę
 - [ ] 8.7 Google Search Console widzi sitemap z obiema wersjami
 
 ### Phase 9: Mniej ozdobników (audyt UI smells)

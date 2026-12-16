@@ -4,10 +4,12 @@ import { computed } from 'vue'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import { useContent } from '@/composables/useContent'
 import { useLocale } from '@/composables/useLocale'
+import { useLocalePaths } from '@/router/localized'
 import archive from '@/generated/archive.json'
 
 const content = useContent()
 const { locale } = useLocale()
+const { path } = useLocalePaths()
 
 const archiveTotal = computed(() =>
   new Intl.NumberFormat(locale.value === 'pl' ? 'pl-PL' : 'en-US').format(archive.total),
@@ -115,7 +117,7 @@ function stepIndex(index: number) {
       </p>
 
       <div class="mt-8">
-        <RouterLink to="/workflow" class="link-inline">
+        <RouterLink :to="path('workflow')" class="link-inline">
           {{ content.aiWorkflow.moreLink }}
           <ArrowRight class="h-3.5 w-3.5" aria-hidden="true" />
         </RouterLink>

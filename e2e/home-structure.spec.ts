@@ -3,8 +3,8 @@ import { expect, test } from '@playwright/test'
 // Phase 5 of after-audit: order of the home sections, the shortened AI section, /workflow,
 // the photo staying in the About section (not in the "At a glance" card, decision 2026-12-16)
 // and the contact button in the mobile menu.
-// The tests run against the built dist/ (see playwright.config.ts). The prerendered pages
-// render the dictionary that matches the test browser locale, so labels accept PL and EN.
+// The tests run against the built dist/ (see playwright.config.ts). `/` is always Polish; the
+// labels still accept PL and EN so the same patterns serve the /en/ pages.
 
 const SECTION_ORDER = [
   /^(Kim jestem|Who I am)$/,

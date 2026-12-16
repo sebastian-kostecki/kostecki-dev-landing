@@ -82,7 +82,9 @@ for (const path of ['/', '/projects', '/contact']) {
     onlyOn(DESKTOP, testInfo.project.name)
     await page.goto(path)
 
-    const targets = page.locator('.btn-primary:visible, button[aria-pressed="true"]:visible')
+    const targets = page.locator(
+      '.btn-primary:visible, [role="group"] a[aria-current="true"]:visible',
+    )
     const count = await targets.count()
     expect(count).toBeGreaterThan(0)
 

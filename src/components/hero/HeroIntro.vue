@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { ArrowRight, FileText } from '@lucide/vue'
 import { useContent } from '@/composables/useContent'
+import { useLocalePaths } from '@/router/localized'
 
 const content = useContent()
+const { href } = useLocalePaths()
 </script>
 
 <template>
@@ -35,7 +37,7 @@ const content = useContent()
     </p>
 
     <div class="mt-9 flex flex-wrap items-center gap-3">
-      <RouterLink to="/contact" class="btn-primary">
+      <RouterLink :to="href(content.hero.ctaPrimary.href)" class="btn-primary">
         {{ content.hero.ctaPrimary.label }}
         <ArrowRight class="h-4 w-4" />
       </RouterLink>
@@ -45,7 +47,7 @@ const content = useContent()
       </a>
       <RouterLink
         v-else-if="content.cv.href"
-        :to="content.cv.href"
+        :to="href(content.cv.href)"
         class="btn-secondary"
       >
         <FileText class="h-4 w-4" />

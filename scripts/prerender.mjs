@@ -19,8 +19,8 @@ async function run() {
     render,
     escapeText,
     injectPage,
-    staticPaths,
     staticRoutes,
+    pageAlternates,
     dictionaries,
     buildSitemap,
     buildJsonLd,
@@ -46,15 +46,29 @@ async function run() {
   }
 
   const pl = dictionaries.pl
-  const jsonLd = buildJsonLd(pl)
   const written = []
 
-  for (const { path: routePath, name } of staticRoutes) {
+  for (const { path: routePath, name, locale } of staticRoutes) {
+    const dictionary = dictionaries[locale]
     const { html, meta } = await renderRoute(routePath)
     const file = targetFile(routePath)
     await mkdir(path.dirname(file), { recursive: true })
-    await writeFile(file, injectPage(template, { appHtml: html, meta, jsonLd }))
-    written.push({ file, expectedTitle: pl.routes[name].title, routePath, expectJsonLd: true })
+    await writeFile(
+      file,
+      injectPage(template, {
+        appHtml: html,
+        meta,
+        jsonLd: buildJsonLd(dictionary),
+        alternates: pageAlternates(name),
+      }),
+    )
+    written.push({
+      file,
+      expectedTitle: dictionary.routes[name].title,
+      expectedLang: locale,
+      routePath,
+      expectJsonLd: true,
+    })
   }
 
   const notFound = await renderRoute(NOT_FOUND_PATH)
@@ -63,17 +77,20 @@ async function run() {
     notFoundFile,
     injectPage(template, { appHtml: notFound.html, meta: notFound.meta, noindex: true }),
   )
-  written.push({ file: notFoundFile, expectedTitle: pl.routes.notFound.title, routePath: '404', expectJsonLd: false })
+  written.push({ file: notFoundFile, expectedTitle: pl.routes.notFound.title, routePath: '404', expectedLang: 'pl', expectJsonLd: false })
 
   const sitemapFile = path.join(distDir, 'sitemap.xml')
   const llmsFile = path.join(distDir, 'llms.txt')
-  await writeFile(sitemapFile, buildSitemap(staticPaths))
+  await writeFile(sitemapFile, buildSitemap(staticRoutes))
   await writeFile(llmsFile, buildLlmsTxt(dictionaries.en, staticRoutes))
 
-  for (const { file, expectedTitle, routePath, expectJsonLd } of written) {
+  for (const { file, expectedTitle, expectedLang, routePath, expectJsonLd } of written) {
     const content = await readFile(file, 'utf8')
     if (!content.includes(`<title>${escapeText(expectedTitle)}</title>`)) {
       throw new Error(`${routePath}: ${path.relative(root, file)} lacks <title>${expectedTitle}</title>`)
+    }
+    if (!content.includes(`<html lang="${expectedLang}">`)) {
+      throw new Error(`${routePath}: ${path.relative(root, file)} lacks <html lang="${expectedLang}">`)
     }
     if (content.includes(APP_PLACEHOLDER) || !/<div id="app">\s*\S/.test(content)) {
       throw new Error(`${routePath}: ${path.relative(root, file)} has an empty #app`)

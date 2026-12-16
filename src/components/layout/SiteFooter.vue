@@ -2,9 +2,11 @@
 import { Icon } from '@iconify/vue'
 import BrandMark from '@/components/ui/BrandMark.vue'
 import { useContent } from '@/composables/useContent'
+import { useLocalePaths } from '@/router/localized'
 import { SITE_REPO_URL } from '@/seo/page-meta'
 
 const content = useContent()
+const { href } = useLocalePaths()
 const year = new Date().getFullYear()
 </script>
 
@@ -24,7 +26,7 @@ const year = new Date().getFullYear()
           <RouterLink
             v-for="link in content.nav"
             :key="link.to"
-            :to="link.to"
+            :to="href(link.to)"
             class="inline-flex min-h-6 items-center font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
           >
             {{ link.label }}

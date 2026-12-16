@@ -1,11 +1,21 @@
 <script setup lang="ts">
-import { useLocale, type Locale } from '@/composables/useLocale'
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import { useLocale } from '@/composables/useLocale'
 import { useContent } from '@/composables/useContent'
+import { locales, localizedPath } from '@/router/localized'
 
-const { locale, setLocale } = useLocale()
+const { locale } = useLocale()
 const content = useContent()
+const route = useRoute()
 
-const locales: Locale[] = ['pl', 'en']
+// Each button leads to the same page in the other language; the address is the language.
+const targets = computed(() =>
+  locales.map((code) => ({
+    code,
+    to: localizedPath(route.meta.page ?? 'home', code),
+  })),
+)
 </script>
 
 <template>
@@ -14,20 +24,21 @@ const locales: Locale[] = ['pl', 'en']
     role="group"
     :aria-label="content.ui.languageLabel"
   >
-    <button
-      v-for="code in locales"
+    <RouterLink
+      v-for="{ code, to } in targets"
       :key="code"
-      type="button"
-      class="min-h-6 rounded-sm px-2 py-1 font-semibold uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      :to="to"
+      :lang="code"
+      :hreflang="code"
+      class="inline-flex min-h-6 items-center rounded-sm px-2 py-1 font-semibold uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       :class="
         locale === code
           ? 'bg-primary-strong text-primary-foreground'
           : 'text-muted-foreground hover:text-foreground'
       "
-      :aria-pressed="locale === code"
-      @click="setLocale(code)"
+      :aria-current="locale === code ? 'true' : undefined"
     >
       {{ code }}
-    </button>
+    </RouterLink>
   </div>
 </template>

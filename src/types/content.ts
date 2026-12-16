@@ -207,7 +207,7 @@ export interface SiteContent {
   meta: {
     title: string
     description: string
-    lang: string
+    lang: 'pl' | 'en'
   }
   routes: {
     home: RouteMetaCopy

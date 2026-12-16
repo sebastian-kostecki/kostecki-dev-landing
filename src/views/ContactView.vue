@@ -3,8 +3,10 @@ import { computed } from 'vue'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import SocialLinkRow from '@/components/ui/SocialLinkRow.vue'
 import { useContent } from '@/composables/useContent'
+import { useLocalePaths } from '@/router/localized'
 
 const content = useContent()
+const { href } = useLocalePaths()
 const hasCv = computed(() => content.value.cv.href.length > 0)
 </script>
 
@@ -45,7 +47,7 @@ const hasCv = computed(() => content.value.cv.href.length > 0)
         />
       </div>
       <div v-if="hasCv" class="mt-8 flex justify-center">
-        <RouterLink :to="content.cv.href" class="btn-secondary">
+        <RouterLink :to="href(content.cv.href)" class="btn-secondary">
           {{ content.ui.downloadCv }}
         </RouterLink>
       </div>

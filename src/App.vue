@@ -5,7 +5,7 @@ import SiteHeader from '@/components/layout/SiteHeader.vue'
 import SiteFooter from '@/components/layout/SiteFooter.vue'
 import { useContent } from '@/composables/useContent'
 import { useLocale } from '@/composables/useLocale'
-import { pageMeta } from '@/seo/page-meta'
+import { pageAlternates, pageMeta, type Alternate } from '@/seo/page-meta'
 
 const content = useContent()
 const { locale } = useLocale()
@@ -51,10 +51,22 @@ function applyCanonical(canonical: string | null) {
   document.querySelector('meta[name="robots"]')?.remove()
 }
 
-// The initial navigation is async: until it resolves the route has no name, and
+function applyAlternates(alternates: Alternate[]) {
+  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((link) => link.remove())
+  for (const { hreflang, href } of alternates) {
+    const link = document.createElement('link')
+    link.setAttribute('rel', 'alternate')
+    link.setAttribute('hreflang', hreflang)
+    link.setAttribute('href', href)
+    document.head.appendChild(link)
+  }
+}
+
+// The initial navigation is async: until it resolves the route has no page, and
 // watch() evaluates this getter during setup, so it must not throw for that state.
+const page = computed(() => route.meta.page ?? null)
 const meta = computed(() =>
-  route.name === undefined ? null : pageMeta(String(route.name), content.value, route.path),
+  page.value === null ? null : pageMeta(page.value, content.value, route.path),
 )
 
 function applyMeta() {
@@ -73,6 +85,7 @@ function applyMeta() {
   setMetaContent('meta[name="twitter:title"]', title)
   setMetaContent('meta[name="twitter:description"]', description)
   applyCanonical(canonical)
+  applyAlternates(page.value === null ? [] : pageAlternates(page.value))
 }
 
 onMounted(applyMeta)

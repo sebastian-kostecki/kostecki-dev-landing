@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { useContent } from '@/composables/useContent'
+import { useLocalePaths } from '@/router/localized'
 
 const content = useContent()
+const { path } = useLocalePaths()
 </script>
 
 <template>
@@ -12,7 +14,7 @@ const content = useContent()
         {{ content.ui.notFoundTitle }}
       </h1>
       <p class="mt-2 text-sm text-muted-foreground">{{ content.ui.notFoundBody }}</p>
-      <RouterLink to="/" class="btn-primary mt-6 inline-flex">
+      <RouterLink :to="path('home')" class="btn-primary mt-6 inline-flex">
         {{ content.ui.backHome }}
       </RouterLink>
     </div>

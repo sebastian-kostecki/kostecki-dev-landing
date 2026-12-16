@@ -1,4 +1,4 @@
-import type { RouteName } from '@/router/routes'
+import { localizedPath, type RouteName } from '@/router/localized'
 import type { SiteContent } from '@/types/content'
 
 export const SITE_URL = 'https://kostecki.dev'
@@ -13,11 +13,30 @@ export interface PageMeta {
   canonical: string | null
 }
 
-// Single place for the canonical URL rule: `/` keeps its trailing slash,
-// every other path is SITE_URL + path without a trailing slash.
+export interface Alternate {
+  hreflang: string
+  href: string
+}
+
+// Single place for the canonical URL rule: the two home pages (`/` and `/en/`) keep their
+// trailing slash, every other path is SITE_URL + path without a trailing slash.
 export function canonicalUrl(path: string): string {
-  if (path === '/' || path === '') return `${SITE_URL}/`
-  return `${SITE_URL}${path.replace(/\/+$/, '')}`
+  const trimmed = path.replace(/\/+$/, '')
+  if (trimmed === '' || trimmed === '/en') return `${SITE_URL}${trimmed}/`
+  return `${SITE_URL}${trimmed}`
+}
+
+// The pair of a page, as hreflang links: pl, en and x-default (the Polish page, the default
+// version of the site). Not-found has no pair.
+export function pageAlternates(routeName: string): Alternate[] {
+  if (routeName === 'not-found') return []
+  const name = routeName as RouteName
+  const pl = canonicalUrl(localizedPath(name, 'pl'))
+  return [
+    { hreflang: 'pl', href: pl },
+    { hreflang: 'en', href: canonicalUrl(localizedPath(name, 'en')) },
+    { hreflang: 'x-default', href: pl },
+  ]
 }
 
 // One mapping from route name to its `content.routes` entry; Record<RouteName, …>

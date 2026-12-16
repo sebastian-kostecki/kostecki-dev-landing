@@ -2,9 +2,11 @@
 import { ArrowRight } from '@lucide/vue'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import { useContent } from '@/composables/useContent'
+import { useLocalePaths } from '@/router/localized'
 import { COLLABORATION_ANCHOR } from '@/router/scroll'
 
 const content = useContent()
+const { href } = useLocalePaths()
 </script>
 
 <template>
@@ -21,7 +23,7 @@ const content = useContent()
       </p>
 
       <div class="mt-8">
-        <RouterLink :to="content.collaboration.cta.href" class="btn-primary">
+        <RouterLink :to="href(content.collaboration.cta.href)" class="btn-primary">
           {{ content.collaboration.cta.label }}
           <ArrowRight class="h-4 w-4" aria-hidden="true" />
         </RouterLink>

@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { installLocaleGuard } from '@/composables/useLocale'
 import { routes } from '@/router/routes'
 import { scrollBehavior } from '@/router/scroll'
 
@@ -7,5 +8,7 @@ const router = createRouter({
   routes,
   scrollBehavior,
 })
+
+installLocaleGuard(router)
 
 export default router

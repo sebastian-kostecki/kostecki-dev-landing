@@ -1,10 +1,12 @@
-import type { PageMeta } from '@/seo/page-meta'
+import type { Alternate, PageMeta } from '@/seo/page-meta'
 
 export interface InjectPage {
   appHtml: string
   meta: PageMeta
   jsonLd?: object
   noindex?: boolean
+  /** hreflang pair of the page; written as `<link rel="alternate">`. */
+  alternates?: Alternate[]
 }
 
 const APP_PLACEHOLDER = '<div id="app"></div>'
@@ -23,7 +25,11 @@ const TAGS = {
   'twitter:title': META_LINE('name', 'twitter:title'),
   'twitter:description': META_LINE('name', 'twitter:description'),
   canonical: /[ \t]*<link rel="canonical" href="[^"]*">[ \t]*\n?/g,
+  htmlLang: /<html lang="[^"]*">/g,
 } as const
+
+// Optional in the template: zero or more are replaced by the page's own set.
+const HREFLANG_LINKS = /[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">[ \t]*\n?/g
 
 type TagName = keyof typeof TAGS
 
@@ -56,7 +62,7 @@ function replaceTag(template: string, name: TagName, replacement: string): strin
 }
 
 export function injectPage(template: string, page: InjectPage): string {
-  const { appHtml, meta, jsonLd, noindex } = page
+  const { appHtml, meta, jsonLd, noindex, alternates = [] } = page
 
   assertOnce(template, '<div id="app"></div>', new RegExp(escapeRegExp(APP_PLACEHOLDER), 'g'))
   for (const name of Object.keys(TAGS) as TagName[]) assertOnce(template, name, TAGS[name])
@@ -66,6 +72,8 @@ export function injectPage(template: string, page: InjectPage): string {
   const description = escapeAttr(meta.description)
 
   let out = template
+  out = replaceTag(out, 'htmlLang', `<html lang="${escapeAttr(meta.lang)}">`)
+  out = out.replace(HREFLANG_LINKS, '')
   out = replaceTag(out, 'title', `<title>${escapeText(meta.title)}</title>`)
   out = replaceTag(out, 'description', `    <meta name="description" content="${description}">\n`)
   out = replaceTag(out, 'og:title', `    <meta property="og:title" content="${title}">\n`)
@@ -100,7 +108,10 @@ export function injectPage(template: string, page: InjectPage): string {
     out = replaceTag(out, 'og:url', `    <meta property="og:url" content="${url}">\n`)
   }
 
-  const headExtras: string[] = []
+  const headExtras: string[] = alternates.map(
+    ({ hreflang, href }) =>
+      `    <link rel="alternate" hreflang="${escapeAttr(hreflang)}" href="${escapeAttr(href)}">\n`,
+  )
   if (noindex) headExtras.push('    <meta name="robots" content="noindex">\n')
   if (jsonLd !== undefined) {
     // `<` escaped so a `</script>` inside a value cannot close the block.

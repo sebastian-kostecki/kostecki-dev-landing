@@ -5,10 +5,12 @@ import { Menu, X } from '@lucide/vue'
 import BrandMark from '@/components/ui/BrandMark.vue'
 import LanguageSwitcher from '@/components/ui/LanguageSwitcher.vue'
 import { useContent } from '@/composables/useContent'
+import { useLocalePaths } from '@/router/localized'
 
 const SCROLL_THRESHOLD_PX = 80
 
 const content = useContent()
+const { path, href } = useLocalePaths()
 const route = useRoute()
 const open = ref(false)
 const scrolledPastThreshold = ref(false)
@@ -16,7 +18,7 @@ const isMobile = ref(false)
 
 const hasCv = computed(() => content.value.cv.href.length > 0)
 const hasCvPdf = computed(() => content.value.cv.pdf.length > 0)
-const isHome = computed(() => route.path === '/')
+const isHome = computed(() => route.meta.page === 'home')
 const headerSolid = computed(() => {
   if (!isHome.value) return true
   if (open.value) return true
@@ -24,7 +26,7 @@ const headerSolid = computed(() => {
 })
 
 function isActive(to: string) {
-  return route.path === to
+  return route.path === href(to)
 }
 
 function updateScrollState() {
@@ -71,7 +73,7 @@ onUnmounted(() => {
     "
   >
     <div class="site-container flex h-16 items-center justify-between">
-      <RouterLink to="/" class="group flex items-center gap-3" :aria-label="content.ui.homeLabel">
+      <RouterLink :to="path('home')" class="group flex items-center gap-3" :aria-label="content.ui.homeLabel">
         <BrandMark class="transition-opacity group-hover:opacity-80" />
         <span class="font-mono text-sm font-semibold tracking-tight text-foreground">
           {{ content.ui.brandName }}
@@ -82,7 +84,7 @@ onUnmounted(() => {
         <RouterLink
           v-for="link in content.nav"
           :key="link.to"
-          :to="link.to"
+          :to="href(link.to)"
           class="group relative flex items-baseline gap-1.5 py-2 font-mono text-sm transition-colors"
           :class="
             isActive(link.to) ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
@@ -115,7 +117,7 @@ onUnmounted(() => {
         </a>
         <RouterLink
           v-else-if="hasCv"
-          :to="content.cv.href"
+          :to="href(content.cv.href)"
           class="btn-secondary !px-3 !py-1.5 text-xs"
         >
           {{ content.ui.downloadCv }}
@@ -139,7 +141,7 @@ onUnmounted(() => {
         <RouterLink
           v-for="link in content.nav"
           :key="link.to"
-          :to="link.to"
+          :to="href(link.to)"
           class="flex items-baseline gap-2 border-b border-border/40 py-3 font-mono text-sm transition-colors last:border-0"
           :class="
             isActive(link.to) ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
@@ -162,13 +164,13 @@ onUnmounted(() => {
           </a>
           <RouterLink
             v-else-if="hasCv"
-            :to="content.cv.href"
+            :to="href(content.cv.href)"
             class="btn-secondary !px-3 !py-1.5 text-xs"
             @click="open = false"
           >
             {{ content.ui.downloadCv }}
           </RouterLink>
-          <RouterLink to="/contact" class="btn-primary !px-3 !py-1.5 text-xs" @click="open = false">
+          <RouterLink :to="path('contact')" class="btn-primary !px-3 !py-1.5 text-xs" @click="open = false">
             {{ content.ui.contactCta }}
           </RouterLink>
         </div>
