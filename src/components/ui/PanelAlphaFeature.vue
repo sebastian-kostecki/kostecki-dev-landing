@@ -11,11 +11,11 @@ defineProps<{
   <article class="panel panel-hover relative overflow-hidden rounded-md p-6 sm:p-8">
     <div
       aria-hidden="true"
-      class="absolute top-0 right-0 h-48 w-48 translate-x-1/3 -translate-y-1/3 rounded-full bg-primary/10 blur-3xl"
+      class="absolute top-0 right-0 h-48 w-48 translate-x-1/3 -translate-y-1/3 rounded-full bg-primary/5 blur-3xl"
     />
 
     <div class="relative">
-      <p class="eyebrow text-primary">
+      <p class="eyebrow">
         {{ project.eyebrow }}
       </p>
 
@@ -29,10 +29,10 @@ defineProps<{
           >
             <template v-if="project.context.employer">
               <span>{{ project.context.employer }}</span>
-              <span aria-hidden="true" class="text-primary">/</span>
+              <span aria-hidden="true">/</span>
             </template>
             <span>{{ project.context.role }}</span>
-            <span aria-hidden="true" class="text-primary">/</span>
+            <span aria-hidden="true">/</span>
             <span>{{ project.context.period }}</span>
           </div>
           <p class="mt-4 max-w-xl leading-relaxed text-muted-foreground">
@@ -73,14 +73,14 @@ defineProps<{
               :key="responsibility"
               class="flex gap-3 text-sm leading-relaxed text-muted-foreground"
             >
-              <Check class="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+              <Check class="mt-0.5 h-4 w-4 shrink-0 text-foreground" />
               <span>{{ responsibility }}</span>
             </li>
             <li
               v-if="project.openSourceContribution"
               class="flex gap-3 text-sm leading-relaxed text-muted-foreground"
             >
-              <Check class="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+              <Check class="mt-0.5 h-4 w-4 shrink-0 text-foreground" />
               <div>
                 <span>{{ project.openSourceContribution.text }}</span>
                 <p class="mt-1 text-xs text-muted-foreground/80">
@@ -95,7 +95,7 @@ defineProps<{
                       :href="link.url"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="link-inline text-primary underline-offset-4 hover:underline"
+                      class="link-inline"
                     >
                       {{ link.title }}
                       <ArrowUpRight class="h-3 w-3" aria-hidden="true" />

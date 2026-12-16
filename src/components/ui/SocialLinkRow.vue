@@ -36,7 +36,7 @@ const isExternal = computed(() => !props.href.startsWith('mailto:'))
     :rel="isExternal ? 'noopener noreferrer' : undefined"
   >
     <span
-      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-primary/25 bg-primary/10 text-primary"
+      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-secondary text-foreground"
     >
       <Icon :icon="iconName" class="h-5 w-5" />
     </span>

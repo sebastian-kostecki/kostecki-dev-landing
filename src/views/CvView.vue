@@ -24,7 +24,7 @@ function printCv() {
     <div class="relative mx-auto max-w-4xl px-4 pt-24 pb-24 sm:px-6 lg:px-8 print:p-0">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4 print:hidden">
         <div>
-          <p class="eyebrow text-primary">
+          <p class="eyebrow">
             {{ content.cv.title }}
           </p>
           <p class="mt-3 max-w-xl text-sm text-muted-foreground">{{ content.cv.intro }}</p>

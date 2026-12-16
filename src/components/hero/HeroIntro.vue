@@ -8,8 +8,7 @@ const content = useContent()
 <template>
   <div>
     <div class="flex items-center gap-3">
-      <span class="h-1.5 w-1.5 rounded-full bg-primary" />
-      <p class="eyebrow text-primary">
+      <p class="eyebrow">
         {{ content.hero.label }}
       </p>
     </div>

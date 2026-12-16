@@ -84,7 +84,7 @@ const featuredPersonal = computed(() =>
         <div class="mt-10">
           <RouterLink
             to="/projects"
-            class="inline-flex min-h-6 items-center gap-2 font-mono text-sm font-semibold text-primary transition-colors hover:text-primary-glow"
+            class="inline-flex min-h-6 items-center gap-2 font-mono text-sm font-semibold text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:text-primary-glow hover:decoration-primary-glow"
           >
             {{ content.ui.seeAllProjects }}
             <ArrowRight class="h-4 w-4" />

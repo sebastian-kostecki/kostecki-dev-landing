@@ -26,7 +26,7 @@ const content = useContent()
           <h3 class="font-mono text-lg font-semibold text-card-foreground">
             {{ service.title }}
           </h3>
-          <p class="mt-2 font-mono text-xs leading-relaxed text-primary-glow">
+          <p class="mt-2 font-mono text-xs leading-relaxed text-muted-foreground">
             {{ service.scope }}
           </p>
           <p class="mt-4 text-sm leading-relaxed text-muted-foreground">{{ service.outcome }}</p>

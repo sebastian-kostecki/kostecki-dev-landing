@@ -67,12 +67,12 @@
     background:
       radial-gradient(
         ellipse 70% 55% at 15% -10%,
-        color-mix(in oklab, var(--color-primary) 30%, transparent),
+        color-mix(in oklab, var(--color-primary) 10%, transparent),
         transparent 70%
       ),
       radial-gradient(
         ellipse 60% 50% at 90% 10%,
-        color-mix(in oklab, var(--color-primary-glow) 16%, transparent),
+        color-mix(in oklab, var(--color-primary-glow) 5%, transparent),
         transparent 70%
       );
   }
@@ -96,7 +96,7 @@
   .panel {
     background: linear-gradient(
       160deg,
-      color-mix(in oklab, var(--color-card) 92%, var(--color-primary) 8%),
+      color-mix(in oklab, var(--color-card) 97%, var(--color-primary) 3%),
       var(--color-card)
     );
     border: 1px solid var(--color-border);
@@ -126,7 +126,7 @@
   .rule-accent {
     background: linear-gradient(
       to right,
-      color-mix(in oklab, var(--color-primary) 70%, transparent),
+      color-mix(in oklab, var(--color-foreground) 25%, transparent),
       transparent
     );
   }
@@ -136,14 +136,14 @@
     @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
   }
 
-  /* Small mono label (section labels, card eyebrows). Color is set where it is used. */
+  /* Small mono label (section labels, card eyebrows): neutral grey, red is kept for highlights. */
   .eyebrow {
-    @apply font-mono text-xs tracking-[0.1em] uppercase;
+    @apply font-mono text-xs tracking-[0.1em] text-muted-foreground uppercase;
   }
 
-  /* Text link with a 24 px minimum hit area; the color stays as before. */
+  /* Text link with a 24 px minimum hit area: white with a faint underline, red only on hover. */
   .link-inline {
-    @apply inline-flex min-h-6 items-center gap-1.5 font-mono text-xs font-medium;
+    @apply inline-flex min-h-6 items-center gap-1.5 font-mono text-xs font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:text-primary-glow hover:decoration-primary-glow;
   }
 
   /* A last card without a pair stretches over the whole row at the given breakpoint. */

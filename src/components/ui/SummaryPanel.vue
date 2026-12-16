@@ -6,7 +6,7 @@ const content = useContent()
 
 <template>
   <section class="panel rounded-md p-6 sm:p-8" aria-labelledby="summary-heading">
-    <h2 id="summary-heading" class="eyebrow text-primary">
+    <h2 id="summary-heading" class="eyebrow">
       {{ content.summary.title }}
     </h2>
     <dl class="mt-5 grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-1">
@@ -18,7 +18,7 @@ const content = useContent()
           <a
             v-if="item.href"
             :href="item.href"
-            class="inline-flex min-h-6 items-center text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+            class="inline-flex min-h-6 items-center link-inline text-sm"
             >{{ item.value }}</a
           >
           <template v-else>{{ item.value }}</template>

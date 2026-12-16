@@ -15,7 +15,7 @@ withDefaults(
 
 <template>
   <section class="panel rounded-md p-6 sm:p-8">
-    <p class="eyebrow text-primary">
+    <p class="eyebrow">
       {{ group.eyebrow }}
     </p>
 
@@ -29,9 +29,9 @@ withDefaults(
         >
           <template v-if="!compact">
             <span>{{ group.context.employer }}</span>
-            <span aria-hidden="true" class="text-primary">/</span>
+            <span aria-hidden="true">/</span>
             <span>{{ group.context.role }}</span>
-            <span aria-hidden="true" class="text-primary">/</span>
+            <span aria-hidden="true">/</span>
           </template>
           <span>{{ group.context.period }}</span>
         </div>
@@ -41,7 +41,7 @@ withDefaults(
         </p>
       </div>
 
-      <div v-if="compact" class="shrink-0 border-l-2 border-primary pl-4">
+      <div v-if="compact" class="shrink-0 border-l-2 border-foreground/20 pl-4">
         <p class="font-mono text-3xl font-bold text-primary">{{ group.items.length }}</p>
         <p class="mt-1 max-w-52 text-sm text-muted-foreground">{{ group.compactLabel }}</p>
       </div>

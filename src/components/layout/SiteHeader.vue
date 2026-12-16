@@ -71,7 +71,7 @@ onUnmounted(() => {
     <div class="site-container flex h-16 items-center justify-between">
       <RouterLink to="/" class="group flex items-center gap-3" :aria-label="content.ui.homeLabel">
         <span
-          class="flex h-8 w-8 items-center justify-center rounded-sm border border-primary/40 bg-primary/10 font-mono text-xs font-bold text-primary transition-colors group-hover:bg-primary/20"
+          class="flex h-8 w-8 items-center justify-center rounded-sm border border-border bg-secondary font-mono text-xs font-bold text-foreground transition-colors group-hover:bg-secondary/60"
         >
           &lt;/&gt;
         </span>
@@ -92,7 +92,7 @@ onUnmounted(() => {
         >
           <span
             class="text-xs"
-            :class="isActive(link.to) ? 'text-primary' : 'text-muted-foreground/60'"
+            :class="isActive(link.to) ? 'text-foreground' : 'text-muted-foreground/60'"
           >
             {{ link.index }}
           </span>
@@ -132,7 +132,7 @@ onUnmounted(() => {
           :to="link.to"
           class="flex items-baseline gap-2 border-b border-border/40 py-3 font-mono text-sm transition-colors last:border-0"
           :class="
-            isActive(link.to) ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
+            isActive(link.to) ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
           "
           @click="open = false"
         >

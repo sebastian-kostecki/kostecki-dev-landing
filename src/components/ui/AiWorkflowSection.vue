@@ -38,7 +38,7 @@ function stepIndex(index: number) {
       />
 
       <article class="panel mb-12 rounded-md p-6 sm:p-8">
-        <p class="eyebrow text-primary">
+        <p class="eyebrow">
           {{ content.aiWorkflow.example.eyebrow }}
         </p>
         <h3 class="mt-3 font-mono text-xl font-semibold text-card-foreground">
@@ -59,7 +59,7 @@ function stepIndex(index: number) {
             :href="link.url"
             target="_blank"
             rel="noopener noreferrer"
-            class="link-inline text-primary transition-colors hover:text-primary-glow"
+            class="link-inline"
           >
             {{ link.title }}
             <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
@@ -82,7 +82,7 @@ function stepIndex(index: number) {
               :href="item.url"
               target="_blank"
               rel="noopener noreferrer"
-              class="link-inline break-all text-primary transition-colors hover:text-primary-glow"
+              class="link-inline break-all"
             >
               {{ item.project }} / {{ archiveFolderLabel(item.url) }}
               <ArrowUpRight class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -102,7 +102,7 @@ function stepIndex(index: number) {
             :href="link.url"
             target="_blank"
             rel="noopener noreferrer"
-            class="link-inline text-primary transition-colors hover:text-primary-glow"
+            class="link-inline"
           >
             {{ link.title }}
             <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
@@ -116,7 +116,7 @@ function stepIndex(index: number) {
           :key="step.title"
           class="panel flex flex-col rounded-md p-5"
         >
-          <span class="eyebrow text-primary">{{ stepIndex(i) }}</span>
+          <span class="eyebrow">{{ stepIndex(i) }}</span>
           <h3 class="mt-3 font-mono text-base font-semibold text-card-foreground">
             {{ step.title }}
           </h3>
@@ -126,7 +126,7 @@ function stepIndex(index: number) {
             :href="step.link.url"
             target="_blank"
             rel="noopener noreferrer"
-            class="mt-4 link-inline text-primary transition-colors hover:text-primary-glow"
+            class="mt-4 link-inline"
           >
             {{ step.link.title }}
             <ArrowUpRight class="h-3.5 w-3.5" />

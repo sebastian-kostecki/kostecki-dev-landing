@@ -16,7 +16,7 @@ const content = useContent()
   <article class="panel panel-hover overflow-hidden rounded-md">
     <div class="grid" :class="project.image ? 'lg:grid-cols-[1fr_1.1fr]' : ''">
       <div class="flex flex-col p-6 sm:p-8">
-        <p class="eyebrow text-primary">
+        <p class="eyebrow">
           {{ content.ui.featuredProjectLabel }}
         </p>
         <h3 class="mt-4 font-mono text-2xl font-bold text-card-foreground">{{ project.title }}</h3>
@@ -31,7 +31,7 @@ const content = useContent()
             :key="highlight"
             class="flex gap-3 text-sm leading-relaxed text-muted-foreground"
           >
-            <Check class="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+            <Check class="mt-0.5 h-4 w-4 shrink-0 text-foreground" />
             <span>{{ highlight }}</span>
           </li>
         </ul>

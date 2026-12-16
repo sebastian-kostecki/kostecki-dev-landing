@@ -35,7 +35,7 @@ const repoUrl = computed(() => {
       <div class="flex items-center gap-3">
         <span
           v-if="status"
-          class="rounded-sm border border-primary/30 bg-primary/10 px-2 py-0.5 font-mono text-xs tracking-wider text-primary uppercase"
+          class="rounded-sm border border-border bg-secondary px-2 py-0.5 font-mono text-xs tracking-wider text-muted-foreground uppercase"
         >
           {{ status }}
         </span>
@@ -70,7 +70,7 @@ const repoUrl = computed(() => {
         :href="demoUrl"
         target="_blank"
         rel="noopener noreferrer"
-        class="link-inline text-primary transition-colors hover:text-primary-glow"
+        class="link-inline"
       >
         {{ content.ui.liveDemo }}
         <ArrowUpRight class="h-3.5 w-3.5" />
@@ -80,7 +80,7 @@ const repoUrl = computed(() => {
         :href="repoUrl"
         target="_blank"
         rel="noopener noreferrer"
-        class="link-inline text-primary transition-colors hover:text-primary-glow"
+        class="link-inline"
       >
         {{ content.ui.sourceCode }}
         <Icon icon="simple-icons:github" class="h-3.5 w-3.5" />

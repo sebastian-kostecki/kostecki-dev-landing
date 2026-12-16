@@ -16,7 +16,7 @@ withDefaults(
 <template>
   <div class="mb-12" :class="centered ? 'mx-auto max-w-2xl text-center' : ''">
     <div v-if="index" class="flex items-center gap-3" :class="centered ? 'justify-center' : ''">
-      <span class="eyebrow font-medium text-primary" data-section-label>{{ index }}</span>
+      <span class="eyebrow font-medium" data-section-label>{{ index }}</span>
       <span aria-hidden="true" class="rule-accent h-px w-16" />
     </div>
     <h2

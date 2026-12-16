@@ -29,7 +29,7 @@ const host = computed(() => (liveLink.value ? hostOf(liveLink.value.url) : ''))
       class="aspect-[16/9] w-full border-b border-border object-cover object-top"
     />
     <div class="flex flex-1 flex-col p-5">
-      <p class="eyebrow text-primary">
+      <p class="eyebrow">
         {{ content.ui.featuredProjectLabel }}
       </p>
       <h3 class="mt-2 font-mono text-lg font-semibold text-card-foreground">
@@ -57,7 +57,7 @@ const host = computed(() => (liveLink.value ? hostOf(liveLink.value.url) : ''))
           :href="liveLink.url"
           target="_blank"
           rel="noopener noreferrer"
-          class="link-inline w-fit text-primary transition-colors hover:text-primary-glow"
+          class="link-inline w-fit"
         >
           {{ host }}
           <ArrowUpRight class="h-3.5 w-3.5" />
@@ -67,7 +67,7 @@ const host = computed(() => (liveLink.value ? hostOf(liveLink.value.url) : ''))
           :href="repoLink.url"
           target="_blank"
           rel="noopener noreferrer"
-          class="link-inline w-fit text-primary transition-colors hover:text-primary-glow"
+          class="link-inline w-fit"
         >
           <Icon icon="simple-icons:github" class="h-3.5 w-3.5" />
           {{ repoLink.title }}

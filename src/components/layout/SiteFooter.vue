@@ -48,7 +48,7 @@ const year = new Date().getFullYear()
         </p>
         <p class="font-mono text-xs text-muted-foreground">
           {{ content.ui.footerStack }}
-          <span aria-hidden="true" class="mx-2 text-primary">/</span>
+          <span aria-hidden="true" class="mx-2">/</span>
           <a
             :href="SITE_REPO_URL"
             target="_blank"
