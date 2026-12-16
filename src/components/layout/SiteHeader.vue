@@ -68,7 +68,7 @@ onUnmounted(() => {
         : 'border-transparent bg-transparent'
     "
   >
-    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <div class="site-container flex h-16 items-center justify-between">
       <RouterLink to="/" class="group flex items-center gap-3" :aria-label="content.ui.homeLabel">
         <span
           class="flex h-8 w-8 items-center justify-center rounded-sm border border-primary/40 bg-primary/10 font-mono text-xs font-bold text-primary transition-colors group-hover:bg-primary/20"
@@ -91,7 +91,7 @@ onUnmounted(() => {
           "
         >
           <span
-            class="text-[10px]"
+            class="text-xs"
             :class="isActive(link.to) ? 'text-primary' : 'text-muted-foreground/60'"
           >
             {{ link.index }}
@@ -107,7 +107,7 @@ onUnmounted(() => {
 
       <div class="hidden items-center gap-3 md:flex">
         <LanguageSwitcher />
-        <RouterLink v-if="hasCv" :to="content.cv.href" class="btn-secondary !px-3 !py-2 text-xs">
+        <RouterLink v-if="hasCv" :to="content.cv.href" class="btn-secondary !px-3 !py-1.5 text-xs">
           {{ content.ui.downloadCv }}
         </RouterLink>
       </div>
@@ -125,10 +125,7 @@ onUnmounted(() => {
     </div>
 
     <div v-if="open" class="border-t border-border/60 bg-background md:hidden">
-      <nav
-        class="mx-auto flex max-w-6xl flex-col px-4 py-2 sm:px-6"
-        :aria-label="content.ui.navLabel"
-      >
+      <nav class="site-container flex flex-col py-2" :aria-label="content.ui.navLabel">
         <RouterLink
           v-for="link in content.nav"
           :key="link.to"
@@ -139,7 +136,7 @@ onUnmounted(() => {
           "
           @click="open = false"
         >
-          <span class="text-[10px] text-muted-foreground/60">{{ link.index }}</span>
+          <span class="text-xs text-muted-foreground/60">{{ link.index }}</span>
           {{ link.label }}
         </RouterLink>
         <div class="flex items-center gap-3 py-3">
@@ -147,7 +144,7 @@ onUnmounted(() => {
           <RouterLink
             v-if="hasCv"
             :to="content.cv.href"
-            class="btn-secondary !px-3 !py-2 text-xs"
+            class="btn-secondary !px-3 !py-1.5 text-xs"
             @click="open = false"
           >
             {{ content.ui.downloadCv }}

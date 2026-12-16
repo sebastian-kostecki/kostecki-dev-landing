@@ -138,7 +138,7 @@
     "generated": "Generated from kostecki.dev"
   },
   "about": {
-    "index": "01 / About",
+    "index": "About",
     "title": "Who I am",
     "paragraphs": [
       "For {years:modulesGarden} I've been building PHP backends, mostly in Laravel. I work on PanelAlpha, a platform for hosting projects on your own servers, from WordPress to any app from Git. I'm closest to hosting control panel integrations (cPanel, Plesk, DirectAdmin), and I also contribute to the open-source PanelAlpha Engine. I've always wanted to program and build things of my own: I like technology and solving problems.",
@@ -255,7 +255,7 @@
     "closing": "The agent speeds up writing. Context, tests and review decide what stays."
   },
   "skills": {
-    "index": "03 / Skills",
+    "index": "Stack",
     "title": "Skills & Tools",
     "subtitle": "The stack I use to build and maintain backends — plus supporting competencies from commercial work.",
     "coreTitle": "Core stack",
@@ -365,11 +365,11 @@
   },
   "projects": {
     "homeExperience": {
-      "index": "02 / Experience",
+      "index": "Work",
       "title": "Experience",
       "subtitle": "The scope of my work on PanelAlpha, including contributions to the open-source PanelAlpha Engine, and WHMCS modules for ModulesGarden."
     },
-    "index": "01 / Projects",
+    "index": "Portfolio",
     "title": "Selected projects",
     "subtitle": "Products and tools I have developed commercially, supported by selected personal projects.",
     "featured": {
@@ -439,7 +439,7 @@
       ]
     },
     "personal": {
-      "index": "02 / Personal projects",
+      "index": "After hours",
       "title": "Personal projects",
       "subtitle": "Products I build after hours. Three of them run in production on my own VPS.",
       "items": [
@@ -567,13 +567,13 @@
       ]
     },
     "homeProducts": {
-      "index": "03 / Own products",
+      "index": "Products",
       "title": "Own products in production",
       "subtitle": "Products I build after hours and run on my own VPS. Full descriptions are on the projects page."
     }
   },
   "collaboration": {
-    "index": "04 / Work with me",
+    "index": "Freelance",
     "title": "Work with me",
     "subtitle": "After hours, I take on projects in two areas.",
     "services": [
@@ -594,7 +594,7 @@
     }
   },
   "contact": {
-    "index": "04 / Contact",
+    "index": "Contact",
     "title": "Let's talk",
     "subtitle": "Interested in working together or chatting about PHP and Laravel backends? Get in touch — I usually reply within a day.",
     "methods": [

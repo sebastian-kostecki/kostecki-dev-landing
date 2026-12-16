@@ -29,7 +29,7 @@ const host = computed(() => (liveLink.value ? hostOf(liveLink.value.url) : ''))
       class="aspect-[16/9] w-full border-b border-border object-cover object-top"
     />
     <div class="flex flex-1 flex-col p-5">
-      <p class="font-mono text-[11px] tracking-[0.2em] text-primary uppercase">
+      <p class="eyebrow text-primary">
         {{ content.ui.featuredProjectLabel }}
       </p>
       <h3 class="mt-2 font-mono text-lg font-semibold text-card-foreground">
@@ -46,7 +46,7 @@ const host = computed(() => (liveLink.value ? hostOf(liveLink.value.url) : ''))
         <span
           v-for="tag in project.tags"
           :key="tag"
-          class="rounded-sm border border-border bg-secondary/60 px-2 py-1 font-mono text-[11px] text-secondary-foreground"
+          class="rounded-sm border border-border bg-secondary/60 px-2 py-1 font-mono text-xs text-secondary-foreground"
         >
           {{ tag }}
         </span>
@@ -57,7 +57,7 @@ const host = computed(() => (liveLink.value ? hostOf(liveLink.value.url) : ''))
           :href="liveLink.url"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex w-fit items-center gap-1.5 font-mono text-xs font-medium text-primary transition-colors hover:text-primary-glow"
+          class="link-inline w-fit text-primary transition-colors hover:text-primary-glow"
         >
           {{ host }}
           <ArrowUpRight class="h-3.5 w-3.5" />
@@ -67,7 +67,7 @@ const host = computed(() => (liveLink.value ? hostOf(liveLink.value.url) : ''))
           :href="repoLink.url"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex w-fit items-center gap-1.5 font-mono text-xs font-medium text-primary transition-colors hover:text-primary-glow"
+          class="link-inline w-fit text-primary transition-colors hover:text-primary-glow"
         >
           <Icon icon="simple-icons:github" class="h-3.5 w-3.5" />
           {{ repoLink.title }}

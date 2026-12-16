@@ -18,8 +18,12 @@ const locales: Locale[] = ['pl', 'en']
       v-for="code in locales"
       :key="code"
       type="button"
-      class="rounded-sm px-2 py-1 font-semibold uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-      :class="locale === code ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'"
+      class="min-h-6 rounded-sm px-2 py-1 font-semibold uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      :class="
+        locale === code
+          ? 'bg-primary-strong text-primary-foreground'
+          : 'text-muted-foreground hover:text-foreground'
+      "
       :aria-pressed="locale === code"
       @click="setLocale(code)"
     >

@@ -16,7 +16,7 @@ const content = useContent()
   <article class="panel panel-hover overflow-hidden rounded-md">
     <div class="grid" :class="project.image ? 'lg:grid-cols-[1fr_1.1fr]' : ''">
       <div class="flex flex-col p-6 sm:p-8">
-        <p class="font-mono text-xs tracking-[0.25em] text-primary uppercase">
+        <p class="eyebrow text-primary">
           {{ content.ui.featuredProjectLabel }}
         </p>
         <h3 class="mt-4 font-mono text-2xl font-bold text-card-foreground">{{ project.title }}</h3>
@@ -40,7 +40,7 @@ const content = useContent()
           <span
             v-for="tag in project.tags"
             :key="tag"
-            class="rounded-sm border border-border bg-secondary/60 px-2 py-1 font-mono text-[11px] text-secondary-foreground"
+            class="rounded-sm border border-border bg-secondary/60 px-2 py-1 font-mono text-xs text-secondary-foreground"
           >
             {{ tag }}
           </span>

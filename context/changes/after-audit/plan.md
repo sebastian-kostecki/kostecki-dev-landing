@@ -1090,14 +1090,14 @@ E2E w Playwright, na zbudowanym `dist/`, przy 1440 i 375 px:
 
 #### Automated
 
-- [ ] 3.1 Testy spójności E2E przechodzą (wcześniej czerwone): `pnpm test:e2e`
-- [ ] 3.2 Testy jednostkowe, type-check i lint przechodzą
-- [ ] 3.3 Build przechodzi: `pnpm build`
+- [x] 3.1 Testy spójności E2E przechodzą (wcześniej czerwone): `pnpm test:e2e`
+- [x] 3.2 Testy jednostkowe, type-check i lint przechodzą
+- [x] 3.3 Build przechodzi: `pnpm build`
 
 #### Manual
 
-- [ ] 3.4 Przy 1440 px, 768 px i 375 px strona wygląda spójnie, bez rozjechanych kart i ucięć
-- [ ] 3.5 Fokus klawiatury nadal widoczny na przyciskach i linkach
+- [x] 3.4 Przy 1440 px, 768 px i 375 px strona wygląda spójnie, bez rozjechanych kart i ucięć
+- [x] 3.5 Fokus klawiatury nadal widoczny na przyciskach i linkach
 
 ### Phase 4: Mniej czerwieni
 

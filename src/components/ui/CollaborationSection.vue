@@ -8,12 +8,8 @@ const content = useContent()
 </script>
 
 <template>
-  <section
-    :id="COLLABORATION_ANCHOR"
-    class="px-4 py-24 sm:px-6 lg:px-8"
-    aria-labelledby="collaboration-heading"
-  >
-    <div class="mx-auto max-w-6xl">
+  <section :id="COLLABORATION_ANCHOR" class="py-24" aria-labelledby="collaboration-heading">
+    <div class="site-container">
       <SectionHeading
         heading-id="collaboration-heading"
         :index="content.collaboration.index"

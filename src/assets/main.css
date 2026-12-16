@@ -7,13 +7,14 @@
   --color-card-foreground: #ffffff;
   --color-primary: #e63946;
   --color-primary-foreground: #ffffff;
+  /* Button background: white text on it must reach 4.5:1 (4.85:1 rest, 5.84:1 hover). */
+  --color-primary-strong: #d62f3d;
+  --color-primary-strong-hover: #c02834;
   --color-primary-glow: #ff6b75;
   --color-secondary: #1a1a1e;
   --color-secondary-foreground: #ffffff;
   --color-muted: #1a1a1e;
   --color-muted-foreground: #a1a1aa;
-  --color-accent: #e63946;
-  --color-accent-hover: #ff4d5a;
   --color-border: rgb(255 255 255 / 0.1);
   --color-bg: #0c0c0e;
   --font-sans: 'Work Sans Variable', 'Work Sans', ui-sans-serif, system-ui, sans-serif;
@@ -130,12 +131,50 @@
     );
   }
 
-  .container {
-    @apply mx-auto w-full max-w-6xl;
+  /* One horizontal container for header, sections and footer. Padding lives here, not on <section>. */
+  .site-container {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Small mono label (section labels, card eyebrows). Color is set where it is used. */
+  .eyebrow {
+    @apply font-mono text-xs tracking-[0.1em] uppercase;
+  }
+
+  /* Text link with a 24 px minimum hit area; the color stays as before. */
+  .link-inline {
+    @apply inline-flex min-h-6 items-center gap-1.5 font-mono text-xs font-medium;
+  }
+
+  /* A last card without a pair stretches over the whole row at the given breakpoint. */
+  @media (min-width: 40rem) {
+    .fill-last-2-sm > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .fill-last-2-md > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .fill-last-3-lg > :last-child:nth-child(3n) {
+      grid-column: auto;
+    }
+
+    .fill-last-3-lg > :last-child:nth-child(3n + 1) {
+      grid-column: 1 / -1;
+    }
+
+    .fill-last-3-lg > :last-child:nth-child(3n + 2) {
+      grid-column: span 2;
+    }
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3 font-mono text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-primary-strong px-6 py-3 font-mono text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-strong-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background;
   }
 
   .btn-secondary {
@@ -198,7 +237,7 @@
   }
 
   .cv-heading {
-    @apply mb-4 font-mono text-xs font-semibold tracking-[0.25em] text-primary uppercase;
+    @apply mb-4 font-mono text-xs font-semibold tracking-[0.1em] text-primary uppercase;
   }
 }
 

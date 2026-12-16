@@ -28,8 +28,8 @@ function stepIndex(index: number) {
 </script>
 
 <template>
-  <section class="px-4 py-24 sm:px-6 lg:px-8" aria-labelledby="ai-workflow-heading">
-    <div class="mx-auto max-w-6xl">
+  <section class="py-24" aria-labelledby="ai-workflow-heading">
+    <div class="site-container">
       <SectionHeading
         heading-id="ai-workflow-heading"
         :index="content.aiWorkflow.index"
@@ -38,7 +38,7 @@ function stepIndex(index: number) {
       />
 
       <article class="panel mb-12 rounded-md p-6 sm:p-8">
-        <p class="font-mono text-xs tracking-[0.25em] text-primary uppercase">
+        <p class="eyebrow text-primary">
           {{ content.aiWorkflow.example.eyebrow }}
         </p>
         <h3 class="mt-3 font-mono text-xl font-semibold text-card-foreground">
@@ -46,7 +46,7 @@ function stepIndex(index: number) {
         </h3>
         <dl class="mt-6 grid gap-5 md:grid-cols-3">
           <div v-for="row in content.aiWorkflow.example.rows" :key="row.label">
-            <dt class="font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase">
+            <dt class="eyebrow text-muted-foreground">
               {{ row.label }}
             </dt>
             <dd class="mt-2 text-sm leading-relaxed text-foreground">{{ row.value }}</dd>
@@ -59,7 +59,7 @@ function stepIndex(index: number) {
             :href="link.url"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-primary transition-colors hover:text-primary-glow"
+            class="link-inline text-primary transition-colors hover:text-primary-glow"
           >
             {{ link.title }}
             <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
@@ -72,7 +72,7 @@ function stepIndex(index: number) {
           {{ content.aiWorkflow.proof.lead }}
         </p>
 
-        <ul class="mt-6 grid gap-4 md:grid-cols-2">
+        <ul class="fill-last-2-md mt-6 grid gap-4 md:grid-cols-2">
           <li
             v-for="item in content.aiWorkflow.proof.items"
             :key="item.url"
@@ -82,7 +82,7 @@ function stepIndex(index: number) {
               :href="item.url"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 break-all font-mono text-xs font-medium text-primary transition-colors hover:text-primary-glow"
+              class="link-inline break-all text-primary transition-colors hover:text-primary-glow"
             >
               {{ item.project }} / {{ archiveFolderLabel(item.url) }}
               <ArrowUpRight class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -102,7 +102,7 @@ function stepIndex(index: number) {
             :href="link.url"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-primary transition-colors hover:text-primary-glow"
+            class="link-inline text-primary transition-colors hover:text-primary-glow"
           >
             {{ link.title }}
             <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
@@ -116,7 +116,7 @@ function stepIndex(index: number) {
           :key="step.title"
           class="panel flex flex-col rounded-md p-5"
         >
-          <span class="font-mono text-xs tracking-[0.2em] text-primary">{{ stepIndex(i) }}</span>
+          <span class="eyebrow text-primary">{{ stepIndex(i) }}</span>
           <h3 class="mt-3 font-mono text-base font-semibold text-card-foreground">
             {{ step.title }}
           </h3>
@@ -126,7 +126,7 @@ function stepIndex(index: number) {
             :href="step.link.url"
             target="_blank"
             rel="noopener noreferrer"
-            class="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-primary transition-colors hover:text-primary-glow"
+            class="mt-4 link-inline text-primary transition-colors hover:text-primary-glow"
           >
             {{ step.link.title }}
             <ArrowUpRight class="h-3.5 w-3.5" />

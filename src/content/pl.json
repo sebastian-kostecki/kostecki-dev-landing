@@ -138,7 +138,7 @@
     "generated": "Wygenerowano z kostecki.dev"
   },
   "about": {
-    "index": "01 / O mnie",
+    "index": "O mnie",
     "title": "Kim jestem",
     "paragraphs": [
       "Od {since:modulesGarden} buduję backend w PHP, głównie w Laravelu. Rozwijam PanelAlpha, platformę do hostingu projektów na własnych serwerach, od WordPressa po dowolne aplikacje z Gita. Najbliżej mi do integracji z panelami hostingowymi (cPanel, Plesk, DirectAdmin); przyczyniam się też do open-source'owego PanelAlpha Engine. Zawsze chciałem programować i tworzyć coś własnego: lubię technologie i rozwiązywanie problemów.",
@@ -255,7 +255,7 @@
     "closing": "Agent przyspiesza pisanie. Kontekst, testy i review decydują, co z tego zostaje."
   },
   "skills": {
-    "index": "03 / Umiejętności",
+    "index": "Stack",
     "title": "Umiejętności i narzędzia",
     "subtitle": "Stack, w którym buduję i utrzymuję backend — oraz kompetencje uzupełniające z pracy komercyjnej.",
     "coreTitle": "Stack podstawowy",
@@ -365,11 +365,11 @@
   },
   "projects": {
     "homeExperience": {
-      "index": "02 / Doświadczenie",
+      "index": "Praca",
       "title": "Doświadczenie",
       "subtitle": "Zakres mojej pracy przy PanelAlpha, w tym wkład w open-source'owy PanelAlpha Engine, oraz moduły WHMCS dla ModulesGarden."
     },
-    "index": "01 / Projekty",
+    "index": "Portfolio",
     "title": "Wybrane projekty",
     "subtitle": "Produkty i narzędzia, które rozwijałem komercyjnie — uzupełnione wybranymi projektami własnymi.",
     "featured": {
@@ -439,7 +439,7 @@
       ]
     },
     "personal": {
-      "index": "02 / Projekty własne",
+      "index": "Po godzinach",
       "title": "Projekty własne",
       "subtitle": "Produkty, które rozwijam po godzinach. Trzy z nich działają na produkcji na moim VPS-ie.",
       "items": [
@@ -567,13 +567,13 @@
       ]
     },
     "homeProducts": {
-      "index": "03 / Własne produkty",
+      "index": "Produkty",
       "title": "Własne produkty na produkcji",
       "subtitle": "Produkty, które buduję po godzinach i utrzymuję na własnym VPS-ie. Pełne opisy na stronie projektów."
     }
   },
   "collaboration": {
-    "index": "04 / Współpraca",
+    "index": "Zlecenia",
     "title": "Współpraca",
     "subtitle": "Po godzinach biorę projekty w dwóch obszarach.",
     "services": [
@@ -594,7 +594,7 @@
     }
   },
   "contact": {
-    "index": "04 / Kontakt",
+    "index": "Kontakt",
     "title": "Porozmawiajmy",
     "subtitle": "Zainteresowany współpracą lub rozmową o backendzie w PHP i Laravelu? Napisz — zwykle odpisuję w ciągu dnia.",
     "methods": [

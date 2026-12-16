@@ -11,15 +11,11 @@ withDefaults(
     compact: false,
   },
 )
-
-function itemIndex(index: number) {
-  return String(index + 1).padStart(2, '0')
-}
 </script>
 
 <template>
   <section class="panel rounded-md p-6 sm:p-8">
-    <p class="font-mono text-xs tracking-[0.25em] text-primary uppercase">
+    <p class="eyebrow text-primary">
       {{ group.eyebrow }}
     </p>
 
@@ -55,19 +51,14 @@ function itemIndex(index: number) {
       <span
         v-for="tag in group.tags"
         :key="tag"
-        class="rounded-sm border border-border bg-secondary/60 px-2.5 py-1 font-mono text-[11px] text-secondary-foreground"
+        class="rounded-sm border border-border bg-secondary/60 px-2.5 py-1 font-mono text-xs text-secondary-foreground"
       >
         {{ tag }}
       </span>
     </div>
 
-    <div v-if="!compact" class="mt-7 grid gap-3 md:grid-cols-2">
-      <CommercialProjectItem
-        v-for="(item, index) in group.items"
-        :key="item.title"
-        :item="item"
-        :index="itemIndex(index)"
-      />
+    <div v-if="!compact" class="fill-last-2-md mt-7 grid gap-3 md:grid-cols-2">
+      <CommercialProjectItem v-for="item in group.items" :key="item.title" :item="item" />
     </div>
   </section>
 </template>

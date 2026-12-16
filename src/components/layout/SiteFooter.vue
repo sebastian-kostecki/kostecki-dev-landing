@@ -9,7 +9,7 @@ const year = new Date().getFullYear()
 
 <template>
   <footer class="w-full bg-background print:hidden">
-    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="site-container py-12">
       <div class="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p class="font-mono text-sm font-semibold text-foreground">{{ content.ui.brandName }}</p>
@@ -21,7 +21,7 @@ const year = new Date().getFullYear()
             v-for="link in content.nav"
             :key="link.to"
             :to="link.to"
-            class="font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
+            class="inline-flex min-h-6 items-center font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
           >
             {{ link.label }}
           </RouterLink>
@@ -53,7 +53,7 @@ const year = new Date().getFullYear()
             :href="SITE_REPO_URL"
             target="_blank"
             rel="noopener noreferrer"
-            class="transition-colors hover:text-primary"
+            class="inline-flex min-h-6 items-center transition-colors hover:text-primary"
           >
             {{ content.ui.siteSource }}
           </a>

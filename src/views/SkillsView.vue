@@ -10,7 +10,7 @@ const content = useContent()
 <template>
   <div class="relative">
     <div aria-hidden="true" class="gradient-hero absolute inset-x-0 top-0 h-80" />
-    <div class="relative mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:px-8">
+    <div class="site-container relative py-24">
       <SectionHeading
         :index="content.skills.index"
         :title="content.skills.title"
@@ -28,7 +28,7 @@ const content = useContent()
               {{ content.skills.core.length }}
             </span>
           </div>
-          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="fill-last-2-sm fill-last-3-lg grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <SkillBadge
               v-for="skill in content.skills.core"
               :key="skill.name"
@@ -42,7 +42,7 @@ const content = useContent()
         </section>
 
         <section :aria-label="content.skills.competenciesLabel">
-          <div class="grid gap-5 md:grid-cols-2">
+          <div class="fill-last-2-md grid gap-5 md:grid-cols-2">
             <SkillCompetencyCard
               v-for="category in content.skills.categories"
               :key="category.name"

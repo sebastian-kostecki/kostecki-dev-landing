@@ -7,7 +7,6 @@ import { useContent } from '@/composables/useContent'
 
 const props = defineProps<{
   project: Project
-  index?: string
 }>()
 
 const content = useContent()
@@ -34,10 +33,9 @@ const repoUrl = computed(() => {
   <article class="panel panel-hover group relative flex flex-col rounded-md p-6">
     <div class="flex items-start justify-between gap-4">
       <div class="flex items-center gap-3">
-        <span v-if="index" class="font-mono text-xs tracking-[0.2em] text-primary">{{ index }}</span>
         <span
           v-if="status"
-          class="rounded-sm border border-primary/30 bg-primary/10 px-2 py-0.5 font-mono text-[10px] tracking-wider text-primary uppercase"
+          class="rounded-sm border border-primary/30 bg-primary/10 px-2 py-0.5 font-mono text-xs tracking-wider text-primary uppercase"
         >
           {{ status }}
         </span>
@@ -57,7 +55,7 @@ const repoUrl = computed(() => {
       <span
         v-for="tag in project.tags"
         :key="tag"
-        class="rounded-sm border border-border bg-secondary/60 px-2 py-1 font-mono text-[11px] text-secondary-foreground"
+        class="rounded-sm border border-border bg-secondary/60 px-2 py-1 font-mono text-xs text-secondary-foreground"
       >
         {{ tag }}
       </span>
@@ -72,7 +70,7 @@ const repoUrl = computed(() => {
         :href="demoUrl"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-primary transition-colors hover:text-primary-glow"
+        class="link-inline text-primary transition-colors hover:text-primary-glow"
       >
         {{ content.ui.liveDemo }}
         <ArrowUpRight class="h-3.5 w-3.5" />
@@ -82,7 +80,7 @@ const repoUrl = computed(() => {
         :href="repoUrl"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+        class="link-inline text-primary transition-colors hover:text-primary-glow"
       >
         {{ content.ui.sourceCode }}
         <Icon icon="simple-icons:github" class="h-3.5 w-3.5" />

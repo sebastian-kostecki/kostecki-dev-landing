@@ -18,7 +18,7 @@ defineProps<{
       <li
         v-for="tag in category.tags"
         :key="tag"
-        class="rounded-sm border border-border bg-secondary/60 px-2.5 py-1 font-mono text-[11px] text-secondary-foreground"
+        class="rounded-sm border border-border bg-secondary/60 px-2.5 py-1 font-mono text-xs text-secondary-foreground"
       >
         {{ tag }}
       </li>

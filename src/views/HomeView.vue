@@ -26,15 +26,15 @@ const featuredPersonal = computed(() =>
       <div aria-hidden="true" class="grid-lines absolute inset-0" />
 
       <div
-        class="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pt-24 pb-24 sm:px-6 sm:pt-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:px-8 lg:pt-40"
+        class="site-container relative grid items-center gap-12 pt-24 pb-24 sm:pt-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:pt-40"
       >
         <HeroIntro />
         <SummaryPanel />
       </div>
     </section>
 
-    <section class="px-4 py-24 sm:px-6 lg:px-8">
-      <div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12">
+    <section class="py-24">
+      <div class="site-container grid gap-10 lg:grid-cols-12">
         <div class="lg:col-span-4">
           <SectionHeading :index="content.about.index" :title="content.about.title" />
           <div class="corner-frame mx-3 max-w-[11rem] sm:max-w-[15rem]">
@@ -51,8 +51,8 @@ const featuredPersonal = computed(() =>
       </div>
     </section>
 
-    <section class="px-4 py-24 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-6xl">
+    <section class="py-24">
+      <div class="site-container">
         <SectionHeading
           :index="content.projects.homeExperience.index"
           :title="content.projects.homeExperience.title"
@@ -67,8 +67,8 @@ const featuredPersonal = computed(() =>
 
     <AiWorkflowSection />
 
-    <section class="px-4 py-24 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-6xl">
+    <section class="py-24">
+      <div class="site-container">
         <SectionHeading
           :index="content.projects.homeProducts.index"
           :title="content.projects.homeProducts.title"
@@ -84,7 +84,7 @@ const featuredPersonal = computed(() =>
         <div class="mt-10">
           <RouterLink
             to="/projects"
-            class="inline-flex items-center gap-2 font-mono text-sm font-semibold text-primary transition-colors hover:text-primary-glow"
+            class="inline-flex min-h-6 items-center gap-2 font-mono text-sm font-semibold text-primary transition-colors hover:text-primary-glow"
           >
             {{ content.ui.seeAllProjects }}
             <ArrowRight class="h-4 w-4" />

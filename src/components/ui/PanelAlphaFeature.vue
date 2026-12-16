@@ -15,7 +15,7 @@ defineProps<{
     />
 
     <div class="relative">
-      <p class="font-mono text-xs tracking-[0.25em] text-primary uppercase">
+      <p class="eyebrow text-primary">
         {{ project.eyebrow }}
       </p>
 
@@ -43,7 +43,7 @@ defineProps<{
             <span
               v-for="tag in project.tags"
               :key="tag"
-              class="rounded-sm border border-border bg-secondary/60 px-2.5 py-1 font-mono text-[11px] text-secondary-foreground"
+              class="rounded-sm border border-border bg-secondary/60 px-2.5 py-1 font-mono text-xs text-secondary-foreground"
             >
               {{ tag }}
             </span>
@@ -95,7 +95,7 @@ defineProps<{
                       :href="link.url"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1 font-mono text-xs text-primary underline-offset-4 hover:underline"
+                      class="link-inline text-primary underline-offset-4 hover:underline"
                     >
                       {{ link.title }}
                       <ArrowUpRight class="h-3 w-3" aria-hidden="true" />

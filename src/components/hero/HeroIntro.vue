@@ -9,7 +9,7 @@ const content = useContent()
   <div>
     <div class="flex items-center gap-3">
       <span class="h-1.5 w-1.5 rounded-full bg-primary" />
-      <p class="font-mono text-xs tracking-[0.15em] sm:tracking-[0.3em] text-primary uppercase">
+      <p class="eyebrow text-primary">
         {{ content.hero.label }}
       </p>
     </div>

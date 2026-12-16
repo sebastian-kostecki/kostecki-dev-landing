@@ -24,7 +24,7 @@ function printCv() {
     <div class="relative mx-auto max-w-4xl px-4 pt-24 pb-24 sm:px-6 lg:px-8 print:p-0">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4 print:hidden">
         <div>
-          <p class="font-mono text-xs tracking-[0.3em] text-primary uppercase">
+          <p class="eyebrow text-primary">
             {{ content.cv.title }}
           </p>
           <p class="mt-3 max-w-xl text-sm text-muted-foreground">{{ content.cv.intro }}</p>
@@ -34,7 +34,7 @@ function printCv() {
             <Printer class="h-4 w-4" />
             {{ content.cv.print }}
           </button>
-          <p class="font-mono text-[11px] text-muted-foreground">{{ content.cv.printHint }}</p>
+          <p class="font-mono text-xs text-muted-foreground">{{ content.cv.printHint }}</p>
         </div>
       </div>
 
@@ -126,7 +126,7 @@ function printCv() {
               >
                 <li v-for="item in project.highlights?.slice(0, 3)" :key="item">{{ item }}</li>
               </ul>
-              <p class="mt-2 font-mono text-[11px] text-muted-foreground">
+              <p class="mt-2 font-mono text-xs text-muted-foreground">
                 {{ project.tags.join(' · ') }}
               </p>
             </div>
@@ -155,7 +155,7 @@ function printCv() {
           </dl>
         </section>
 
-        <p class="mt-8 font-mono text-[10px] text-muted-foreground">{{ content.cv.generated }}</p>
+        <p class="mt-8 font-mono text-xs text-muted-foreground">{{ content.cv.generated }}</p>
       </article>
     </div>
   </div>
