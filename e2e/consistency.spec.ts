@@ -183,7 +183,10 @@ for (const path of MOBILE_PAGES) {
 
 // ---------- section labels ----------
 
-for (const path of ['/', '/projects', '/skills', '/contact']) {
+// Changed requirement (phase 9, UI smells audit): labels that repeated the H2 are gone from /, /projects and
+// /skills (see e2e/ui-smells.spec.ts). The only label left is "Contact" above "Let's talk",
+// and it still carries no number.
+for (const path of ['/contact']) {
   test(`section labels carry no numbers on ${path}`, async ({ page }, testInfo) => {
     onlyOn(DESKTOP, testInfo.project.name)
     await page.goto(path)
@@ -196,10 +199,9 @@ for (const path of ['/', '/projects', '/skills', '/contact']) {
 
 // ---------- grids without orphaned cards ----------
 
+// Changed requirement (phase 9): /skills and the WHMCS modules are lists now, not grids, so only
+// the personal projects grid on /projects is checked.
 const GRIDS: { path: string; width: number; label: string; selector: string }[] = [
-  { path: '/skills', width: 700, label: 'skills sm', selector: 'main section > div.grid' },
-  { path: '/skills', width: 1100, label: 'skills lg', selector: 'main section > div.grid' },
-  { path: '/projects', width: 800, label: 'WHMCS modules md', selector: 'section.panel > div.grid' },
   {
     path: '/projects',
     width: 700,

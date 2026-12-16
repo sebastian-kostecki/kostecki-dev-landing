@@ -1,7 +1,6 @@
 export interface NavItem {
   to: string
   label: string
-  index: string
 }
 
 export interface CtaLink {
@@ -13,13 +12,13 @@ export interface SkillItem {
   name: string
   icon?: string
   image?: string
-  level?: string
   usedIn?: string
 }
 
 export interface SkillCategory {
   name: string
-  description: string
+  /** Only where it says something the tags do not. */
+  description?: string
   tags: string[]
 }
 
@@ -63,7 +62,6 @@ export interface OpenSourceContribution {
 }
 
 export interface FeaturedProject {
-  eyebrow: string
   title: string
   context: CommercialWorkContext
   description: string
@@ -101,7 +99,6 @@ export interface AiWorkflowExampleRow {
 
 /** One archived change told end to end; every fact comes from the linked folder and PR. */
 export interface AiWorkflowExample {
-  eyebrow: string
   title: string
   rows: AiWorkflowExampleRow[]
   url: string
@@ -111,7 +108,6 @@ export interface AiWorkflowExample {
 }
 
 export interface AiWorkflow {
-  index: string
   title: string
   subtitle: string
   example: AiWorkflowExample
@@ -119,7 +115,6 @@ export interface AiWorkflow {
   steps: AiWorkflowStep[]
   /** Label of the link from the home section to the /workflow page. */
   moreLink: string
-  closing: string
 }
 
 export interface CommercialProjectItem {
@@ -128,18 +123,15 @@ export interface CommercialProjectItem {
 }
 
 export interface CommercialProjectGroup {
-  eyebrow: string
   title: string
   context: CommercialWorkContext
   description: string
   authorship: string
-  compactLabel: string
   tags: string[]
   items: CommercialProjectItem[]
 }
 
 export interface PersonalProjects {
-  index: string
   title: string
   subtitle: string
   items: Project[]
@@ -172,9 +164,7 @@ export interface RouteMetaCopy {
 
 export interface CvCopy {
   title: string
-  intro: string
   print: string
-  printHint: string
   summaryTitle: string
   experienceTitle: string
   productsTitle: string
@@ -196,7 +186,6 @@ export interface ContactBrief {
 }
 
 export interface Collaboration {
-  index: string
   title: string
   /** One sentence: what I can help with and how fast I reply. */
   sentence: string
@@ -238,14 +227,11 @@ export interface SiteContent {
     photoPlaceholder: string
     photoAlt: string
     contactCta: string
-    featuredProjectLabel: string
-    provesLabel: string
     backHome: string
     notFoundTitle: string
     notFoundBody: string
     brandName: string
     footerTagline: string
-    footerStack: string
   }
   nav: NavItem[]
   hero: {
@@ -268,15 +254,12 @@ export interface SiteContent {
   /** Quote from a manager; an empty `quote` hides the block. */
   recommendation: Recommendation
   about: {
-    index: string
     title: string
     paragraphs: string[]
   }
   aiWorkflow: AiWorkflow
   skills: {
-    index: string
     title: string
-    subtitle: string
     coreTitle: string
     coreDescription: string
     competenciesLabel: string
@@ -285,18 +268,13 @@ export interface SiteContent {
   }
   projects: {
     homeExperience: {
-      index: string
       title: string
-      subtitle: string
     }
     homeProducts: {
-      index: string
       title: string
       subtitle: string
     }
-    index: string
     title: string
-    subtitle: string
     featured: FeaturedProject
     commercialGroup: CommercialProjectGroup
     personal: PersonalProjects

@@ -11,10 +11,8 @@ const hasCv = computed(() => content.value.cv.href.length > 0)
 </script>
 
 <template>
-  <div class="relative">
-    <div aria-hidden="true" class="gradient-hero absolute inset-x-0 top-0 h-80" />
-    <div aria-hidden="true" class="grid-lines absolute inset-x-0 top-0 h-80" />
-    <div class="relative mx-auto max-w-3xl px-4 py-24 sm:px-6 lg:px-8">
+  <div>
+    <div class="mx-auto max-w-3xl px-4 py-24 sm:px-6 lg:px-8">
       <SectionHeading
         :index="content.contact.index"
         :title="content.contact.title"

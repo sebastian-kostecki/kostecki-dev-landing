@@ -17,7 +17,7 @@ const host = computed(() => (liveLink.value ? hostOf(liveLink.value.url) : ''))
 </script>
 
 <template>
-  <article class="panel panel-hover group flex flex-col overflow-hidden rounded-md">
+  <article class="panel flex flex-col overflow-hidden rounded-md">
     <img
       v-if="project.image"
       :src="project.image"
@@ -29,28 +29,18 @@ const host = computed(() => (liveLink.value ? hostOf(liveLink.value.url) : ''))
       class="aspect-[16/9] w-full border-b border-border object-cover object-top"
     />
     <div class="flex flex-1 flex-col p-5">
-      <p class="eyebrow">
-        {{ content.ui.featuredProjectLabel }}
-      </p>
-      <h3 class="mt-2 font-mono text-lg font-semibold text-card-foreground">
+      <h3 class="font-mono text-lg font-semibold text-card-foreground">
         {{ project.title }}
       </h3>
       <p v-if="project.nameGloss" class="mt-1 font-mono text-xs text-muted-foreground">
         {{ project.nameGloss }}
       </p>
       <p v-if="project.proves" class="mt-2 text-sm leading-relaxed text-muted-foreground">
-        <span class="font-mono text-xs text-foreground">{{ content.ui.provesLabel }}:</span>
         {{ project.proves }}
       </p>
-      <div class="mt-4 flex flex-1 flex-wrap content-start gap-1.5">
-        <span
-          v-for="tag in project.tags"
-          :key="tag"
-          class="rounded-sm border border-border bg-secondary/60 px-2 py-1 font-mono text-xs text-secondary-foreground"
-        >
-          {{ tag }}
-        </span>
-      </div>
+      <ul class="tag-list mt-4 flex-1 content-start">
+        <li v-for="tag in project.tags" :key="tag">{{ tag }}</li>
+      </ul>
       <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
         <a
           v-if="liveLink"

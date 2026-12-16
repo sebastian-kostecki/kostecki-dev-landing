@@ -18,17 +18,12 @@ const archiveTotal = computed(() =>
 <template>
   <div class="site-container py-24">
     <SectionHeading
-      :index="content.aiWorkflow.index"
       :title="content.aiWorkflow.proof.title"
       :subtitle="content.aiWorkflow.proof.lead"
     />
 
-    <ul class="fill-last-2-md grid gap-4 md:grid-cols-2">
-      <li
-        v-for="item in content.aiWorkflow.proof.items"
-        :key="item.url"
-        class="panel rounded-md p-5"
-      >
+    <ul class="divide-y divide-border border-y border-border">
+      <li v-for="item in content.aiWorkflow.proof.items" :key="item.url" class="py-5">
         <a :href="item.url" target="_blank" rel="noopener noreferrer" class="link-inline break-all">
           {{ item.project }} / {{ archiveFolderLabel(item.url) }}
           <ArrowUpRight class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

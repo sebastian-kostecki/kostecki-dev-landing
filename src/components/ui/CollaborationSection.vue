@@ -14,7 +14,6 @@ const { href } = useLocalePaths()
     <div class="site-container">
       <SectionHeading
         heading-id="collaboration-heading"
-        :index="content.collaboration.index"
         :title="content.collaboration.title"
       />
 

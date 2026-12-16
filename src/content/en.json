@@ -55,10 +55,7 @@
     "notFoundBody": "The page you're looking for doesn't exist or has been moved.",
     "brandName": "kostecki.dev",
     "footerTagline": "PHP & Laravel backend developer — APIs, integrations and infrastructure automation.",
-    "footerStack": "Laravel · PHP · Docker",
     "siteSource": "Source",
-    "featuredProjectLabel": "Personal project in production",
-    "provesLabel": "Proves",
     "photoPlaceholder": "Photo",
     "photoAlt": "Sebastian Kostecki",
     "contactCta": "Let's talk"
@@ -66,23 +63,19 @@
   "nav": [
     {
       "to": "/",
-      "label": "Home",
-      "index": "01"
+      "label": "Home"
     },
     {
       "to": "/projects",
-      "label": "Projects",
-      "index": "02"
+      "label": "Projects"
     },
     {
       "to": "/skills",
-      "label": "Skills",
-      "index": "03"
+      "label": "Skills"
     },
     {
       "to": "/contact",
-      "label": "Contact",
-      "index": "04"
+      "label": "Contact"
     }
   ],
   "hero": {
@@ -90,7 +83,7 @@
     "name": "Sebastian Kostecki",
     "valueProp": "Backends in",
     "valuePropAccent": "PHP and Laravel.",
-    "subtitle": "Hosting control panel integrations, WHMCS modules, features from the data model to logic running for customers. I write code with AI agents, in a process with tests and review that leaves public evidence.",
+    "subtitle": "Hosting control panel integrations, WHMCS modules, features from the data model to logic running for customers. I write code with AI agents, in a process with tests and review; the plans and PRs are in public repositories.",
     "ctaPrimary": {
       "label": "Let's talk",
       "href": "/contact"
@@ -134,9 +127,7 @@
     "href": "",
     "pdf": "",
     "title": "CV",
-    "intro": "A print-ready version of this site, built from the same data as every other page.",
     "print": "Save as PDF",
-    "printHint": "Opens the print dialog; choose “Save as PDF”.",
     "summaryTitle": "Profile",
     "experienceTitle": "Experience",
     "productsTitle": "Products of my own in production",
@@ -144,21 +135,18 @@
     "generated": "Generated from kostecki.dev"
   },
   "about": {
-    "index": "About",
     "title": "Who I am",
     "paragraphs": [
       "For {years:modulesGarden} I've been building PHP backends, mostly in Laravel. I work on PanelAlpha, a platform for hosting projects on your own servers, from WordPress to any app from Git. I'm closest to hosting control panel integrations (cPanel, Plesk, DirectAdmin), and I also contribute to the open-source PanelAlpha Engine. I've always wanted to program and build things of my own: I like technology and solving problems.",
       "I like owning a feature from the data model through to working business logic. When needed, I do frontend work too: lately I've been migrating the PanelAlpha interface to Vue 3 and TypeScript. In working with others I value directness. I take responsibility for a task and see it through to the end; I work on a live product, so I care about code that actually works for customers.",
-      "After hours I build three products of my own that run in production, Domowy Skarbnik, Root Keeper and Menu Maker, on my own VPS behind Traefik. I keep learning to work with AI: I read, test tools and take part in courses (10xDevs among them). I write code with AI agents in a process with tests and review — I'm the one accountable for what reaches production.",
+      "After hours I build three products of my own that run in production, Domowy Skarbnik, Root Keeper and Menu Maker, on my own VPS behind Traefik. I keep learning to work with AI: I read, test tools and take part in courses (10xDevs among them). I write code with AI agents in a process with tests and review.",
       "I live in Lublin. Outside of code — family, walks and the mountains, working outdoors, and a good book."
     ]
   },
   "aiWorkflow": {
-    "index": "AI / Workflow",
     "title": "Working with AI agents",
     "subtitle": "Agents (Claude Code, Claude Design) write a large share of my code, but I own what reaches production. I am refining the process in the 10xDevs course, and its traces are in my public repositories.",
     "example": {
-      "eyebrow": "One change, from plan to production",
       "title": "Root Keeper: production data safety",
       "rows": [
         {
@@ -191,7 +179,7 @@
         {
           "project": "Root Keeper",
           "url": "https://github.com/sebastian-kostecki/root-keeper/tree/main/context/archive/2026-10-01-restore-from-backup",
-          "shows": "Restoring from a backup as a flow tested in CI, not a script in a drawer."
+          "shows": "Restoring from a backup as a flow tested in CI."
         },
         {
           "project": "Root Keeper",
@@ -201,12 +189,12 @@
         {
           "project": "Root Keeper",
           "url": "https://github.com/sebastian-kostecki/root-keeper/tree/main/context/archive/2026-10-22-e2e-in-ci",
-          "shows": "Playwright wired into the pipeline on every PR, not run by hand."
+          "shows": "Playwright wired into the pipeline on every PR."
         },
         {
           "project": "Domowy Skarbnik",
           "url": "https://github.com/sebastian-kostecki/household-treasurer/tree/main/context/archive/2026-11-04-import-category-suggestions",
-          "shows": "Category suggestions on import as domain logic (model, ADR, tests), not just UI."
+          "shows": "Category suggestions on import as domain logic (model, ADR, tests)."
         }
       ],
       "counterLabel": "Archived changes across three public repositories",
@@ -259,13 +247,10 @@
         }
       }
     ],
-    "moreLink": "See the full change archive",
-    "closing": "The agent speeds up writing. Context, tests and review decide what stays."
+    "moreLink": "See the full change archive"
   },
   "skills": {
-    "index": "Stack",
     "title": "Skills & Tools",
-    "subtitle": "The stack I use to build and maintain backends — plus supporting competencies from commercial work.",
     "coreTitle": "Core stack",
     "coreDescription": "The stack I use to build and maintain backends — and frontend when a feature requires it.",
     "competenciesLabel": "Competencies",
@@ -273,50 +258,42 @@
       {
         "name": "PHP",
         "icon": "simple-icons:php",
-        "level": "Core language",
         "usedIn": "PanelAlpha, WHMCS modules, Root Keeper, Domowy Skarbnik"
       },
       {
         "name": "Laravel",
         "icon": "simple-icons:laravel",
-        "level": "Production backends",
         "usedIn": "PanelAlpha, Root Keeper, Domowy Skarbnik, Menu Maker"
       },
       {
         "name": "PostgreSQL",
         "icon": "simple-icons:postgresql",
-        "level": "Own products",
         "usedIn": "Root Keeper, Domowy Skarbnik"
       },
       {
         "name": "MySQL",
         "icon": "simple-icons:mysql",
-        "level": "Commercial product",
         "usedIn": "PanelAlpha"
       },
       {
         "name": "TypeScript",
         "icon": "simple-icons:typescript",
-        "level": "Vue and React",
         "usedIn": "Root Keeper (React), Domowy Skarbnik (Vue), this site"
       },
       {
         "name": "Docker",
         "icon": "simple-icons:docker",
-        "level": "Environments",
         "usedIn": "PanelAlpha Engine, deploys on my own VPS"
       },
       {
         "name": "Vue.js",
         "icon": "simple-icons:vuedotjs",
-        "level": "Feature frontends",
         "usedIn": "PanelAlpha, Domowy Skarbnik, this site"
       }
     ],
     "categories": [
       {
         "name": "Infrastructure integrations",
-        "description": "I integrate hosting panels, DNS services, SSL automation, and e-mail infrastructure.",
         "tags": [
           "cPanel",
           "Plesk",
@@ -333,12 +310,10 @@
       },
       {
         "name": "WordPress",
-        "description": "I handle WordPress sites — WP Cloud, backups, themes, and plugins.",
         "tags": ["WordPress", "WP Cloud", "Backups", "Themes", "Plugins"]
       },
       {
         "name": "Billing",
-        "description": "I build modules that extend billing, automation, and operational workflows in WHMCS, including Stripe.",
         "tags": ["WHMCS", "Stripe"]
       },
       {
@@ -356,7 +331,6 @@
       },
       {
         "name": "Quality and testing",
-        "description": "I write tests and keep them enforced in CI, from feature tests to browser e2e.",
         "tags": ["Pest", "PHPUnit", "Larastan / PHPStan", "Playwright", "GitHub Actions"]
       },
       {
@@ -373,15 +347,10 @@
   },
   "projects": {
     "homeExperience": {
-      "index": "Work",
-      "title": "Experience",
-      "subtitle": "The scope of my work on PanelAlpha, including contributions to the open-source PanelAlpha Engine, and WHMCS modules for ModulesGarden."
+      "title": "Experience"
     },
-    "index": "Portfolio",
     "title": "Selected projects",
-    "subtitle": "Products and tools I have developed commercially, supported by selected personal projects.",
     "featured": {
-      "eyebrow": "Flagship commercial project",
       "title": "PanelAlpha",
       "context": {
         "role": "Backend Developer",
@@ -412,7 +381,6 @@
       }
     },
     "commercialGroup": {
-      "eyebrow": "Commercial work",
       "title": "WHMCS modules for ModulesGarden",
       "context": {
         "employer": "ModulesGarden",
@@ -421,7 +389,6 @@
       },
       "description": "Tools extending billing, automation, and infrastructure workflows in WHMCS.",
       "authorship": "I independently implemented each module below while working for ModulesGarden.",
-      "compactLabel": "independently implemented WHMCS modules",
       "tags": ["PHP", "HTML", "CSS", "JavaScript", "jQuery", "Smarty", "WHMCS"],
       "items": [
         {
@@ -447,7 +414,6 @@
       ]
     },
     "personal": {
-      "index": "After hours",
       "title": "Personal projects",
       "subtitle": "Products I build after hours. Three of them run in production on my own VPS.",
       "items": [
@@ -476,7 +442,7 @@
               "url": "https://github.com/sebastian-kostecki/household-treasurer"
             }
           ],
-          "proves": "Laravel 13 + PostgreSQL + Inertia from scratch to production, with ADRs, a changelog and Pest tests in CI."
+          "proves": "Laravel 13, PostgreSQL and Inertia; ADRs, a changelog and Pest tests in CI."
         },
         {
           "title": "Root Keeper",
@@ -510,7 +476,7 @@
               "url": "https://github.com/sebastian-kostecki/root-keeper"
             }
           ],
-          "proves": "The same backend with a different frontend (React 19 + TypeScript), CI pipelines: lint, Larastan, Pest, Playwright e2e."
+          "proves": "Laravel with a React 19 + TypeScript frontend; CI with lint, Larastan, Pest and Playwright e2e."
         },
         {
           "title": "Menu Maker",
@@ -529,7 +495,7 @@
           { "title": "Live app", "url": "https://menu.kostecki.dev", "primary": true },
           { "title": "GitHub", "url": "https://github.com/sebastian-kostecki/menu-maker" }
           ],
-          "proves": "AI in a production flow: scaling in a queue with a code-computed fallback when the model fails, and a Playwright visual gate in CI."
+          "proves": "AI scaling of ingredients in a queue, with a code-computed fallback when the model fails; a Playwright visual gate in CI."
         },
         {
           "title": "Nawigator dnia",
@@ -575,13 +541,11 @@
       ]
     },
     "homeProducts": {
-      "index": "Products",
       "title": "Own products in production",
       "subtitle": "Products I build after hours and run on my own VPS. Full descriptions are on the projects page."
     }
   },
   "collaboration": {
-    "index": "Freelance",
     "title": "Work with me",
     "sentence": "I can help with a Laravel backend or with working with AI agents in your team; I usually reply within a day.",
     "cta": {

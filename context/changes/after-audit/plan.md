@@ -1158,29 +1158,29 @@ E2E w Playwright, na zbudowanym `dist/`, przy 1440 i 375 px:
 
 #### Automated
 
-- [x] 8.1 Testy routingu i SEO przechodzą (wcześniej czerwone): `pnpm test`
-- [x] 8.2 E2E języków przechodzi, a wcześniejsze E2E nadal przechodzą: `pnpm test:e2e`
-- [x] 8.3 Build daje strony EN, a sitemap ma alternatywy
-- [x] 8.4 Type-check i lint przechodzą
+- [x] 8.1 Testy routingu i SEO przechodzą (wcześniej czerwone): `pnpm test` — 2c80eeb
+- [x] 8.2 E2E języków przechodzi, a wcześniejsze E2E nadal przechodzą: `pnpm test:e2e` — 2c80eeb
+- [x] 8.3 Build daje strony EN, a sitemap ma alternatywy — 2c80eeb
+- [x] 8.4 Type-check i lint przechodzą — 2c80eeb
 
 #### Manual
 
-- [x] 8.5 Link `/en/projects` otwiera wersję angielską w nowej przeglądarce, bez localStorage
-- [x] 8.6 Przełącznik języka zachowuje bieżącą podstronę
+- [x] 8.5 Link `/en/projects` otwiera wersję angielską w nowej przeglądarce, bez localStorage — 2c80eeb
+- [x] 8.6 Przełącznik języka zachowuje bieżącą podstronę — 2c80eeb
 - [ ] 8.7 Google Search Console widzi sitemap z obiema wersjami
 
 ### Phase 9: Mniej ozdobników (audyt UI smells)
 
 #### Automated
 
-- [ ] 9.1 Nowe testy treści i E2E przechodzą (wcześniej czerwone): `pnpm test && pnpm test:e2e`
-- [ ] 9.2 Testy z faz 3–5 nadal przechodzą, w tym budżet czerwieni i kontrast
-- [ ] 9.3 W `src` nie ma klas `grid-lines`, `corner-frame`, `duotone-scan`, `text-gradient`, `rule-accent`
-- [ ] 9.4 Type-check, lint i build przechodzą
+- [x] 9.1 Nowe testy treści i E2E przechodzą (wcześniej czerwone): `pnpm test && pnpm test:e2e`
+- [x] 9.2 Testy z faz 3–5 nadal przechodzą, w tym budżet czerwieni i kontrast
+- [x] 9.3 W `src` nie ma klas `grid-lines`, `corner-frame`, `duotone-scan`, `text-gradient`, `rule-accent`
+- [x] 9.4 Type-check, lint i build przechodzą
 
 #### Manual
 
-- [ ] 9.5 Strona nadal wygląda „developersko”: mono, ciemne tło, czerwone CTA
-- [ ] 9.6 Przy 1440 i 375 px nic nie sugeruje kliknięcia tam, gdzie go nie ma
-- [ ] 9.7 `/skills` czyta się jako lista przy 375 px
-- [ ] 9.8 Teksty PL i EN bez powtarzających się myśli
+- [x] 9.5 Strona nadal wygląda „developersko”: mono, ciemne tło, czerwone CTA
+- [x] 9.6 Przy 1440 i 375 px nic nie sugeruje kliknięcia tam, gdzie go nie ma
+- [x] 9.7 `/skills` czyta się jako lista przy 375 px
+- [x] 9.8 Teksty PL i EN bez powtarzających się myśli

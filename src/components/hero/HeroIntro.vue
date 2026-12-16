@@ -9,11 +9,9 @@ const { href } = useLocalePaths()
 
 <template>
   <div>
-    <div class="flex items-center gap-3">
-      <p class="eyebrow">
-        {{ content.hero.label }}
-      </p>
-    </div>
+    <p class="eyebrow">
+      {{ content.hero.label }}
+    </p>
 
     <h1
       class="mt-6 font-mono text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem]"
@@ -26,7 +24,7 @@ const { href } = useLocalePaths()
     >
       {{ content.hero.valueProp }}
       <br />
-      <span class="text-gradient">{{ content.hero.valuePropAccent }}</span>
+      <span class="text-primary" data-hero-accent>{{ content.hero.valuePropAccent }}</span>
     </p>
 
     <p

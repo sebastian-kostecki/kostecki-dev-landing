@@ -39,7 +39,6 @@ withDefaults(
       <path d="M30 400c0-90 50-150 120-150s120 60 120 150z" fill="url(#duo-ph)" />
     </svg>
     <span aria-hidden="true" class="duotone-tint absolute inset-0" />
-    <span aria-hidden="true" class="duotone-scan absolute inset-0" />
     <span
       v-if="!src && placeholderLabel && shape === 'portrait'"
       class="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-sm border border-dashed border-foreground/25 bg-background/60 px-2 py-1 font-mono text-[10px] tracking-[0.15em] whitespace-nowrap text-muted-foreground uppercase"

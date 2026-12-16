@@ -7,8 +7,8 @@ defineProps<{
 </script>
 
 <template>
-  <article class="rounded-md border border-border/70 bg-secondary/30 p-4">
+  <li class="py-4">
     <h4 class="font-mono text-sm font-semibold text-card-foreground">{{ item.title }}</h4>
-    <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{{ item.description }}</p>
-  </article>
+    <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">{{ item.description }}</p>
+  </li>
 </template>

@@ -33,16 +33,12 @@ function stepIndex(index: number) {
     <div class="site-container">
       <SectionHeading
         heading-id="ai-workflow-heading"
-        :index="content.aiWorkflow.index"
         :title="content.aiWorkflow.title"
         :subtitle="content.aiWorkflow.subtitle"
       />
 
       <article class="panel mb-12 rounded-md p-6 sm:p-8">
-        <p class="eyebrow">
-          {{ content.aiWorkflow.example.eyebrow }}
-        </p>
-        <h3 class="mt-3 font-mono text-xl font-semibold text-card-foreground">
+        <h3 class="font-mono text-xl font-semibold text-card-foreground">
           {{ content.aiWorkflow.example.title }}
         </h3>
         <dl class="mt-6 grid gap-5 md:grid-cols-3">
@@ -88,33 +84,31 @@ function stepIndex(index: number) {
         </div>
       </div>
 
-      <ol class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <ol class="divide-y divide-border border-y border-border">
         <li
           v-for="(step, i) in content.aiWorkflow.steps"
           :key="step.title"
-          class="panel flex flex-col rounded-md p-5"
+          class="grid gap-x-6 gap-y-2 py-5 md:grid-cols-[3rem_15rem_1fr]"
         >
           <span class="eyebrow">{{ stepIndex(i) }}</span>
-          <h3 class="mt-3 font-mono text-base font-semibold text-card-foreground">
+          <h3 class="font-mono text-base font-semibold text-foreground">
             {{ step.title }}
           </h3>
-          <p class="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{{ step.body }}</p>
-          <a
-            v-if="step.link"
-            :href="step.link.url"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-4 link-inline"
-          >
-            {{ step.link.title }}
-            <ArrowUpRight class="h-3.5 w-3.5" />
-          </a>
+          <div>
+            <p class="text-sm leading-relaxed text-muted-foreground">{{ step.body }}</p>
+            <a
+              v-if="step.link"
+              :href="step.link.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-3 link-inline"
+            >
+              {{ step.link.title }}
+              <ArrowUpRight class="h-3.5 w-3.5" />
+            </a>
+          </div>
         </li>
       </ol>
-
-      <p class="mt-8 max-w-3xl font-mono text-sm leading-relaxed text-foreground">
-        {{ content.aiWorkflow.closing }}
-      </p>
 
       <div class="mt-8">
         <RouterLink :to="path('workflow')" class="link-inline">

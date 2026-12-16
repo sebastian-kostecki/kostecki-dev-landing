@@ -26,7 +26,6 @@ const featuredPersonal = computed(() =>
   <div class="flex flex-col">
     <section class="relative overflow-hidden">
       <div aria-hidden="true" class="gradient-hero absolute inset-0" />
-      <div aria-hidden="true" class="grid-lines absolute inset-0" />
 
       <div
         class="site-container relative grid items-center gap-12 pt-24 pb-24 sm:pt-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:pt-40"
@@ -39,8 +38,8 @@ const featuredPersonal = computed(() =>
     <section class="py-24">
       <div class="site-container grid gap-10 lg:grid-cols-12">
         <div class="lg:col-span-4">
-          <SectionHeading :index="content.about.index" :title="content.about.title" />
-          <div class="corner-frame mx-3 max-w-[11rem] sm:max-w-[15rem]">
+          <SectionHeading :title="content.about.title" />
+          <div class="max-w-[11rem] sm:max-w-[15rem]">
             <DuotonePhoto
               src="/assets/about/sebastian.webp"
               :alt="content.ui.photoAlt"
@@ -56,11 +55,7 @@ const featuredPersonal = computed(() =>
 
     <section class="py-24">
       <div class="site-container">
-        <SectionHeading
-          :index="content.projects.homeExperience.index"
-          :title="content.projects.homeExperience.title"
-          :subtitle="content.projects.homeExperience.subtitle"
-        />
+        <SectionHeading :title="content.projects.homeExperience.title" />
         <div class="space-y-5">
           <PanelAlphaFeature :project="content.projects.featured" />
           <RecommendationQuote
@@ -75,7 +70,6 @@ const featuredPersonal = computed(() =>
     <section class="py-24">
       <div class="site-container">
         <SectionHeading
-          :index="content.projects.homeProducts.index"
           :title="content.projects.homeProducts.title"
           :subtitle="content.projects.homeProducts.subtitle"
         />

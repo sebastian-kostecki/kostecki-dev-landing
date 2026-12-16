@@ -85,17 +85,11 @@ onUnmounted(() => {
           v-for="link in content.nav"
           :key="link.to"
           :to="href(link.to)"
-          class="group relative flex items-baseline gap-1.5 py-2 font-mono text-sm transition-colors"
+          class="group relative py-2 font-mono text-sm transition-colors"
           :class="
             isActive(link.to) ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
           "
         >
-          <span
-            class="text-xs"
-            :class="isActive(link.to) ? 'text-foreground' : 'text-muted-foreground/60'"
-          >
-            {{ link.index }}
-          </span>
           {{ link.label }}
           <span
             aria-hidden="true"
@@ -142,13 +136,12 @@ onUnmounted(() => {
           v-for="link in content.nav"
           :key="link.to"
           :to="href(link.to)"
-          class="flex items-baseline gap-2 border-b border-border/40 py-3 font-mono text-sm transition-colors last:border-0"
+          class="border-b border-border/40 py-3 font-mono text-sm transition-colors last:border-0"
           :class="
             isActive(link.to) ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
           "
           @click="open = false"
         >
-          <span class="text-xs text-muted-foreground/60">{{ link.index }}</span>
           {{ link.label }}
         </RouterLink>
         <div class="flex items-center gap-3 py-3">

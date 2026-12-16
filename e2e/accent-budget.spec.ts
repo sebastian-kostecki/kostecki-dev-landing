@@ -12,8 +12,10 @@ import { expect, test } from '@playwright/test'
 // - `color` is inherited, so it counts only on an element with its own text node, or on an
 //   svg icon whose parent does not already carry the same red.
 // - Skipped: `.btn-primary` (and its children), anything inside the photo (`.duotone`), focus
-//   and outline, ::selection and pseudo-elements, and gradients (`background-image`, so the
-//   hero accent `.text-gradient` is not measured).
+//   and outline, ::selection and pseudo-elements, and the hero accent (`[data-hero-accent]`).
+//   The accent used to be a gradient and was never measured; since phase 9 it is flat
+//   `text-primary`. Phase 4 keeps it red by decision, so it is exempt explicitly instead of
+//   taking one of the two slots that the active nav underline and language button already use.
 // - Colors are resolved through a canvas, so rgb / oklch / color-mix forms compare equal.
 
 const MAX_PER_BAND = 2
@@ -52,7 +54,7 @@ for (const path of ['/', '/projects', '/skills', '/contact']) {
         const height = window.innerHeight
         const hits: { band: number; desc: string; kind: string }[] = []
         for (const element of document.body.querySelectorAll('*')) {
-          if (element.closest('.btn-primary, .duotone, [aria-hidden="true"].sr-only')) continue
+          if (element.closest('.btn-primary, .duotone, [data-hero-accent], [aria-hidden="true"].sr-only')) continue
           const rect = element.getBoundingClientRect()
           const style = getComputedStyle(element)
           if (

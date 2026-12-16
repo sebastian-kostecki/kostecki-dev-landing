@@ -18,14 +18,9 @@ const otherPersonal = computed(() =>
 </script>
 
 <template>
-  <div class="relative">
-    <div aria-hidden="true" class="gradient-hero absolute inset-x-0 top-0 h-80" />
-    <div class="site-container relative py-24">
-      <SectionHeading
-        :index="content.projects.index"
-        :title="content.projects.title"
-        :subtitle="content.projects.subtitle"
-      />
+  <div>
+    <div class="site-container py-24">
+      <SectionHeading :title="content.projects.title" />
 
       <div class="space-y-6">
         <PanelAlphaFeature :project="content.projects.featured" />
@@ -35,7 +30,6 @@ const otherPersonal = computed(() =>
       <section class="mt-24" aria-labelledby="personal-projects-heading">
         <SectionHeading
           heading-id="personal-projects-heading"
-          :index="content.projects.personal.index"
           :title="content.projects.personal.title"
           :subtitle="content.projects.personal.subtitle"
         />
