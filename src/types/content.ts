@@ -32,6 +32,8 @@ export interface ProjectLink {
 export interface Project {
   title: string
   subtitle: string
+  /** Short English caption under a Polish product name, e.g. "household budget app". */
+  nameGloss?: string
   image: string | null
   imageAlt?: string
   placeholderIndex?: number

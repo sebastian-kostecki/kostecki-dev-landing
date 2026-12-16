@@ -35,6 +35,9 @@ const host = computed(() => (liveLink.value ? hostOf(liveLink.value.url) : ''))
       <h3 class="mt-2 font-mono text-lg font-semibold text-card-foreground">
         {{ project.title }}
       </h3>
+      <p v-if="project.nameGloss" class="mt-1 font-mono text-xs text-muted-foreground">
+        {{ project.nameGloss }}
+      </p>
       <p v-if="project.proves" class="mt-2 text-sm leading-relaxed text-muted-foreground">
         <span class="font-mono text-xs text-foreground">{{ content.ui.provesLabel }}:</span>
         {{ project.proves }}

@@ -48,6 +48,9 @@ const repoUrl = computed(() => {
     </div>
 
     <h3 class="mt-4 font-mono text-lg font-semibold text-card-foreground">{{ project.title }}</h3>
+    <p v-if="project.nameGloss" class="mt-1 font-mono text-xs text-muted-foreground">
+      {{ project.nameGloss }}
+    </p>
     <p class="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{{ project.subtitle }}</p>
 
     <div class="mt-5 flex flex-wrap gap-1.5">

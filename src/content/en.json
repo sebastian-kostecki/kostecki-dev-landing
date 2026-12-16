@@ -103,6 +103,10 @@
         "value": "{years:modulesGarden} commercially: ModulesGarden, then PanelAlpha"
       },
       {
+        "label": "Location",
+        "value": "Lublin, Poland · remote / hybrid"
+      },
+      {
         "label": "Stack",
         "value": "PHP 8.5 · Laravel 13 · PostgreSQL / MySQL · Vue / React · Docker"
       },
@@ -372,8 +376,8 @@
       "eyebrow": "Flagship commercial project",
       "title": "PanelAlpha",
       "context": {
-        "role": "Full-stack Developer",
-        "period": "{years:panelAlpha}"
+        "role": "Backend Developer",
+        "period": "{from:panelAlpha}"
       },
       "description": "A platform for hosting and managing projects on your own servers, from WordPress to any app from Git.",
       "contributionTitle": "My contribution",
@@ -441,6 +445,7 @@
       "items": [
         {
           "title": "Domowy Skarbnik",
+          "nameGloss": "household budget app",
           "subtitle": "A yearly household budget: plan vs actual, liquidity across accounts and term deposits, and CSV/XLSX statement import from mBank and BNP Paribas.",
           "image": "/assets/projects/domowy-skarbnik.webp",
           "imageAlt": "Domowy Skarbnik dashboard with sample data",
@@ -520,6 +525,7 @@
         },
         {
           "title": "Nawigator dnia",
+          "nameGloss": "Windows tray app for a developer's day",
           "subtitle": "A Windows tray app for a developer's working day: GitLab and GitHub assignments, a to-do list and a work-time counter. Read-only, with no tokens stored.",
           "image": null,
           "tags": ["Tauri 2", "Rust", "React 19", "TypeScript", "SQLite", "Windows"],
@@ -533,6 +539,7 @@
         },
         {
           "title": "Rozgadana Jana",
+          "nameGloss": "blog about faith, family and books",
           "subtitle": "A blog about faith, family, and books — custom WordPress theme in PHP, minimal and content-first.",
           "image": "/assets/projects/rozgadana-jana.png",
           "tags": ["WordPress", "PHP", "Custom theme", "Custom plugin"],

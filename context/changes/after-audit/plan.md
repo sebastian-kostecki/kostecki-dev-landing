@@ -1061,30 +1061,30 @@ E2E w Playwright, na zbudowanym `dist/`, przy 1440 i 375 px:
 
 #### Automated
 
-- [x] 1.1 Testy jednostkowe przechodzą: `pnpm test`
-- [x] 1.2 Type-check i lint przechodzą: `pnpm type-check && pnpm lint`
-- [x] 1.3 Build przechodzi: `pnpm build`
-- [x] 1.4 Test startowy E2E przechodzi na desktop i mobile: `pnpm test:e2e`
+- [x] 1.1 Testy jednostkowe przechodzą: `pnpm test` — 9953b42
+- [x] 1.2 Type-check i lint przechodzą: `pnpm type-check && pnpm lint` — 9953b42
+- [x] 1.3 Build przechodzi: `pnpm build` — 9953b42
+- [x] 1.4 Test startowy E2E przechodzi na desktop i mobile: `pnpm test:e2e` — 9953b42
 
 #### Manual
 
-- [x] 1.5 `site-focus.md` po rewizji nie zawiera sprzecznych decyzji (rola, zdjęcie, tokeny)
-- [x] 1.6 Workflow CI na PR pokazuje krok E2E i jest zielony
+- [x] 1.5 `site-focus.md` po rewizji nie zawiera sprzecznych decyzji (rola, zdjęcie, tokeny) — 9953b42
+- [x] 1.6 Workflow CI na PR pokazuje krok E2E i jest zielony — 9953b42
 
 ### Phase 2: Rola, daty i fakty dla rekrutera
 
 #### Automated
 
-- [ ] 2.1 Nowe i zmienione testy treści przechodzą: `pnpm test`
-- [ ] 2.2 Type-check i lint przechodzą: `pnpm type-check && pnpm lint`
-- [ ] 2.3 Build przechodzi
-- [ ] 2.4 E2E: etykieta hero „Backend Developer / PHP · Laravel” mieści się w jednej linii przy 375 px
+- [x] 2.1 Nowe i zmienione testy treści przechodzą: `pnpm test`
+- [x] 2.2 Type-check i lint przechodzą: `pnpm type-check && pnpm lint`
+- [x] 2.3 Build przechodzi
+- [x] 2.4 E2E: etykieta hero „Backend Developer / PHP · Laravel” mieści się w jednej linii przy 375 px
 
 #### Manual
 
-- [ ] 2.5 Stanowisko z umowy wpisane na karcie PanelAlpha w PL i EN
-- [ ] 2.6 Karta PanelAlpha pokazuje „11.2022 – obecnie”, a ModulesGarden na stronie głównej „07–11.2022”
-- [ ] 2.7 „At a glance” pokazuje lokalizację i tryb pracy w obu językach
+- [x] 2.5 Stanowisko z umowy wpisane na karcie PanelAlpha w PL i EN
+- [x] 2.6 Karta PanelAlpha pokazuje „11.2022 – obecnie”, a ModulesGarden na stronie głównej „07–11.2022”
+- [x] 2.7 „At a glance” pokazuje lokalizację i tryb pracy w obu językach
 
 ### Phase 3: Spójność i dostępność
 

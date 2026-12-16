@@ -20,6 +20,7 @@ function polishYears(value: number, genitive: boolean) {
 /**
  * Formats a duration: {years:key} gives "4 lata" / "3,5 roku" / "4 years";
  * {since:key} gives the Polish genitive used after "od" ("Od 4 lat").
+ * {from:key} gives an open range ("11.2022 – obecnie"), see formatRangeFrom.
  */
 export function formatDuration(key: CareerKey, locale: Locale, form: 'years' | 'since') {
   const value = yearsSince(careerSince[key])
@@ -28,12 +29,21 @@ export function formatDuration(key: CareerKey, locale: Locale, form: 'years' | '
   return `${value} ${unit}`
 }
 
-const TOKEN = /\{(years|since):(\w+)\}/g
+/** Open-ended range from a start date: "11.2022 – obecnie" / "11.2022 – present". */
+export function formatRangeFrom(key: CareerKey, locale: Locale) {
+  const [year, month] = careerSince[key].split('-')
+  return `${month}.${year} – ${locale === 'pl' ? 'obecnie' : 'present'}`
+}
+
+const TOKEN = /\{(years|since|from):(\w+)\}/g
 
 export function fillDurations(text: string, locale: Locale) {
-  return text.replace(TOKEN, (match, form: 'years' | 'since', key: string) =>
-    key in careerSince ? formatDuration(key as CareerKey, locale, form) : match,
-  )
+  return text.replace(TOKEN, (match, form: 'years' | 'since' | 'from', key: string) => {
+    if (!(key in careerSince)) return match
+    return form === 'from'
+      ? formatRangeFrom(key as CareerKey, locale)
+      : formatDuration(key as CareerKey, locale, form)
+  })
 }
 
 /** Deep-copies content, resolving duration tokens in every string. */

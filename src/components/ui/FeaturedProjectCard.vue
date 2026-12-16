@@ -20,6 +20,9 @@ const content = useContent()
           {{ content.ui.featuredProjectLabel }}
         </p>
         <h3 class="mt-4 font-mono text-2xl font-bold text-card-foreground">{{ project.title }}</h3>
+        <p v-if="project.nameGloss" class="mt-1 font-mono text-xs text-muted-foreground">
+          {{ project.nameGloss }}
+        </p>
         <p class="mt-4 leading-relaxed text-muted-foreground">{{ project.subtitle }}</p>
 
         <ul v-if="project.highlights?.length" class="mt-5 grid gap-2.5">

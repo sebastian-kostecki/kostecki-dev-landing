@@ -103,6 +103,10 @@
         "value": "{years:modulesGarden} komercyjnie: ModulesGarden, potem PanelAlpha"
       },
       {
+        "label": "Lokalizacja",
+        "value": "Lublin, Polska · zdalnie / hybrydowo"
+      },
+      {
         "label": "Stack",
         "value": "PHP 8.5 · Laravel 13 · PostgreSQL / MySQL · Vue / React · Docker"
       },
@@ -372,8 +376,8 @@
       "eyebrow": "Główny projekt komercyjny",
       "title": "PanelAlpha",
       "context": {
-        "role": "Full-stack Developer",
-        "period": "{years:panelAlpha}"
+        "role": "Backend Developer",
+        "period": "{from:panelAlpha}"
       },
       "description": "Platforma do hostingu i zarządzania projektami na własnych serwerach, od WordPressa po dowolne aplikacje z Gita.",
       "contributionTitle": "Mój wkład",
@@ -441,6 +445,7 @@
       "items": [
         {
           "title": "Domowy Skarbnik",
+          "nameGloss": "",
           "subtitle": "Roczny budżet domowy: plan kontra wykonanie, płynność na kontach i lokatach oraz import wyciągów CSV/XLSX z mBanku i BNP Paribas.",
           "image": "/assets/projects/domowy-skarbnik.webp",
           "imageAlt": "Pulpit Domowego Skarbnika z przykładowymi danymi",
@@ -520,6 +525,7 @@
         },
         {
           "title": "Nawigator dnia",
+          "nameGloss": "",
           "subtitle": "Aplikacja w zasobniku Windows na dzień pracy programisty: przypisane zadania z GitLaba i GitHuba, lista „Do zrobienia” i licznik czasu pracy. Tylko do odczytu, bez przechowywania tokenów.",
           "image": null,
           "tags": ["Tauri 2", "Rust", "React 19", "TypeScript", "SQLite", "Windows"],
@@ -533,6 +539,7 @@
         },
         {
           "title": "Rozgadana Jana",
+          "nameGloss": "",
           "subtitle": "Blog o wierze, rodzinie i książkach — własny motyw WordPress (PHP), minimalistyczny i pod treści.",
           "image": "/assets/projects/rozgadana-jana.png",
           "tags": ["WordPress", "PHP", "Custom theme", "Custom plugin"],
