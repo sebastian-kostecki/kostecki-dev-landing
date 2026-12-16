@@ -2,6 +2,7 @@
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { Menu, X } from '@lucide/vue'
+import BrandMark from '@/components/ui/BrandMark.vue'
 import LanguageSwitcher from '@/components/ui/LanguageSwitcher.vue'
 import { useContent } from '@/composables/useContent'
 
@@ -70,11 +71,7 @@ onUnmounted(() => {
   >
     <div class="site-container flex h-16 items-center justify-between">
       <RouterLink to="/" class="group flex items-center gap-3" :aria-label="content.ui.homeLabel">
-        <span
-          class="flex h-8 w-8 items-center justify-center rounded-sm border border-border bg-secondary font-mono text-xs font-bold text-foreground transition-colors group-hover:bg-secondary/60"
-        >
-          &lt;/&gt;
-        </span>
+        <BrandMark class="transition-opacity group-hover:opacity-80" />
         <span class="font-mono text-sm font-semibold tracking-tight text-foreground">
           {{ content.ui.brandName }}
         </span>

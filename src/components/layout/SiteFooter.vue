@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
+import BrandMark from '@/components/ui/BrandMark.vue'
 import { useContent } from '@/composables/useContent'
 import { SITE_REPO_URL } from '@/seo/page-meta'
 
@@ -12,7 +13,10 @@ const year = new Date().getFullYear()
     <div class="site-container py-12">
       <div class="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p class="font-mono text-sm font-semibold text-foreground">{{ content.ui.brandName }}</p>
+          <p class="flex items-center gap-3 font-mono text-sm font-semibold text-foreground">
+            <BrandMark />
+            {{ content.ui.brandName }}
+          </p>
           <p class="mt-2 max-w-xs text-sm text-muted-foreground">{{ content.ui.footerTagline }}</p>
         </div>
 

@@ -1116,28 +1116,28 @@ E2E w Playwright, na zbudowanym `dist/`, przy 1440 i 375 px:
 
 #### Automated
 
-- [x] 5.1 Testy struktury E2E przechodzą (wcześniej czerwone): `pnpm test:e2e`
-- [x] 5.2 Testy jednostkowe przechodzą, w tym `routes`, `collaboration` i `ai-proof` (bez zmian)
-- [x] 5.3 Type-check, lint i build przechodzą, a `dist/workflow/index.html` istnieje
+- [x] 5.1 Testy struktury E2E przechodzą (wcześniej czerwone): `pnpm test:e2e` — b9de90e
+- [x] 5.2 Testy jednostkowe przechodzą, w tym `routes`, `collaboration` i `ai-proof` (bez zmian) — b9de90e
+- [x] 5.3 Type-check, lint i build przechodzą, a `dist/workflow/index.html` istnieje — b9de90e
 
 #### Manual
 
 - [ ] 5.4 Nowa miniatura Root Keepera wgrana i czytelna w kadrze 16:9
-- [x] 5.5 Na telefonie produkty pojawiają się wyraźnie wcześniej niż na 10. ekranie; liczba ekranów zapisana
-- [x] 5.6 Zdjęcie w karcie „At a glance” wygląda dobrze przy 1440, 768 i 375 px (nieaktualne: zdjęcie zostaje w „O mnie”, decyzja 2026-12-16)
+- [x] 5.5 Na telefonie produkty pojawiają się wyraźnie wcześniej niż na 10. ekranie; liczba ekranów zapisana — b9de90e
+- [x] 5.6 Zdjęcie w karcie „At a glance” wygląda dobrze przy 1440, 768 i 375 px (nieaktualne: zdjęcie zostaje w „O mnie”, decyzja 2026-12-16) — b9de90e
 
 ### Phase 6: Znak SK
 
 #### Automated
 
-- [ ] 6.1 Test znaku przechodzi (wcześniej czerwony): `pnpm test`
-- [ ] 6.2 Testy E2E przechodzą, w tym wyrównanie znaku i budżet czerwieni
-- [ ] 6.3 Type-check, lint i build przechodzą
+- [x] 6.1 Test znaku przechodzi (wcześniej czerwony): `pnpm test`
+- [x] 6.2 Testy E2E przechodzą, w tym wyrównanie znaku i budżet czerwieni
+- [x] 6.3 Type-check, lint i build przechodzą
 
 #### Manual
 
-- [ ] 6.4 Znak czytelny w karcie przeglądarki (16 px), na ekranie głównym iOS (180 px) i w headerze
-- [ ] 6.5 Obraz OG z nowym znakiem i rolą dobrze wygląda w podglądzie linku
+- [x] 6.4 Znak czytelny w karcie przeglądarki (16 px), na ekranie głównym iOS (180 px) i w headerze
+- [x] 6.5 Obraz OG z nowym znakiem i rolą dobrze wygląda w podglądzie linku
 
 ### Phase 7: CV, rekomendacja i `/contact`
 

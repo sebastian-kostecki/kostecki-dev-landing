@@ -1,22 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Sebastian Kostecki">
-  <rect width="32" height="32" rx="4" fill="#0c0c0e"/>
-  <rect
-    width="32"
-    height="32"
-    rx="4"
-    fill="#e63946"
-    fill-opacity="0.1"
-    stroke="#e63946"
-    stroke-opacity="0.4"
-    stroke-width="1.5"
-  />
-  <!-- Geometric </> matching the header mark; paths stay legible at 16px -->
-  <path
-    d="M11 9 L5 16 L11 23 M13 23 L19 9 M21 9 L27 16 L21 23"
-    fill="none"
-    stroke="#e63946"
-    stroke-width="2.6"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
+  <rect x="0.5" y="0.5" width="31" height="31" rx="5" fill="#0c0c0e" stroke="#ffffff" stroke-opacity="0.18"/>
+  <path d="M5.5 9h9v2.6h-9zM5.5 9h2.6v8.3h-2.6zM5.5 14.7h9v2.6h-9zM11.9 14.7h2.6v8.3h-2.6zM5.5 20.4h9v2.6h-9zM17.5 9h2.6v14h-2.6zM20.1 14.4L23.6 9h3.2L21.6 16.2zM20.1 17.6L21.6 15.6L26.9 23h-3.3z" fill="#ffffff"/>
+  <rect x="19" y="25.2" width="7.5" height="1.6" fill="#e63946"/>
 </svg>
