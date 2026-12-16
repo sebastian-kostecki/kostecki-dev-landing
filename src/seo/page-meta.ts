@@ -26,6 +26,7 @@ const routeCopyKey: Record<RouteName, keyof SiteContent['routes']> = {
   home: 'home',
   projects: 'projects',
   skills: 'skills',
+  workflow: 'workflow',
   contact: 'contact',
   cv: 'cv',
   'not-found': 'notFound',

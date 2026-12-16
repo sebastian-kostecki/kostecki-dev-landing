@@ -15,6 +15,7 @@ const copyKey: Record<string, keyof SiteContent['routes']> = {
   projects: 'projects',
   skills: 'skills',
   contact: 'contact',
+  workflow: 'workflow',
   cv: 'cv',
   'not-found': 'notFound',
 }

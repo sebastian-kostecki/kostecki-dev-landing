@@ -17,6 +17,10 @@
       "title": "Umiejętności — Sebastian Kostecki",
       "description": "PHP, Laravel, PostgreSQL, MySQL, TypeScript, Docker i Vue.js oraz integracje hostingowe, testy, CI i własna infrastruktura."
     },
+    "workflow": {
+      "title": "Workflow z agentami AI — Sebastian Kostecki",
+      "description": "Pełna lista folderów zmian z publicznych repozytoriów: plan, research i przegląd każdej zmiany z agentami AI."
+    },
     "contact": {
       "title": "Kontakt — Sebastian Kostecki",
       "description": "Zainteresowany współpracą lub rozmową o backendzie w PHP i Laravelu? Napisz na LinkedIn, GitHub lub e-mail."
@@ -56,7 +60,8 @@
     "featuredProjectLabel": "Projekt własny na produkcji",
     "provesLabel": "Udowadnia",
     "photoPlaceholder": "Zdjęcie",
-    "photoAlt": "Sebastian Kostecki"
+    "photoAlt": "Sebastian Kostecki",
+    "contactCta": "Porozmawiajmy"
   },
   "nav": [
     {
@@ -174,6 +179,7 @@
       "prLabel": "Pull request"
     },
     "proof": {
+      "title": "Archiwum zmian",
       "lead": "Każda zmiana zostawia w repozytorium folder z dokumentacją. Kilka, które pokazują, jak to działa:",
       "items": [
         {
@@ -252,6 +258,7 @@
         }
       }
     ],
+    "moreLink": "Zobacz pełne archiwum zmian",
     "closing": "Agent przyspiesza pisanie. Kontekst, testy i review decydują, co z tego zostaje."
   },
   "skills": {
@@ -575,19 +582,7 @@
   "collaboration": {
     "index": "Zlecenia",
     "title": "Współpraca",
-    "subtitle": "Po godzinach biorę projekty w dwóch obszarach.",
-    "services": [
-      {
-        "title": "Backend Laravel dla produktu",
-        "scope": "Od modelu danych do wdrożenia.",
-        "outcome": "Dostajesz backend z testami w CI, opisanymi decyzjami i powtarzalnym wdrożeniem."
-      },
-      {
-        "title": "Praca z agentami AI w zespole",
-        "scope": "Kontekst w repozytorium, reguły dla agentów, bramki jakości w CI.",
-        "outcome": "Zespół pisze kod z agentami szybciej, a testy i review w CI decydują, co trafia na produkcję."
-      }
-    ],
+    "sentence": "Pomogę z backendem w Laravelu albo z pracą z agentami AI w zespole; zwykle odpisuję w ciągu dnia.",
     "cta": {
       "label": "Napisz, nad czym pracujesz",
       "href": "/contact"

@@ -55,7 +55,7 @@ projekty poboczne (pisane z agentami, pokazują proces, nie talent do kodowania)
 | Własne projekty na home | Teasery: nazwa, stack, jedno zdanie „co udowadnia” bez liczb. Pełne karty tylko na `/projects`. |
 | PanelAlpha Engine | Nie jest osobną kartą. To punkt w zakresie pracy przy PanelAlpha, bez osobnego linku do commitów. |
 | Liczby z PanelAlpha | Żadnych. Tylko zakres odpowiedzialności. |
-| Zdjęcie | ~~Tak, w sekcji „O mnie”, duotone w stylu strony.~~ 2026-12-04: zdjęcie w karcie „W skrócie” przy hero (twarz od pierwszego ekranu); duotone z czerwoną nakładką zostaje. Sekcja „O mnie” bez zdjęcia. |
+| Zdjęcie | Tak, w sekcji „O mnie”, duotone w stylu strony. 2026-12-04: audyt proponował przeniesienie do karty „W skrócie”; 2026-12-16: próba z małym zdjęciem (80 px) w karcie odrzucona (za małe), zdjęcie zostaje w „O mnie”. |
 | Pisanie / blog | Nie teraz. Żadnej sekcji „notes” bez pierwszego tekstu. |
 | Źródło strony | Link „Źródło” w stopce do publicznego repo landing. Najtańszy autentyczny artefakt. |
 | Prerender | Tak, osobna zmiana. Treść jest statycznym JSON-em, więc prerender po buildzie jest tani i odblokowuje sens JSON-LD, sitemapy i `llms.txt`. |
@@ -83,8 +83,8 @@ projekty poboczne (pisane z agentami, pokazują proces, nie talent do kodowania)
 Kolejność od 2026-12-04 (audyt wizualny). Poprzednia: Hero, O mnie, Doświadczenie, Praca z agentami AI, Własne produkty, Współpraca.
 
 1. **Hero** (rekruter): rola, staż, produkt i pracodawca, jedno zdanie o AI, CTA „Porozmawiajmy”
-   + „CV (PDF)”, panel „W skrócie” ze zdjęciem i lokalizacją.
-2. **O mnie** (zaufanie): trzy akapity, jedno zdanie osobiste, bez zdjęcia. Tytuł sekcji nie
+   + „CV (PDF)”, panel „W skrócie” z lokalizacją.
+2. **O mnie** (zaufanie): zdjęcie, trzy akapity, jedno zdanie osobiste. Tytuł sekcji nie
    może brzmieć „Jak pracuję”, bo zderza się z sekcją AI. Propozycja: „O mnie”.
 3. **Doświadczenie** (dowód 1): PanelAlpha z zakresem, w tym Engine; moduły WHMCS; miejsce
    na rekomendację przełożonego (ukryte, dopóki nie ma tekstu).
@@ -264,7 +264,7 @@ Każda zmiana cytuje ten dokument w `change.md`.
   (jako praca uzupełniająca), trzy produkty, Claude Design. Tytuł stanowiska w karcie PanelAlpha
   bez zmian. LinkedIn nadal mówi „Full-stack”; spójność wymaga zmiany po stronie profilu.
 - **2026-12-04, zmiana `after-audit` (audyt wizualny `context/audit-kostecki-dev.md`).** Główny
-  odbiorca: rekruter. Zmieniono: zdjęcie przechodzi z „O mnie” do karty „W skrócie”; monogram SK
+  odbiorca: rekruter. Zmieniono: monogram SK
   zamiast `</>`; sekcja AI skrócona, pełna lista zmian na `/workflow`; „Współpraca” jako jedno
   zdanie; CV jako PDF EN/PL z osobnego dokumentu; etykiety sekcji bez numerów; czerwień
   ograniczona (tokeny przycisków: ciemniejsza czerwień); adresy PL w root i EN pod `/en/`;

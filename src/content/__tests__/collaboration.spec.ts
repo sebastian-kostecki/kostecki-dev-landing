@@ -12,16 +12,19 @@ const dictionaries: Record<string, SiteContent> = {
 // Services that compete with the current employer are never offered as freelance work.
 const EMPLOYER_NICHE = /WHMCS|cPanel|Plesk|DirectAdmin|PowerDNS|hosting/i
 
+// Requirement changed (after-audit, phase 5): the section is one sentence plus a link to
+// /contact, not two services. The rule about the employer's niche stays.
 describe.each(Object.keys(dictionaries))('collaboration (%s)', (locale) => {
   const collaboration = dictionaries[locale]!.collaboration
 
-  it('offers two or three services, each with one outcome sentence', () => {
-    expect(collaboration.services.length).toBeGreaterThanOrEqual(2)
-    expect(collaboration.services.length).toBeLessThanOrEqual(3)
-    for (const service of collaboration.services) {
-      expect(service.title).not.toBe('')
-      expect(service.outcome.trim().split(/(?<=[.!?])\s+/)).toHaveLength(1)
-    }
+  it('is one sentence', () => {
+    expect(collaboration.sentence.trim()).not.toBe('')
+    expect(collaboration.sentence.trim().split(/(?<=[.!?])\s+/)).toHaveLength(1)
+  })
+
+  it('no longer carries a subtitle or a list of services', () => {
+    expect(collaboration).not.toHaveProperty('subtitle')
+    expect(collaboration).not.toHaveProperty('services')
   })
 
   it('does not offer WHMCS or hosting integration work', () => {
@@ -29,20 +32,16 @@ describe.each(Object.keys(dictionaries))('collaboration (%s)', (locale) => {
     expect(copy).not.toMatch(EMPLOYER_NICHE)
   })
 
+  it('does not say "after hours" or promise a production claim', () => {
+    expect(collaboration.sentence).not.toMatch(/po godzinach|after hours/i)
+    expect(collaboration.sentence).not.toMatch(/działa na produkcji|run in production/i)
+  })
+
   it('has no scale literals', () => {
-    const copy = [collaboration.subtitle, ...collaboration.services.flatMap(Object.values)]
-    expect(scaleLiterals(copy.join(' '))).toEqual([])
+    expect(scaleLiterals(collaboration.sentence)).toEqual([])
   })
 
   it('links to the contact page', () => {
     expect(collaboration.cta.href).toBe('/contact')
-  })
-})
-
-describe('collaboration across locales', () => {
-  it('has the same number of services', () => {
-    expect(dictionaries.en!.collaboration.services).toHaveLength(
-      dictionaries.pl!.collaboration.services.length,
-    )
   })
 })

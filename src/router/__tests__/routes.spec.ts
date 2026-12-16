@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { routes, staticPaths } from '@/router/routes'
+import { routes, staticPaths, staticRoutes } from '@/router/routes'
 import { dictionaries } from '@/composables/useContent'
 
 // `cv.href` is the single switch for the CV page: empty hides every CV link
@@ -19,5 +19,17 @@ describe('CV page switch', () => {
 
   it('keeps the CV hidden for now', () => {
     expect(published).toBe(false)
+  })
+})
+
+describe('workflow page', () => {
+  it('registers /workflow as a named route', () => {
+    expect(routes.some((route) => 'path' in route && route.path === '/workflow')).toBe(true)
+    expect(routes.some((route) => route.name === 'workflow')).toBe(true)
+  })
+
+  it('prerenders /workflow through staticRoutes', () => {
+    expect(staticRoutes).toContainEqual({ path: '/workflow', name: 'workflow' })
+    expect(staticPaths).toContain('/workflow')
   })
 })

@@ -17,6 +17,10 @@
       "title": "Skills — Sebastian Kostecki",
       "description": "PHP, Laravel, PostgreSQL, MySQL, TypeScript, Docker and Vue.js, plus hosting integrations, testing, CI and self-hosted infrastructure."
     },
+    "workflow": {
+      "title": "AI agent workflow — Sebastian Kostecki",
+      "description": "The full list of change folders from my public repositories: the plan, research and review of every change made with AI agents."
+    },
     "contact": {
       "title": "Contact — Sebastian Kostecki",
       "description": "Interested in working together or chatting about PHP and Laravel backends? Reach out on LinkedIn, GitHub or by e-mail."
@@ -56,7 +60,8 @@
     "featuredProjectLabel": "Personal project in production",
     "provesLabel": "Proves",
     "photoPlaceholder": "Photo",
-    "photoAlt": "Sebastian Kostecki"
+    "photoAlt": "Sebastian Kostecki",
+    "contactCta": "Let's talk"
   },
   "nav": [
     {
@@ -174,6 +179,7 @@
       "prLabel": "Pull request"
     },
     "proof": {
+      "title": "Change archive",
       "lead": "Every change leaves a documentation folder in the repository. A few that show how it works:",
       "items": [
         {
@@ -252,6 +258,7 @@
         }
       }
     ],
+    "moreLink": "See the full change archive",
     "closing": "The agent speeds up writing. Context, tests and review decide what stays."
   },
   "skills": {
@@ -575,19 +582,7 @@
   "collaboration": {
     "index": "Freelance",
     "title": "Work with me",
-    "subtitle": "After hours, I take on projects in two areas.",
-    "services": [
-      {
-        "title": "Laravel backend for your product",
-        "scope": "From the data model to deployment.",
-        "outcome": "You get a backend with tests in CI, documented decisions and a repeatable deploy."
-      },
-      {
-        "title": "AI agents in your team's workflow",
-        "scope": "Context in the repo, rules for agents, quality gates in CI.",
-        "outcome": "Your team ships faster with agents, while tests and review in CI decide what reaches production."
-      }
-    ],
+    "sentence": "I can help with a Laravel backend or with working with AI agents in your team; I usually reply within a day.",
     "cta": {
       "label": "Tell me what you're building",
       "href": "/contact"

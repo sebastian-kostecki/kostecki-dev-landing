@@ -65,8 +65,6 @@ const featuredPersonal = computed(() =>
       </div>
     </section>
 
-    <AiWorkflowSection />
-
     <section class="py-24">
       <div class="site-container">
         <SectionHeading
@@ -92,6 +90,8 @@ const featuredPersonal = computed(() =>
         </div>
       </div>
     </section>
+
+    <AiWorkflowSection />
 
     <CollaborationSection />
   </div>

@@ -1103,28 +1103,28 @@ E2E w Playwright, na zbudowanym `dist/`, przy 1440 i 375 px:
 
 #### Automated
 
-- [x] 4.1 Test budżetu czerwieni przechodzi (wcześniej czerwony): `pnpm test:e2e`
-- [x] 4.2 Testy spójności z fazy 3 nadal przechodzą (kontrast linków ≥ 4,5:1 po zmianie koloru)
-- [x] 4.3 Testy jednostkowe, type-check, lint i build przechodzą
+- [x] 4.1 Test budżetu czerwieni przechodzi (wcześniej czerwony): `pnpm test:e2e` — 7b5bf6c
+- [x] 4.2 Testy spójności z fazy 3 nadal przechodzą (kontrast linków ≥ 4,5:1 po zmianie koloru) — 7b5bf6c
+- [x] 4.3 Testy jednostkowe, type-check, lint i build przechodzą — 7b5bf6c
 
 #### Manual
 
-- [x] 4.4 Strona nadal wygląda „developersko”, a CTA wyraźnie się odcinają
-- [x] 4.5 Ikony na `/skills` są czytelne
+- [x] 4.4 Strona nadal wygląda „developersko”, a CTA wyraźnie się odcinają — 7b5bf6c
+- [x] 4.5 Ikony na `/skills` są czytelne — 7b5bf6c
 
 ### Phase 5: Struktura strony głównej
 
 #### Automated
 
-- [ ] 5.1 Testy struktury E2E przechodzą (wcześniej czerwone): `pnpm test:e2e`
-- [ ] 5.2 Testy jednostkowe przechodzą, w tym `routes`, `collaboration` i `ai-proof` (bez zmian)
-- [ ] 5.3 Type-check, lint i build przechodzą, a `dist/workflow/index.html` istnieje
+- [x] 5.1 Testy struktury E2E przechodzą (wcześniej czerwone): `pnpm test:e2e`
+- [x] 5.2 Testy jednostkowe przechodzą, w tym `routes`, `collaboration` i `ai-proof` (bez zmian)
+- [x] 5.3 Type-check, lint i build przechodzą, a `dist/workflow/index.html` istnieje
 
 #### Manual
 
 - [ ] 5.4 Nowa miniatura Root Keepera wgrana i czytelna w kadrze 16:9
-- [ ] 5.5 Na telefonie produkty pojawiają się wyraźnie wcześniej niż na 10. ekranie; liczba ekranów zapisana
-- [ ] 5.6 Zdjęcie w karcie „At a glance” wygląda dobrze przy 1440, 768 i 375 px
+- [x] 5.5 Na telefonie produkty pojawiają się wyraźnie wcześniej niż na 10. ekranie; liczba ekranów zapisana
+- [x] 5.6 Zdjęcie w karcie „At a glance” wygląda dobrze przy 1440, 768 i 375 px (nieaktualne: zdjęcie zostaje w „O mnie”, decyzja 2026-12-16)
 
 ### Phase 6: Znak SK
 

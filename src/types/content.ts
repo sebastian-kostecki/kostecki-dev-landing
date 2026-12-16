@@ -87,6 +87,7 @@ export interface AiProofItem {
 }
 
 export interface AiProof {
+  title: string
   lead: string
   items: AiProofItem[]
   counterLabel: string
@@ -116,6 +117,8 @@ export interface AiWorkflow {
   example: AiWorkflowExample
   proof: AiProof
   steps: AiWorkflowStep[]
+  /** Label of the link from the home section to the /workflow page. */
+  moreLink: string
   closing: string
 }
 
@@ -179,18 +182,11 @@ export interface CvCopy {
   generated: string
 }
 
-export interface CollaborationService {
-  title: string
-  scope: string
-  /** One sentence: what the client gets. */
-  outcome: string
-}
-
 export interface Collaboration {
   index: string
   title: string
-  subtitle: string
-  services: CollaborationService[]
+  /** One sentence: what I can help with and how fast I reply. */
+  sentence: string
   cta: CtaLink
 }
 
@@ -204,6 +200,7 @@ export interface SiteContent {
     home: RouteMetaCopy
     projects: RouteMetaCopy
     skills: RouteMetaCopy
+    workflow: RouteMetaCopy
     contact: RouteMetaCopy
     notFound: RouteMetaCopy
     cv: RouteMetaCopy
@@ -227,6 +224,7 @@ export interface SiteContent {
     siteSource: string
     photoPlaceholder: string
     photoAlt: string
+    contactCta: string
     featuredProjectLabel: string
     provesLabel: string
     backHome: string

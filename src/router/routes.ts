@@ -2,12 +2,13 @@ import type { RouteRecordRaw } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
 import ProjectsView from '@/views/ProjectsView.vue'
 import SkillsView from '@/views/SkillsView.vue'
+import WorkflowView from '@/views/WorkflowView.vue'
 import ContactView from '@/views/ContactView.vue'
 import CvView from '@/views/CvView.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
 import pl from '@/content/pl.json'
 
-export type RouteName = 'home' | 'projects' | 'skills' | 'contact' | 'cv' | 'not-found'
+export type RouteName = 'home' | 'projects' | 'skills' | 'workflow' | 'contact' | 'cv' | 'not-found'
 
 type NamedRouteRecord = RouteRecordRaw & { name: RouteName }
 
@@ -19,6 +20,7 @@ const namedRoutes: NamedRouteRecord[] = [
   { path: '/', name: 'home', component: HomeView },
   { path: '/projects', name: 'projects', component: ProjectsView },
   { path: '/skills', name: 'skills', component: SkillsView },
+  { path: '/workflow', name: 'workflow', component: WorkflowView },
   { path: '/contact', name: 'contact', component: ContactView },
   ...(cvPublished ? [{ path: '/cv', name: 'cv', component: CvView } as NamedRouteRecord] : []),
   { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView },
