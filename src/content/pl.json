@@ -83,8 +83,8 @@
   "hero": {
     "label": "Backend Developer / PHP · Laravel",
     "name": "Sebastian Kostecki",
-    "valueProp": "Backend w PHP i Laravelu,",
-    "valuePropAccent": "który działa na produkcji.",
+    "valueProp": "Backend w",
+    "valuePropAccent": "PHP i Laravelu.",
     "subtitle": "Integracje z panelami hostingowymi, moduły WHMCS, feature od modelu danych po działającą logikę u klienta. Kod piszę z agentami AI, w procesie z testami i review, który ma publiczne dowody.",
     "ctaPrimary": {
       "label": "Porozmawiajmy",
@@ -257,9 +257,9 @@
   "skills": {
     "index": "03 / Umiejętności",
     "title": "Umiejętności i narzędzia",
-    "subtitle": "Stack, w którym buduję i utrzymuję produkcyjny backend — oraz kompetencje uzupełniające z pracy komercyjnej.",
+    "subtitle": "Stack, w którym buduję i utrzymuję backend — oraz kompetencje uzupełniające z pracy komercyjnej.",
     "coreTitle": "Stack podstawowy",
-    "coreDescription": "Stack, w którym buduję i utrzymuję produkcyjny backend — oraz frontend, gdy feature tego wymaga.",
+    "coreDescription": "Stack, w którym buduję i utrzymuję backend — oraz frontend, gdy feature tego wymaga.",
     "competenciesLabel": "Kompetencje",
     "core": [
       {
@@ -580,7 +580,7 @@
       {
         "title": "Backend Laravel dla produktu",
         "scope": "Od modelu danych do wdrożenia.",
-        "outcome": "Dostajesz backend, który działa na produkcji, z testami w CI, opisanymi decyzjami i powtarzalnym wdrożeniem."
+        "outcome": "Dostajesz backend z testami w CI, opisanymi decyzjami i powtarzalnym wdrożeniem."
       },
       {
         "title": "Praca z agentami AI w zespole",

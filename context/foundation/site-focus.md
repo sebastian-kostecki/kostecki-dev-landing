@@ -69,7 +69,7 @@ projekty poboczne (pisane z agentami, pokazują proces, nie talent do kodowania)
 | Własne produkty na home (2026-11-25) | Trzy teasery (Skarbnik, Root Keeper, Menu Maker), bo wszystkie trzy działają na produkcji. Siatka trzykolumnowa od `lg`, niżej jedna kolumna. |
 | ModulesGarden i PanelAlpha (2026-11-25) | Dwa projekty tego samego pracodawcy, jak dwa stanowiska na LinkedInie: ModulesGarden (moduły WHMCS, 07–11.2022), potem PanelAlpha. Karta PanelAlpha bez „ModulesGarden /”, JSON-LD `worksFor` = PanelAlpha (jak `company` na GitHubie). |
 | Główny odbiorca (2026-12-04, audyt wizualny) | Rekruter. Klient dostaje krótką furtkę do kontaktu (jedno zdanie „Współpracy” i lista „co warto podać” na `/contact`), nie osobną sekcję sprzedażową. |
-| Rola i hasło (2026-12-04, potwierdzone 2026-12-16) | „Backend Developer (PHP / Laravel)” z hasłem „backends that run in production”. Audyt z 4.12 proponował „PHP / Laravel Developer”; Sebastian zostaje przy „Backend Developer” (decyzja z 16.12), więc potwierdza się decyzję z 2026-11-30. Etykieta hero: „Backend Developer / PHP · Laravel”. |
+| Rola (2026-12-04, potwierdzone 2026-12-16) | „Backend Developer (PHP / Laravel)”. Hasło „backends that run in production” wycofane 2026-12-16 (brzmi słabo): nagłówek hero „Backend w PHP i Laravelu.”, bez „który działa na produkcji”; ta fraza nie wraca w tekstach o kodzie i backendzie (zostają fakty o produktach na produkcji). Audyt z 4.12 proponował „PHP / Laravel Developer”; Sebastian zostaje przy „Backend Developer” (decyzja z 16.12), więc potwierdza się decyzję z 2026-11-30. Etykieta hero: „Backend Developer / PHP · Laravel”. |
 | Znak (2026-12-04) | Monogram SK (ścieżki SVG, bez nawiasów) w headerze, stopce, favicon i obrazie OG. Zastępuje `</>` i specyfikację z chevronami (`docs/superpowers/specs/2026-05-31-brand-mark-design.md`, nigdy niewdrożoną). |
 | Sekcja AI (2026-12-04) | Skrócona: studium przypadku, licznik archiwum, cztery kroki i link do `/workflow`. Pełna lista wybranych zmian (5 folderów) przenosi się na podstronę `/workflow`. Zmienia p. 4 „Główny dowód w sekcji AI” tylko co do miejsca, nie co do wyboru zmian. |
 | „Współpraca” (2026-12-04) | Jedno zdanie (w czym można pomóc, czas odpowiedzi) i link do `/contact`. Zastępuje dwie usługi z 2026-11-16. Dalej bez słów hostingowych. |
@@ -269,7 +269,7 @@ Każda zmiana cytuje ten dokument w `change.md`.
   zdanie; CV jako PDF EN/PL z osobnego dokumentu; etykiety sekcji bez numerów; czerwień
   ograniczona (tokeny przycisków: ciemniejsza czerwień); adresy PL w root i EN pod `/en/`;
   kolejność sekcji: produkty przed sekcją AI. Rola: audyt proponował „PHP / Laravel Developer”,
-  ale 2026-12-16 Sebastian potwierdził „Backend Developer (PHP / Laravel)” z hasłem
-  „backends that run in production” (potwierdzenie decyzji z 2026-11-30). Tytuł stanowiska w
+  ale 2026-12-16 Sebastian potwierdził „Backend Developer (PHP / Laravel)” (potwierdzenie decyzji
+  z 2026-11-30); hasło „działa na produkcji” wycofane tego samego dnia. Tytuł stanowiska w
   karcie PanelAlpha zostanie zastąpiony nazwą z umowy (krok ręczny fazy 2). LinkedIn nadal
   mówi „Full-stack”; spójność wymaga zmiany po stronie profilu (checklista fazy 7).

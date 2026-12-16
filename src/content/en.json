@@ -83,8 +83,8 @@
   "hero": {
     "label": "Backend Developer / PHP · Laravel",
     "name": "Sebastian Kostecki",
-    "valueProp": "PHP and Laravel backends",
-    "valuePropAccent": "that run in production.",
+    "valueProp": "Backends in",
+    "valuePropAccent": "PHP and Laravel.",
     "subtitle": "Hosting control panel integrations, WHMCS modules, features from the data model to logic running for customers. I write code with AI agents, in a process with tests and review that leaves public evidence.",
     "ctaPrimary": {
       "label": "Let's talk",
@@ -257,9 +257,9 @@
   "skills": {
     "index": "03 / Skills",
     "title": "Skills & Tools",
-    "subtitle": "The stack I use to build and maintain production backends — plus supporting competencies from commercial work.",
+    "subtitle": "The stack I use to build and maintain backends — plus supporting competencies from commercial work.",
     "coreTitle": "Core stack",
-    "coreDescription": "The stack I use to build and maintain production backends — and frontend when a feature requires it.",
+    "coreDescription": "The stack I use to build and maintain backends — and frontend when a feature requires it.",
     "competenciesLabel": "Competencies",
     "core": [
       {
@@ -580,7 +580,7 @@
       {
         "title": "Laravel backend for your product",
         "scope": "From the data model to deployment.",
-        "outcome": "You get a backend that runs in production, with tests in CI, documented decisions and a repeatable deploy."
+        "outcome": "You get a backend with tests in CI, documented decisions and a repeatable deploy."
       },
       {
         "title": "AI agents in your team's workflow",
