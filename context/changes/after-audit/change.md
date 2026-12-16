@@ -3,7 +3,7 @@ change_id: after-audit
 title: Poprawki po audycie wizualnym kostecki.dev
 status: planned
 created: 2026-12-04
-updated: 2026-12-15
+updated: 2026-12-16
 archived_at: null
 ---
 
@@ -16,3 +16,5 @@ na postawie nowego pliku w audit
 Zakres (decyzja 2026-12-04): cały audyt — szybkie, średnie i „później” w jednej zmianie, podzielone na fazy planu.
 
 Faza 9 (dodana 2026-12-15): audyt `context/audit-ui-smells-2026-12-15.md`. Decyzja z 15.12: numery w nawigacji usuwamy, wbrew wcześniejszej fazie 3.4.
+
+Rola (decyzja 2026-12-16): zostaje „Backend Developer (PHP / Laravel)”, wbrew „Decyzjom” audytu z 4.12 („PHP / Laravel Developer”). Faza 2 nie zmienia roli.

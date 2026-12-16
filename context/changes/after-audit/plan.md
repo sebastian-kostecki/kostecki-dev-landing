@@ -3,6 +3,7 @@
 ## Overview
 
 Wdrażamy cały audyt `context/audit-kostecki-dev.md` (4.12.2026): szybkie poprawki, średnie i „później”.
+Wyjątek od „Decyzji”: rola zostaje „Backend Developer (PHP / Laravel)” (decyzja z 16.12.2026), a nie „PHP / Laravel Developer”.
 Faza 9 dokłada audyt `context/audit-ui-smells-2026-12-15.md` (ozdobniki bez funkcji, przecieki z briefu w tekstach).
 Sekcja „Decyzje” audytu ma pierwszeństwo przed rekomendacjami w jego dalszych sekcjach. Główny
 odbiorca strony to rekruter, a klient dostaje krótką furtkę do kontaktu. Pracujemy dalej na gałęzi
@@ -77,7 +78,7 @@ odbiorca strony to rekruter, a klient dostaje krótką furtkę do kontaktu. Prac
 
 Strona w PL (`/…`) i EN (`/en/…`) wygląda tak:
 
-- Wszędzie „PHP / Laravel Developer” z hasłem „backends that run in production”.
+- Wszędzie rola „Backend Developer (PHP / Laravel)” (etykieta hero: „Backend Developer / PHP · Laravel”) z hasłem „backends that run in production”.
 - Przy obu pracodawcach są daty.
 - „At a glance” ma lokalizację, tryb pracy i zdjęcie.
 - Obok „Porozmawiajmy” jest przycisk „CV (PDF)”, który pobiera PDF w języku strony.
@@ -104,6 +105,7 @@ Weryfikacja: `pnpm test`, `pnpm lint`, `pnpm type-check`, `pnpm build` i `pnpm t
 
 ## What We're NOT Doing
 
+- Nie zmieniamy roli. „Backend Developer (PHP / Laravel)” zostaje na stronie, w meta i na obrazie OG (decyzja z 16.12.2026).
 - Nie zmieniamy fontów nagłówków. Monospace zostaje zgodnie z decyzją audytu.
 - Nie zmieniamy palety ani ciemnego motywu. Dochodzi tylko ciemniejsza czerwień dla tła przycisków.
 - Nie publikujemy `/cv`. `cv.href` zostaje pusty, a CV to osobny, ręcznie utrzymywany dokument z PDF-ami.
@@ -172,7 +174,7 @@ mierzyły to, co audyt mierzył w przeglądarce.
 **Contract**:
 - Nowe wiersze w p. 4:
   - główny odbiorca: rekruter
-  - rola „PHP / Laravel Developer” z hasłem
+  - rola „Backend Developer (PHP / Laravel)” z hasłem: potwierdzenie decyzji z 2026-11-30 (16.12.2026)
   - zdjęcie w hero, w karcie „W skrócie”
   - znak SK
   - sekcja AI skrócona, a lista zmian na `/workflow`
@@ -182,7 +184,6 @@ mierzyły to, co audyt mierzył w przeglądarce.
   - czerwień ograniczona
   - adresy PL w root i EN pod `/en/`
 - Odwołania w p. 4:
-  - przekreślona rola z 2026-11-30
   - przekreślone „Zdjęcie w sekcji O mnie”
 - P. 5 z nową kolejnością sekcji.
 - P. 8: zasada „Design tokens bez zmian” zastąpiona zasadą „tokeny zmieniają się tylko przez decyzję zapisaną w tym dokumencie”.
@@ -239,16 +240,12 @@ Jedna rola we wszystkich miejscach. Daty przy obu pracodawcach. Lokalizacja w �
 
 #### 1. Czerwone testy z nowym wymaganiem
 
-**File**: `src/content/__tests__/positioning.spec.ts`, `src/__tests__/index-html.spec.ts`, nowy `src/content/__tests__/recruiter-facts.spec.ts`
+**File**: nowy `src/content/__tests__/recruiter-facts.spec.ts`; `src/content/__tests__/positioning.spec.ts` bez zmian
 
-**Intent**: Wymaganie się zmieniło, więc asercje roli piszemy od nowa przed zmianą treści.
+**Intent**: Nowe fakty dla rekrutera są zapisane w testach przed zmianą treści. Rola się nie zmienia, więc jej asercje zostają.
 
 **Contract**:
-- `hero.label` = `PHP / Laravel Developer`.
-- `summary.items[0].value` zaczyna się od `PHP / Laravel Developer`.
-- `meta.description` i `routes.home.description` zaczynają się od `PHP / Laravel Developer`. Zostają wymagane słowa kluczowe z `positioning.spec.ts:18-27`.
-- `ui.footerTagline` zawiera rolę i hasło (EN „backends that run in production”, PL odpowiednik).
-- W treści nie ma frazy „Backend Developer”.
+- Asercje roli w `positioning.spec.ts` zostają bez zmian: rola „Backend Developer (PHP / Laravel)” (decyzja z 16.12.2026).
 - Wyjątek dla „full-stack” zostaje tylko wtedy, gdy stanowisko z umowy go zawiera.
 - `recruiter-facts.spec.ts`:
   - w `summary.items` jest wiersz z lokalizacją, a `items[0]` nadal jest rolą
@@ -268,13 +265,10 @@ Jedna rola we wszystkich miejscach. Daty przy obu pracodawcach. Lokalizacja w �
 
 **File**: `src/content/pl.json`, `src/content/en.json`, `src/types/content.ts`
 
-**Intent**: Rola, daty, lokalizacja i podpisy nazw zgodne z decyzjami audytu.
+**Intent**: Daty, lokalizacja i podpisy nazw zgodne z decyzjami audytu. Rola zostaje bez zmian.
 
 **Contract**:
-- `hero.label` = „PHP / Laravel Developer” w obu językach. `hero.valueProp` i `valuePropAccent` zostają, bo już niosą hasło. EN może zostać dosłownie „…backends / that run in production.”.
-- `summary.items[0].value` = „PHP / Laravel Developer, PanelAlpha”.
-- `meta.description`, `routes.home.description` i `routes.cv.description` z nową rolą.
-- `ui.footerTagline` = rola i hasło.
+- `hero.label`, `summary.items[0]`, `meta.description`, `routes.*.description` i `ui.footerTagline` bez zmian, bo już mają rolę „Backend Developer (PHP / Laravel)”.
 - `projects.featured.context.period` = `{from:panelAlpha}`.
 - `projects.featured.context.role` = stanowisko z umowy (krok ręczny 4).
 - Nowy wiersz `summary.items` po „Doświadczenie”:
@@ -315,26 +309,22 @@ Jedna rola we wszystkich miejscach. Daty przy obu pracodawcach. Lokalizacja w �
 
 **Intent**: Podgląd linku w komunikatorach i na LinkedInie mówi to samo co strona.
 
-**Contract**:
-- `index.html:10,15,23` = nowe `pl.meta.description`.
-- Tekst OG: „PHP / Laravel Developer”, w drugim wierszu hasło, jeśli się mieści.
-- Obraz OG wygenerowany ponownie przez `pnpm generate:og-image`.
+**Contract**: Bez zmian w tej fazie. `index.html`, meta i obraz OG mają już rolę „Backend Developer (PHP / Laravel)” (commit `8961571`). Obraz OG odświeża faza 6 razem ze znakiem SK.
 
 ### Success Criteria:
 
 #### Automated Verification:
 
-- Nowe i zmienione testy treści przechodzą: `pnpm test`
+- Nowe testy treści przechodzą, a `positioning.spec.ts` bez zmian nadal przechodzi: `pnpm test`
 - Type-check i lint przechodzą: `pnpm type-check && pnpm lint`
-- Build przechodzi, a w `dist/` nie ma frazy „Backend Developer”: `pnpm build && ! grep -rl "Backend Developer" dist`
-- E2E: na `/` przy 375 px etykieta hero „PHP / Laravel Developer” mieści się w jednej linii: `pnpm test:e2e`
+- Build przechodzi: `pnpm build`
+- E2E: na `/` przy 375 px etykieta hero „Backend Developer / PHP · Laravel” mieści się w jednej linii: `pnpm test:e2e`
 
 #### Manual Verification:
 
 - Stanowisko z umowy wpisane na karcie PanelAlpha w PL i EN
 - Karta PanelAlpha pokazuje „11.2022 – obecnie”, a ModulesGarden na stronie głównej „07–11.2022”
 - „At a glance” pokazuje lokalizację i tryb pracy w obu językach
-- Obraz OG czytelny w podglądzie linku
 
 **Implementation Note**: Po przejściu weryfikacji automatycznej zatrzymaj się na ręczne potwierdzenie przed kolejną fazą.
 
@@ -689,7 +679,7 @@ CV jako osobny dokument PL i EN z PDF-ami pod przyciskiem w hero. Miejsce na rek
 
 **Contract**:
 - Treść CV:
-  - nagłówek „PHP / Laravel Developer” z hasłem
+  - nagłówek „Backend Developer (PHP / Laravel)” z hasłem
   - ModulesGarden 07–11.2022 (moduły WHMCS), PanelAlpha od 11.2022, ze stanowiskiem z umowy
   - trzy produkty na produkcji
   - Lublin, Polska · zdalnie / hybrydowo
@@ -745,8 +735,8 @@ CV jako osobny dokument PL i EN z PDF-ami pod przyciskiem w hero. Miejsce na rek
 **Intent**: Spójność z decyzją o roli.
 
 **Contract**:
-- LinkedIn: nagłówek „PHP / Laravel Developer”.
-- GitHub: bio „PHP / Laravel Developer. Backends that run in production.”
+- LinkedIn: nagłówek „Backend Developer (PHP / Laravel)”.
+- GitHub: bio z rolą „Backend Developer (PHP / Laravel)” i hasłem „backends that run in production”.
 - Po zmianie LinkedIna w `linkedin-consistency.spec.ts` i `site-focus.md` znika uwaga „LinkedIn nadal mówi Full-stack”.
 
 ### Success Criteria:
@@ -1007,7 +997,7 @@ Karty na `/skills` i w listach zamieniamy na listy z kreskami.
 ### Unit Tests:
 
 - **Treść.**
-  - Rola, brak frazy „Backend Developer”, wiersz lokalizacji, `nameGloss` w EN, okres ModulesGarden.
+  - Rola „Backend Developer (PHP / Laravel)” (bez zmian w `positioning.spec.ts`), wiersz lokalizacji, `nameGloss` w EN, okres ModulesGarden.
   - Jedno zdanie we „Współpracy” z zakazem słów hostingowych.
   - Wyłączniki `cv.pdf` i `recommendation`, lista `contact.brief`.
 - **Token `{from:key}`.** Obie wersje językowe i nieznany klucz.
@@ -1087,15 +1077,14 @@ E2E w Playwright, na zbudowanym `dist/`, przy 1440 i 375 px:
 
 - [ ] 2.1 Nowe i zmienione testy treści przechodzą: `pnpm test`
 - [ ] 2.2 Type-check i lint przechodzą: `pnpm type-check && pnpm lint`
-- [ ] 2.3 Build przechodzi, a w `dist/` nie ma frazy „Backend Developer”
-- [ ] 2.4 E2E: etykieta hero mieści się w jednej linii przy 375 px
+- [ ] 2.3 Build przechodzi
+- [ ] 2.4 E2E: etykieta hero „Backend Developer / PHP · Laravel” mieści się w jednej linii przy 375 px
 
 #### Manual
 
 - [ ] 2.5 Stanowisko z umowy wpisane na karcie PanelAlpha w PL i EN
 - [ ] 2.6 Karta PanelAlpha pokazuje „11.2022 – obecnie”, a ModulesGarden na stronie głównej „07–11.2022”
 - [ ] 2.7 „At a glance” pokazuje lokalizację i tryb pracy w obu językach
-- [ ] 2.8 Obraz OG czytelny w podglądzie linku
 
 ### Phase 3: Spójność i dostępność
 
