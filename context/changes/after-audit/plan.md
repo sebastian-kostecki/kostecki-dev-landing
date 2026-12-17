@@ -1144,15 +1144,15 @@ E2E w Playwright, na zbudowanym `dist/`, przy 1440 i 375 px:
 #### Automated
 
 - [x] 7.1 Testy treści CV, rekomendacji i kontaktu przechodzą: `pnpm test` — 0bce8b7
-- [ ] 7.2 E2E przycisku CV przechodzi (z ustawionym `cv.pdf`): `pnpm test:e2e`
+- [x] 7.2 E2E przycisku CV przechodzi (z ustawionym `cv.pdf`): `pnpm test:e2e` — 6a10983
 - [x] 7.3 Type-check, lint i build przechodzą — 0bce8b7
 
 #### Manual
 
-- [ ] 7.4 PDF-y PL i EN wyeksportowane, z uzupełnionym wcześniejszym doświadczeniem i bez `[UZUPEŁNIJ]`
-- [ ] 7.5 Przycisk „CV (PDF)” w hero pobiera właściwy plik w PL i w EN
+- [x] 7.4 PDF-y PL i EN wyeksportowane, z uzupełnionym wcześniejszym doświadczeniem i bez `[UZUPEŁNIJ]` — 4ace856, 6a10983
+- [x] 7.5 Przycisk „CV (PDF)” w hero pobiera właściwy plik w PL i w EN — 6a10983 (E2E `cv.spec.ts`)
 - [ ] 7.6 Nagłówek LinkedIn i bio GitHub zmienione
-- [ ] 7.7 `/contact` czytelny na telefonie
+- [x] 7.7 `/contact` czytelny na telefonie — 6a10983 (poprawka przewijania w bok, `contact.spec.ts`)
 
 ### Phase 8: Adresy PL/EN z hreflang
 
