@@ -3,55 +3,56 @@
 **Backend Developer (PHP / Laravel)**
 Lublin, Polska · zdalnie / hybrydowo · kontakt@kostecki.dev · [kostecki.dev](https://kostecki.dev) · [linkedin.com/in/kostecki-sebastian](https://www.linkedin.com/in/kostecki-sebastian) · [github.com/sebastian-kostecki](https://github.com/sebastian-kostecki)
 
-> Źródło: treść kostecki.dev i `context/foundation/site-focus.md`; daty zgodne z `src/content/career.ts`. Pola oznaczone `[UZUPEŁNIJ]` wymagają danych z LinkedIna.
+> Źródło: treść kostecki.dev i `context/foundation/site-focus.md`; daty zgodne z `src/content/career.ts`. Wcześniejsze doświadczenie, wykształcenie, certyfikaty i języki: profil LinkedIn (2026-12) i autor.
 
 ## Profil
 
-Od lipca 2022 buduję backend w PHP i Laravelu. Od listopada 2022 rozwijam PanelAlpha, platformę do hostingu projektów na własnych serwerach, od WordPressa po dowolne aplikacje z Gita: integracje z panelami hostingowymi, DNS, SSL, e-mail i backup, billing WHMCS. Dowożę feature od modelu danych po działającą logikę biznesową, a gdy trzeba, wchodzę we frontend (Vue, React). Biorę odpowiedzialność za zadanie i doprowadzam je do końca.
+Od 2022 roku piszę komercyjnie backend w PHP i Laravelu, obecnie w PanelAlpha. Na co dzień: API platformy, integracje z panelami hostingowymi i DNS, billing WHMCS. Frontend robię w Vue i React, gdy zadanie tego wymaga.
 
-Poza pracą rozwijam trzy własne produkty na produkcji, na własnym VPS-ie. Kod piszę z agentami AI w procesie z kontekstem, planem, testami i review — to ja odpowiadam za to, co trafia na produkcję. Dowody tego procesu są w publicznych repozytoriach.
+Prowadzę trzy własne aplikacje na produkcji, na swoim VPS-ie. Kod piszę z agentami AI. Każda zmiana ma plan, testy i review, widoczne w publicznych repozytoriach.
 
 ## Doświadczenie
 
 ### PanelAlpha — Backend Developer
 **11.2022 – obecnie**
 
-Platforma do hostingu i zarządzania projektami na własnych serwerach, od WordPressa po dowolne aplikacje z Gita.
+Platforma do hostingu WordPressa i aplikacji z Gita na własnych serwerach.
 
-- Backend Laravel i rozwój API platformy.
-- Integracje z panelami hostingowymi (cPanel, Plesk, DirectAdmin), WP Cloud i DNS (PowerDNS, Cloudflare, Bunny DNS) oraz usługami e-mail, SSL, backup i storage.
-- Hosting projektów z Gita i WordPressa: cykl życia instancji.
-- Integracja WHMCS i powiązana logika billingowa.
-- Frontend platformy w Vue.js: migracja na Vue 3 i TypeScript.
-- Wkład w open-source'owy **PanelAlpha Engine** (Apache 2.0): platforma do self-hostingu, którą agenci AI obsługują też przez MCP.
+- Backend i API platformy w Laravelu.
+- Integracje z panelami hostingowymi (cPanel, Plesk, DirectAdmin), WP Cloud, DNS (PowerDNS, Cloudflare, Bunny DNS) oraz usługami poczty, SSL, backupu i storage.
+- Cykl życia instancji WordPressa i aplikacji z Gita.
+- Integracja z WHMCS i logika billingu.
+- Frontend w Vue.js, w tym migracja na Vue 3 i TypeScript.
+- Wkład w open-source'owy **PanelAlpha Engine** (Apache 2.0), platformę do self-hostingu, z której agenci AI korzystają przez MCP.
 
 ### ModulesGarden — PHP Developer
 **07–11.2022**
 
-Pięć modułów rozszerzających billing i automatyzację WHMCS, każdy zaimplementowany samodzielnie: Domain Data From Plesk, Invoice Sub Status, Automated Refunds, Auto Upgrade For Early Payments, BulkUpdater. PHP, Smarty, jQuery, WHMCS SDK.
+Pięć modułów do WHMCS (billing i automatyzacja), każdy napisany samodzielnie: Domain Data From Plesk, Invoice Sub Status, Automated Refunds, Auto Upgrade For Early Payments, BulkUpdater. PHP, Smarty, jQuery, WHMCS SDK.
 
-### `[UZUPEŁNIJ]` Wcześniejsze doświadczenie
-Stanowiska sprzed 07.2022 z LinkedIna: firma, rola, daty, 1–2 zdania zakresu.
+### Wcześniejsze doświadczenie
+- **Nauczyciel religii**, Szkoła Podstawowa im. Bolesława Chrobrego w Lublinie, 09.2016 – 08.2022
+- **Nauczyciel filozofii i religii**, Liceum im. Jana III Sobieskiego w Lublinie, 09.2016 – 08.2022
+- **Nauczyciel religii**, Gimnazjum w Żmudzi, 09.2015 – 08.2016
 
-## Własne produkty na produkcji
+## Własne aplikacje na produkcji
 
 **Domowy Skarbnik** · [budget.kostecki.dev](https://budget.kostecki.dev) · [GitHub](https://github.com/sebastian-kostecki/household-treasurer)
-Roczny budżet domowy: plan kontra wykonanie, płynność na kontach i lokatach, import wyciągów CSV/XLSX z mBanku i BNP Paribas. Laravel 13, PHP 8.5, PostgreSQL, Vue 3, TypeScript, Inertia. Kwoty w groszach jako liczby całkowite, decyzje architektoniczne (ADR), słownik domeny, CHANGELOG, testy Pest w CI.
+Roczny budżet domowy: plan kontra wykonanie, płynność na kontach i lokatach, import wyciągów CSV/XLSX z mBanku i BNP Paribas. Laravel 13, PHP 8.5, PostgreSQL, Vue 3, TypeScript, Inertia. Kwoty w groszach, ADR, CHANGELOG, testy Pest w CI.
 
 **Root Keeper** · [genealogy.kostecki.dev](https://genealogy.kostecki.dev) · [GitHub](https://github.com/sebastian-kostecki/root-keeper)
-Drzewo genealogiczne, w którym każda data ma źródło w skanie aktu. Laravel 13, PostgreSQL, React 19, TypeScript, Inertia. Daty częściowe jak w aktach, reguły relacji pilnowane na serwerze, logowanie passkey. CI: lint, Larastan 7, Pest, e2e Playwright.
+Drzewo genealogiczne, w którym każda data ma źródło w skanie aktu. Daty częściowe, reguły relacji walidowane na serwerze, logowanie passkey. Laravel 13, PostgreSQL, React 19, TypeScript, Inertia. CI: lint, Larastan 7, Pest, Playwright.
 
 **Menu Maker** · [menu.kostecki.dev](https://menu.kostecki.dev) · [GitHub](https://github.com/sebastian-kostecki/menu-maker)
-Tygodniowy jadłospis rodziny z własnych przepisów: składniki skalowane do domowników z pomocą AI i jeden PDF z planem i listą zakupów. Laravel 13, PostgreSQL, Vue 3, Inertia. Larastan, testy Pest i wizualna bramka Playwright w CI.
+Tygodniowy jadłospis z własnych przepisów. AI przelicza składniki na liczbę domowników, aplikacja generuje PDF z planem i listą zakupów. Laravel 13, PostgreSQL, Vue 3, Inertia. CI: Larastan, Pest, testy wizualne Playwright.
 
-Wszystkie trzy działają na własnym VPS-ie: Traefik, Docker Compose, restic, systemd, Cloudflare.
+Wszystkie trzy działają na moim VPS-ie: Traefik, Docker Compose, restic, systemd, Cloudflare.
 
 ## Praca z agentami AI
 
-- Kontekst przed kodem: słownik domeny, PRD i ADR w katalogu `context/`, reguły dla agentów w `CLAUDE.md`, dostęp agenta do aplikacji przez Laravel Boost (MCP).
-- Każda zmiana ma folder z researchem, planem i przeglądem implementacji, w publicznych repozytoriach.
-- Bramki jakości w CI: lint, Larastan 7, Pest, Playwright. Czerwony test to sygnał, nie przeszkoda do obejścia.
-- Narzędzia: Claude Code, Cursor, Laravel Boost (MCP), PhpStorm. Proces dopracowuję w kursie 10xDevs (2026).
+- Dokumentacja dla agenta w repo: słownik domeny, PRD i ADR w `context/`, reguły w `CLAUDE.md`. Agent ma dostęp do aplikacji przez Laravel Boost (MCP).
+- Każda zmiana ma w repo folder z researchem, planem i review implementacji.
+- CI: lint, Larastan 7, Pest, Playwright.
 
 ## Umiejętności
 
@@ -65,18 +66,18 @@ Wszystkie trzy działają na własnym VPS-ie: Traefik, Docker Compose, restic, s
 | **Infrastruktura** | Linux VPS, Traefik, Docker Compose, restic, systemd |
 | **Narzędzia** | Git, Claude Code, Cursor, PhpStorm, Laravel Boost (MCP) |
 
-## Wykształcenie `[UZUPEŁNIJ]`
+## Wykształcenie
 
-Uczelnia, kierunek, stopień, lata z LinkedIna.
+Katolicki Uniwersytet Lubelski Jana Pawła II, teologia, magister, 2010 – 2015.
 
-## Kursy
+## Kursy i certyfikaty
 
-- 10xDevs — AI-assisted software development (2026, w trakcie).
-- `[UZUPEŁNIJ]` certyfikaty z LinkedIna, jeśli są.
+- 10xDevs, Przeprogramowani: certyfikat 09.2025, obecnie kolejna edycja.
+- AI Devs (programowanie w parze z AI), BRAVE.courses: certyfikat 05.2023.
 
-## Języki `[UZUPEŁNIJ]`
+## Języki
 
-Polski (ojczysty), angielski (poziom z LinkedIna).
+Polski (ojczysty), angielski (B1).
 
 ---
 

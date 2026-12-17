@@ -43,50 +43,53 @@
 </header>
 
 <h2>Profile</h2>
-<p>Since July 2022 I have been building backends in PHP and Laravel. Since November 2022 I work on PanelAlpha, a platform for hosting projects on your own servers, from WordPress to any app from Git: hosting control panel integrations, DNS, SSL, e-mail and backup, WHMCS billing. I own a feature from the data model through to working business logic, and when needed I step into the frontend (Vue, React). I take responsibility for a task and see it through to the end.</p>
-<p>Outside of work I build three products of my own in production, on my own VPS. I write code with AI agents in a process with context, a plan, tests and review — I am the one accountable for what reaches production. The evidence of that process is in public repositories.</p>
+<p>I have been writing backend code in PHP and Laravel commercially since 2022, currently at PanelAlpha. Day to day: the platform API, hosting control panel and DNS integrations, WHMCS billing. I do frontend work in Vue and React when a task needs it.</p>
+<p>I run three apps of my own in production on my own VPS. I write code with AI agents. Every change has a plan, tests and a review, visible in public repositories.</p>
 
 <h2>Experience</h2>
 <h3>PanelAlpha — Backend Developer</h3>
 <p class="meta">11.2022 – present</p>
-<p>A platform for hosting and managing projects on your own servers, from WordPress to any app from Git.</p>
+<p>A platform for hosting WordPress and apps from Git on your own servers.</p>
 <ul>
-  <li>Laravel backend and API development of the platform.</li>
-  <li>Integrations with hosting control panels (cPanel, Plesk, DirectAdmin), WP Cloud and DNS (PowerDNS, Cloudflare, Bunny DNS), and with e-mail, SSL, backup and storage services.</li>
-  <li>Hosting projects from Git and WordPress: the instance lifecycle.</li>
-  <li>WHMCS integration and the related billing logic.</li>
-  <li>Platform frontend in Vue.js: migration to Vue 3 and TypeScript.</li>
-  <li>Contribution to the open-source <strong>PanelAlpha Engine</strong> (Apache 2.0): a self-hosting platform that AI agents also operate through MCP.</li>
+  <li>Platform backend and API in Laravel.</li>
+  <li>Integrations with hosting control panels (cPanel, Plesk, DirectAdmin), WP Cloud, DNS (PowerDNS, Cloudflare, Bunny DNS) and e-mail, SSL, backup and storage services.</li>
+  <li>Lifecycle of WordPress and Git app instances.</li>
+  <li>WHMCS integration and billing logic.</li>
+  <li>Frontend in Vue.js, including the migration to Vue 3 and TypeScript.</li>
+  <li>Contributions to the open-source <strong>PanelAlpha Engine</strong> (Apache 2.0), a self-hosting platform that AI agents use through MCP.</li>
 </ul>
 
 <h3>ModulesGarden — PHP Developer</h3>
 <p class="meta">07–11.2022</p>
-<p>Five modules extending WHMCS billing and automation, each implemented independently: Domain Data From Plesk, Invoice Sub Status, Automated Refunds, Auto Upgrade For Early Payments, BulkUpdater. PHP, Smarty, jQuery, WHMCS SDK.</p>
+<p>Five WHMCS modules (billing and automation), each written on my own: Domain Data From Plesk, Invoice Sub Status, Automated Refunds, Auto Upgrade For Early Payments, BulkUpdater. PHP, Smarty, jQuery, WHMCS SDK.</p>
 
-<h3><span class="todo">FILL IN</span> Earlier experience</h3>
-<p class="meta">Positions before 07.2022 from LinkedIn: company, role, dates, 1–2 sentences of scope.</p>
+<h3>Earlier experience</h3>
+<ul>
+  <li><strong>Teacher of religion</strong>, Bolesław Chrobry Primary School, Lublin, 09.2016 – 08.2022</li>
+  <li><strong>Teacher of philosophy and religion</strong>, Jan III Sobieski High School, Lublin, 09.2016 – 08.2022</li>
+  <li><strong>Teacher of religion</strong>, Middle School in Żmudź, 09.2015 – 08.2016</li>
+</ul>
 
-<h2>Products of my own in production</h2>
+<h2>Apps of my own in production</h2>
 <div class="product">
   <strong>Domowy Skarbnik</strong> <span class="links">· <a href="https://budget.kostecki.dev">budget.kostecki.dev</a> · <a href="https://github.com/sebastian-kostecki/household-treasurer">GitHub</a></span><br>
-  A yearly household budget (household budget app): plan vs actual, liquidity across accounts and term deposits, CSV/XLSX statement import from mBank and BNP Paribas. Laravel 13, PHP 8.5, PostgreSQL, Vue 3, TypeScript, Inertia. Amounts as integer minor units, architecture decision records (ADR), a domain glossary, a CHANGELOG, Pest tests in CI.
+  A yearly household budget: plan vs actual, liquidity across accounts and term deposits, CSV/XLSX statement import from mBank and BNP Paribas. Laravel 13, PHP 8.5, PostgreSQL, Vue 3, TypeScript, Inertia. Amounts in minor units, ADRs, a CHANGELOG, Pest tests in CI.
 </div>
 <div class="product">
   <strong>Root Keeper</strong> <span class="links">· <a href="https://genealogy.kostecki.dev">genealogy.kostecki.dev</a> · <a href="https://github.com/sebastian-kostecki/root-keeper">GitHub</a></span><br>
-  A family tree where every date has a source in a scanned record. Laravel 13, PostgreSQL, React 19, TypeScript, Inertia. Partial dates the way records have them, relationship rules enforced on the server, passkey sign-in. CI: lint, Larastan 7, Pest, Playwright e2e.
+  A family tree where every date has a source in a scanned record. Partial dates, relationship rules validated on the server, passkey sign-in. Laravel 13, PostgreSQL, React 19, TypeScript, Inertia. CI: lint, Larastan 7, Pest, Playwright.
 </div>
 <div class="product">
   <strong>Menu Maker</strong> <span class="links">· <a href="https://menu.kostecki.dev">menu.kostecki.dev</a> · <a href="https://github.com/sebastian-kostecki/menu-maker">GitHub</a></span><br>
-  A family's weekly meal plan from your own recipes: ingredients scaled to the household with AI and one PDF with the plan and the shopping list. Laravel 13, PostgreSQL, Vue 3, Inertia. Larastan, Pest tests and a Playwright visual gate in CI.
+  A weekly meal plan from your own recipes. AI scales ingredients to the household size, and the app generates a PDF with the plan and the shopping list. Laravel 13, PostgreSQL, Vue 3, Inertia. CI: Larastan, Pest, Playwright visual tests.
 </div>
-<p class="meta">All three run on my own VPS: Traefik, Docker Compose, restic, systemd, Cloudflare.</p>
+<p class="meta">All three run on my VPS: Traefik, Docker Compose, restic, systemd, Cloudflare.</p>
 
 <h2>Working with AI agents</h2>
 <ul>
-  <li>Context before code: a domain glossary, PRD and ADRs in a <code>context/</code> folder, rules for agents in <code>CLAUDE.md</code>, agent access to the app through Laravel Boost (MCP).</li>
-  <li>Every change has a folder with research, a plan and an implementation review, in public repositories.</li>
-  <li>Quality gates in CI: lint, Larastan 7, Pest, Playwright. A red test is a signal, not an obstacle to route around.</li>
-  <li>Tools: Claude Code, Cursor, Laravel Boost (MCP), PhpStorm. I refine the process in the 10xDevs course (2026).</li>
+  <li>Documentation for the agent in the repo: a domain glossary, PRD and ADRs in <code>context/</code>, rules in <code>CLAUDE.md</code>. The agent reaches the app through Laravel Boost (MCP).</li>
+  <li>Every change has a folder in the repo with research, a plan and an implementation review.</li>
+  <li>CI: lint, Larastan 7, Pest, Playwright.</li>
 </ul>
 
 <h2>Skills</h2>
@@ -100,17 +103,17 @@
   <tr><td>Tools</td><td>Git, Claude Code, Cursor, PhpStorm, Laravel Boost (MCP)</td></tr>
 </table>
 
-<h2>Education <span class="todo">FILL IN</span></h2>
-<p class="meta">University, field, degree, years from LinkedIn.</p>
+<h2>Education</h2>
+<p>John Paul II Catholic University of Lublin, Theology, Master's degree, 2010 – 2015.</p>
 
-<h2>Courses</h2>
+<h2>Courses and certificates</h2>
 <ul>
-  <li>10xDevs — AI-assisted software development (2026, in progress).</li>
-  <li><span class="todo">FILL IN</span> certificates from LinkedIn, if any.</li>
+  <li>10xDevs, Przeprogramowani: certificate 09.2025, currently in the next edition.</li>
+  <li>AI Devs (pair programming with AI), BRAVE.courses: certificate 05.2023.</li>
 </ul>
 
-<h2>Languages <span class="todo">FILL IN</span></h2>
-<p>Polish (native), English (level from LinkedIn).</p>
+<h2>Languages</h2>
+<p>Polish (native), English (B1).</p>
 
 <p class="rodo">I consent to the processing of my personal data for the purpose of the recruitment for the position I am applying for.</p>
 

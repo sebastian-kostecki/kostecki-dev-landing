@@ -43,50 +43,53 @@
 </header>
 
 <h2>Profil</h2>
-<p>Od lipca 2022 buduję backend w PHP i Laravelu. Od listopada 2022 rozwijam PanelAlpha, platformę do hostingu projektów na własnych serwerach, od WordPressa po dowolne aplikacje z Gita: integracje z panelami hostingowymi, DNS, SSL, e-mail i backup, billing WHMCS. Dowożę feature od modelu danych po działającą logikę biznesową, a gdy trzeba, wchodzę we frontend (Vue, React). Biorę odpowiedzialność za zadanie i doprowadzam je do końca.</p>
-<p>Poza pracą rozwijam trzy własne produkty na produkcji, na własnym VPS-ie. Kod piszę z agentami AI w procesie z kontekstem, planem, testami i review — to ja odpowiadam za to, co trafia na produkcję. Dowody tego procesu są w publicznych repozytoriach.</p>
+<p>Od 2022 roku piszę komercyjnie backend w PHP i Laravelu, obecnie w PanelAlpha. Na co dzień: API platformy, integracje z panelami hostingowymi i DNS, billing WHMCS. Frontend robię w Vue i React, gdy zadanie tego wymaga.</p>
+<p>Prowadzę trzy własne aplikacje na produkcji, na swoim VPS-ie. Kod piszę z agentami AI. Każda zmiana ma plan, testy i review, widoczne w publicznych repozytoriach.</p>
 
 <h2>Doświadczenie</h2>
 <h3>PanelAlpha — Backend Developer</h3>
 <p class="meta">11.2022 – obecnie</p>
-<p>Platforma do hostingu i zarządzania projektami na własnych serwerach, od WordPressa po dowolne aplikacje z Gita.</p>
+<p>Platforma do hostingu WordPressa i aplikacji z Gita na własnych serwerach.</p>
 <ul>
-  <li>Backend Laravel i rozwój API platformy.</li>
-  <li>Integracje z panelami hostingowymi (cPanel, Plesk, DirectAdmin), WP Cloud i DNS (PowerDNS, Cloudflare, Bunny DNS) oraz usługami e-mail, SSL, backup i storage.</li>
-  <li>Hosting projektów z Gita i WordPressa: cykl życia instancji.</li>
-  <li>Integracja WHMCS i powiązana logika billingowa.</li>
-  <li>Frontend platformy w Vue.js: migracja na Vue 3 i TypeScript.</li>
-  <li>Wkład w open-source'owy <strong>PanelAlpha Engine</strong> (Apache 2.0): platforma do self-hostingu, którą agenci AI obsługują też przez MCP.</li>
+  <li>Backend i API platformy w Laravelu.</li>
+  <li>Integracje z panelami hostingowymi (cPanel, Plesk, DirectAdmin), WP Cloud, DNS (PowerDNS, Cloudflare, Bunny DNS) oraz usługami poczty, SSL, backupu i storage.</li>
+  <li>Cykl życia instancji WordPressa i aplikacji z Gita.</li>
+  <li>Integracja z WHMCS i logika billingu.</li>
+  <li>Frontend w Vue.js, w tym migracja na Vue 3 i TypeScript.</li>
+  <li>Wkład w open-source'owy <strong>PanelAlpha Engine</strong> (Apache 2.0), platformę do self-hostingu, z której agenci AI korzystają przez MCP.</li>
 </ul>
 
 <h3>ModulesGarden — PHP Developer</h3>
 <p class="meta">07–11.2022</p>
-<p>Pięć modułów rozszerzających billing i automatyzację WHMCS, każdy zaimplementowany samodzielnie: Domain Data From Plesk, Invoice Sub Status, Automated Refunds, Auto Upgrade For Early Payments, BulkUpdater. PHP, Smarty, jQuery, WHMCS SDK.</p>
+<p>Pięć modułów do WHMCS (billing i automatyzacja), każdy napisany samodzielnie: Domain Data From Plesk, Invoice Sub Status, Automated Refunds, Auto Upgrade For Early Payments, BulkUpdater. PHP, Smarty, jQuery, WHMCS SDK.</p>
 
-<h3><span class="todo">UZUPEŁNIJ</span> Wcześniejsze doświadczenie</h3>
-<p class="meta">Stanowiska sprzed 07.2022 z LinkedIna: firma, rola, daty, 1–2 zdania zakresu.</p>
+<h3>Wcześniejsze doświadczenie</h3>
+<ul>
+  <li><strong>Nauczyciel religii</strong>, Szkoła Podstawowa im. Bolesława Chrobrego w Lublinie, 09.2016 – 08.2022</li>
+  <li><strong>Nauczyciel filozofii i religii</strong>, Liceum im. Jana III Sobieskiego w Lublinie, 09.2016 – 08.2022</li>
+  <li><strong>Nauczyciel religii</strong>, Gimnazjum w Żmudzi, 09.2015 – 08.2016</li>
+</ul>
 
-<h2>Własne produkty na produkcji</h2>
+<h2>Własne aplikacje na produkcji</h2>
 <div class="product">
   <strong>Domowy Skarbnik</strong> <span class="links">· <a href="https://budget.kostecki.dev">budget.kostecki.dev</a> · <a href="https://github.com/sebastian-kostecki/household-treasurer">GitHub</a></span><br>
-  Roczny budżet domowy: plan kontra wykonanie, płynność na kontach i lokatach, import wyciągów CSV/XLSX z mBanku i BNP Paribas. Laravel 13, PHP 8.5, PostgreSQL, Vue 3, TypeScript, Inertia. Kwoty w groszach jako liczby całkowite, decyzje architektoniczne (ADR), słownik domeny, CHANGELOG, testy Pest w CI.
+  Roczny budżet domowy: plan kontra wykonanie, płynność na kontach i lokatach, import wyciągów CSV/XLSX z mBanku i BNP Paribas. Laravel 13, PHP 8.5, PostgreSQL, Vue 3, TypeScript, Inertia. Kwoty w groszach, ADR, CHANGELOG, testy Pest w CI.
 </div>
 <div class="product">
   <strong>Root Keeper</strong> <span class="links">· <a href="https://genealogy.kostecki.dev">genealogy.kostecki.dev</a> · <a href="https://github.com/sebastian-kostecki/root-keeper">GitHub</a></span><br>
-  Drzewo genealogiczne, w którym każda data ma źródło w skanie aktu. Laravel 13, PostgreSQL, React 19, TypeScript, Inertia. Daty częściowe jak w aktach, reguły relacji pilnowane na serwerze, logowanie passkey. CI: lint, Larastan 7, Pest, e2e Playwright.
+  Drzewo genealogiczne, w którym każda data ma źródło w skanie aktu. Daty częściowe, reguły relacji walidowane na serwerze, logowanie passkey. Laravel 13, PostgreSQL, React 19, TypeScript, Inertia. CI: lint, Larastan 7, Pest, Playwright.
 </div>
 <div class="product">
   <strong>Menu Maker</strong> <span class="links">· <a href="https://menu.kostecki.dev">menu.kostecki.dev</a> · <a href="https://github.com/sebastian-kostecki/menu-maker">GitHub</a></span><br>
-  Tygodniowy jadłospis rodziny z własnych przepisów: składniki skalowane do domowników z pomocą AI i jeden PDF z planem i listą zakupów. Laravel 13, PostgreSQL, Vue 3, Inertia. Larastan, testy Pest i wizualna bramka Playwright w CI.
+  Tygodniowy jadłospis z własnych przepisów. AI przelicza składniki na liczbę domowników, aplikacja generuje PDF z planem i listą zakupów. Laravel 13, PostgreSQL, Vue 3, Inertia. CI: Larastan, Pest, testy wizualne Playwright.
 </div>
-<p class="meta">Wszystkie trzy działają na własnym VPS-ie: Traefik, Docker Compose, restic, systemd, Cloudflare.</p>
+<p class="meta">Wszystkie trzy działają na moim VPS-ie: Traefik, Docker Compose, restic, systemd, Cloudflare.</p>
 
 <h2>Praca z agentami AI</h2>
 <ul>
-  <li>Kontekst przed kodem: słownik domeny, PRD i ADR w katalogu <code>context/</code>, reguły dla agentów w <code>CLAUDE.md</code>, dostęp agenta do aplikacji przez Laravel Boost (MCP).</li>
-  <li>Każda zmiana ma folder z researchem, planem i przeglądem implementacji, w publicznych repozytoriach.</li>
-  <li>Bramki jakości w CI: lint, Larastan 7, Pest, Playwright. Czerwony test to sygnał, nie przeszkoda do obejścia.</li>
-  <li>Narzędzia: Claude Code, Cursor, Laravel Boost (MCP), PhpStorm. Proces dopracowuję w kursie 10xDevs (2026).</li>
+  <li>Dokumentacja dla agenta w repo: słownik domeny, PRD i ADR w <code>context/</code>, reguły w <code>CLAUDE.md</code>. Agent ma dostęp do aplikacji przez Laravel Boost (MCP).</li>
+  <li>Każda zmiana ma w repo folder z researchem, planem i review implementacji.</li>
+  <li>CI: lint, Larastan 7, Pest, Playwright.</li>
 </ul>
 
 <h2>Umiejętności</h2>
@@ -100,17 +103,17 @@
   <tr><td>Narzędzia</td><td>Git, Claude Code, Cursor, PhpStorm, Laravel Boost (MCP)</td></tr>
 </table>
 
-<h2>Wykształcenie <span class="todo">UZUPEŁNIJ</span></h2>
-<p class="meta">Uczelnia, kierunek, stopień, lata z LinkedIna.</p>
+<h2>Wykształcenie</h2>
+<p>Katolicki Uniwersytet Lubelski Jana Pawła II, teologia, magister, 2010 – 2015.</p>
 
-<h2>Kursy</h2>
+<h2>Kursy i certyfikaty</h2>
 <ul>
-  <li>10xDevs — AI-assisted software development (2026, w trakcie).</li>
-  <li><span class="todo">UZUPEŁNIJ</span> certyfikaty z LinkedIna, jeśli są.</li>
+  <li>10xDevs, Przeprogramowani: certyfikat 09.2025, obecnie kolejna edycja.</li>
+  <li>AI Devs (programowanie w parze z AI), BRAVE.courses: certyfikat 05.2023.</li>
 </ul>
 
-<h2>Języki <span class="todo">UZUPEŁNIJ</span></h2>
-<p>Polski (ojczysty), angielski (poziom z LinkedIna).</p>
+<h2>Języki</h2>
+<p>Polski (ojczysty), angielski (B1).</p>
 
 <p class="rodo">Wyrażam zgodę na przetwarzanie moich danych osobowych w celu prowadzenia rekrutacji na aplikowane przeze mnie stanowisko.</p>
 
