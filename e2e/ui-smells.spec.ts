@@ -14,16 +14,18 @@ function onlyOn(projectName: string, actual: string) {
 
 // ---------- affordance: hover only where something can be clicked ----------
 
-for (const path of PAGES) {
+// /skills and /workflow have no panel at all (asserted below), so the loop would run zero times.
+for (const path of PAGES.filter((page) => page !== '/skills' && page !== '/workflow')) {
   test(`a panel that reacts to hover is a link or a button on ${path} at 1440 px`, async ({
     page,
   }, testInfo) => {
     onlyOn(DESKTOP, testInfo.project.name)
     await page.goto(path)
-    await page.waitForLoadState('networkidle')
 
     const panels = page.locator('.panel:visible')
+    await expect(panels.first()).toBeVisible()
     const count = await panels.count()
+    expect(count, `no .panel on ${path}: the test would check nothing`).toBeGreaterThan(0)
     const read = (index: number) =>
       panels.nth(index).evaluate((element) => {
         const style = getComputedStyle(element)
@@ -39,11 +41,9 @@ for (const path of PAGES) {
     for (let i = 0; i < count; i += 1) {
       await panels.nth(i).scrollIntoViewIfNeeded()
       await page.mouse.move(0, 0)
-      await page.waitForTimeout(350)
       const before = await read(i)
       await panels.nth(i).hover()
-      await page.waitForTimeout(350) // transitions run 200-250 ms
-      const after = await read(i)
+      const after = await read(i) // reduced motion: transitions finish in 0.01 ms
       const reacts = before.transform !== after.transform || before.boxShadow !== after.boxShadow
       if (reacts && before.tag !== 'a' && before.tag !== 'button') {
         offenders.push(`<${before.tag}> "${before.label}" changes on hover`)
@@ -177,7 +177,9 @@ test('change folders on /workflow are list items, not panels', async ({ page }, 
   await page.goto('/workflow')
   const items = page.locator('li:has(a[href*="/context/archive/"])')
   await expect(items).toHaveCount(5)
-  expect(await items.evaluateAll((list) => list.filter((el) => el.classList.contains('panel')))).toEqual([])
+  expect(
+    await items.evaluateAll((list) => list.filter((el) => el.classList.contains('panel'))),
+  ).toEqual([])
 })
 
 test('the four AI steps on / are an ordered list without panels', async ({ page }, testInfo) => {
@@ -185,7 +187,9 @@ test('the four AI steps on / are an ordered list without panels', async ({ page 
   await page.goto('/')
   const steps = page.locator('section[aria-labelledby="ai-workflow-heading"] ol > li')
   await expect(steps).toHaveCount(4)
-  expect(await steps.evaluateAll((list) => list.filter((el) => el.classList.contains('panel')))).toEqual([])
+  expect(
+    await steps.evaluateAll((list) => list.filter((el) => el.classList.contains('panel'))),
+  ).toEqual([])
 })
 
 // ---------- tags ----------

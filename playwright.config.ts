@@ -13,6 +13,11 @@ export default defineConfig({
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: {
     baseURL: BASE_URL,
+    // The tests read the page, not its motion: CSS zeroes transitions under reduced motion, so
+    // hover and colour assertions need no blind waits. The browser locale is pinned because
+    // locales.spec.ts proves that the address wins over an English browser.
+    locale: 'en-US',
+    reducedMotion: 'reduce',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },

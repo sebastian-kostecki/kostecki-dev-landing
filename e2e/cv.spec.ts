@@ -20,7 +20,8 @@ test.describe('CV button while cv.pdf is empty', () => {
   test('is absent from the hero and the header, and no /cv link appears', async ({ page }) => {
     await page.goto(HOME)
     await expect(page.getByRole('link', { name: 'CV (PDF)' })).toHaveCount(0)
-    await expect(page.locator('a[href="/cv"]')).toHaveCount(0)
+    // `$=` also matches the English address `/en/cv`, which is the one this page would link to.
+    await expect(page.locator('a[href$="/cv"]')).toHaveCount(0)
     await expect(page.locator('a[download]')).toHaveCount(0)
   })
 })

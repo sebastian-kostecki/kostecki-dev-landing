@@ -30,8 +30,9 @@ export async function render(
   const current = router.currentRoute.value
   const routeName = current.meta.page
   if (routeName === undefined) throw new Error(`render(${path}): path matched no named route`)
-  // The language is a singleton and prerender renders paths one after another: set it from
-  // this route right before rendering, so /en/… never renders with the previous page's dictionary.
+  // The language is a module singleton, so render() must never run concurrently: prerender calls
+  // it for one path after another. Set it from this route right before rendering, so /en/…
+  // never renders with the previous page's dictionary.
   setLocaleFromRoute(current)
   const html = await renderToString(app)
   const meta = pageMeta(routeName, useContent().value, path)

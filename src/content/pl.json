@@ -38,11 +38,8 @@
     "skipToContent": "Przejdź do treści",
     "languageLabel": "Język",
     "downloadCv": "CV (PDF)",
-    "expand": "Rozwiń",
-    "collapse": "Zwiń",
     "homeLabel": "Strona główna",
     "navLabel": "Główna nawigacja",
-    "projectCardLabel": "Projekt własny",
     "wipBadge": "WIP",
     "projectScreenshotAlt": "Zrzut ekranu projektu",
     "openMenu": "Otwórz menu",
@@ -56,7 +53,6 @@
     "brandName": "kostecki.dev",
     "footerTagline": "Backend Developer (PHP / Laravel) — API, integracje i automatyzacja infrastruktury.",
     "siteSource": "Źródło",
-    "photoPlaceholder": "Zdjęcie",
     "photoAlt": "Sebastian Kostecki",
     "contactCta": "Porozmawiajmy"
   },
@@ -252,7 +248,6 @@
   "skills": {
     "title": "Umiejętności i narzędzia",
     "coreTitle": "Stack podstawowy",
-    "coreDescription": "Stack, w którym buduję i utrzymuję backend — oraz frontend, gdy feature tego wymaga.",
     "competenciesLabel": "Kompetencje",
     "core": [
       {
@@ -594,12 +589,6 @@
     ]
   },
   "footer": {
-    "servicesTitle": "Specjalizacja",
-    "services": [
-      "Produkcyjny backend w PHP (Laravel)",
-      "API, integracje zewnętrzne i hosting projektów"
-    ],
-    "mediaTitle": "Profile",
     "social": [
       {
         "name": "LinkedIn",

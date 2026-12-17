@@ -43,7 +43,6 @@ const featuredPersonal = computed(() =>
             <DuotonePhoto
               src="/assets/about/sebastian.webp"
               :alt="content.ui.photoAlt"
-              :placeholder-label="content.ui.photoPlaceholder"
             />
           </div>
         </div>

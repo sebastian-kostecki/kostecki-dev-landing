@@ -10,7 +10,7 @@ const content = useContent()
 <template>
   <div>
     <div class="site-container py-24">
-      <SectionHeading :title="content.skills.title" />
+      <SectionHeading :title="content.skills.title" as="h1" />
 
       <div class="space-y-14">
         <section>

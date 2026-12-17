@@ -1,9 +1,9 @@
 ---
 change_id: after-audit
 title: Poprawki po audycie wizualnym kostecki.dev
-status: implemented
+status: impl_reviewed
 created: 2026-12-04
-updated: 2026-12-16
+updated: 2026-12-17
 archived_at: null
 ---
 
@@ -24,3 +24,11 @@ Hasło (decyzja 2026-12-16, po fazie 2): bez „backends that run in production�
 Zdjęcie (decyzja 2026-12-16, po fazie 5): zostaje w sekcji „O mnie”, nie w karcie „W skrócie” (80 px było za małe). Dotyczy Overview/„Desired End State”, fazy 5.5 i 5.6 oraz „Zdjęcie w karcie” w Testing Strategy w plan.md (bloków nie edytujemy). Faza 9.4 usuwa `.corner-frame` także ze zdjęcia w „O mnie”.
 
 Faza 5, notatka 5.5: na telefonie (375x812) nagłówek „Własne produkty” jest na ok. 5,8 ekranu (4711 px), wcześniej ok. 10,1 ekranu (8168 px).
+
+Stanowisko (decyzja 2026-12-17, przegląd implementacji F4): „Backend Developer” na karcie PanelAlpha to nazwa stanowiska z umowy (krok 2.5, commit a204e43). „Full-stack Developer” z LinkedIna jest wycofane, więc wyjątek dla „full-stack” w `positioning.spec.ts` został usunięty, a wiersz „Rola (2026-11-30, rewizja)” w `site-focus.md` poprawiony.
+
+Odstępstwa od brzmienia planu (przegląd implementacji 2026-12-17, F7), wszystkie świadome:
+- Faza 9.6: `description` zniknął ze wszystkich 7 kategorii umiejętności (plan wymieniał 4). Powód ten sam co w audycie UI smells: opis kategorii powtarzał nagłówek. Test sprawdza tylko pierwsze 4, bo tyle wymieniał plan.
+- Faza 4: test budżetu czerwieni pomija też `[data-hero-accent]` (plan wymieniał przycisk, zdjęcie, focus i selection). Akcent hero zostaje czerwony z decyzji fazy 4, więc nie zajmuje jednego z dwóch miejsc w paśmie. `--color-primary-strong-hover` nie jest w `TOKENS` (jest wariantem hover przycisku, który i tak jest pomijany), komentarz w teście poprawiony.
+- Faza 8: `scripts/check-nginx.sh` dostał sprawdzenia `/en/…` i polskiego 404, choć plan mówił, że konfiguracji serwera nie ruszamy. Sama konfiguracja nginx jest bez zmian.
+- Widok `CvView` (jeszcze nieopublikowany) zostawia czerwone etykiety do druku, bo kolor w druku jest decyzją fazy 7.

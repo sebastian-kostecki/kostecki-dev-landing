@@ -69,7 +69,7 @@ async function settledContrast(target: Locator) {
     const key = JSON.stringify([text, background.map(Math.round)])
     if (key === previous) return contrast(text, background)
     previous = key
-    await target.page().waitForTimeout(100)
+    await target.page().evaluate(() => new Promise((done) => requestAnimationFrame(done)))
   }
   const { text, background } = await readColors(target)
   return contrast(text, background)
@@ -128,7 +128,9 @@ for (const path of ['/', '/projects', '/skills']) {
     await page.goto(path)
     const edges = Object.entries(await leftEdges(page)).filter(([, value]) => value !== null)
     expect(edges.length).toBeGreaterThan(2)
-    const reference = edges.find(([name]) => name === 'header mark')![1] as number
+    const headerMark = edges.find(([name]) => name === 'header mark')
+    expect(headerMark, 'the header mark must exist to anchor the left edge').toBeDefined()
+    const reference = headerMark![1] as number
     const off = edges
       .filter(([, value]) => Math.abs((value as number) - reference) > 1)
       .map(([name, value]) => `${name}: ${value} (header ${reference})`)

@@ -18,6 +18,7 @@ const hasCv = computed(() => content.value.cv.href.length > 0)
         :title="content.contact.title"
         :subtitle="content.contact.subtitle"
         centered
+        as="h1"
       />
       <section
         v-if="content.contact.brief.items.length"

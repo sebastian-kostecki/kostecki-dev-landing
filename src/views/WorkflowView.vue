@@ -20,6 +20,7 @@ const archiveTotal = computed(() =>
     <SectionHeading
       :title="content.aiWorkflow.proof.title"
       :subtitle="content.aiWorkflow.proof.lead"
+      as="h1"
     />
 
     <ul class="divide-y divide-border border-y border-border">

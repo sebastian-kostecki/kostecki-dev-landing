@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { accent as cursor, d, tile, tileBorder, viewBox } from '@/brand/mark'
+import { d, tile, tileBorder, viewBox } from '@/brand/mark'
 
 // Decorative: the accessible name is always the text brand name next to the mark.
-// `accent` adds the red terminal cursor; layout chrome leaves it out to keep the red budget.
-withDefaults(defineProps<{ accent?: boolean }>(), { accent: false })
+// The red terminal cursor (`accent` in mark.json) is left out here to keep the red budget;
+// only the favicon and the OG image carry it.
 </script>
 
 <template>
@@ -19,13 +19,5 @@ withDefaults(defineProps<{ accent?: boolean }>(), { accent: false })
       :stroke-opacity="tileBorder.opacity"
     />
     <path :d="d" fill="#ffffff" />
-    <rect
-      v-if="accent"
-      :x="cursor.x"
-      :y="cursor.y"
-      :width="cursor.width"
-      :height="cursor.height"
-      :fill="cursor.fill"
-    />
   </svg>
 </template>

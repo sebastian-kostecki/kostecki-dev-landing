@@ -2,7 +2,7 @@ import { writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
-import { markFragment, readBrandMark } from './lib/brand-mark.mjs'
+import { faviconSvg, readBrandMark } from './lib/brand-mark.mjs'
 
 // ICO container with PNG images inside (supported by every current browser and by Windows
 // since Vista): a 6-byte header, a 16-byte entry per image, then the PNG files as they are.
@@ -32,12 +32,9 @@ function pngsToIco(pngs, sizes) {
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const svgPath = join(root, 'public', 'favicon.svg')
-// favicon.svg is written from src/brand/mark.ts, so every icon format shares one geometry.
+// favicon.svg is written from src/brand/mark.json, so every icon format shares one geometry.
 const mark = await readBrandMark()
-const svgSource = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${mark.viewBox}" role="img" aria-label="Sebastian Kostecki">
-  ${markFragment(mark)}
-</svg>
-`
+const svgSource = faviconSvg(mark)
 await writeFile(svgPath, svgSource)
 const svg = Buffer.from(svgSource)
 

@@ -27,7 +27,8 @@ describe.each(Object.keys(dictionaries))('positioning (%s)', (locale) => {
   })
 
   // 2026-11-30: Sebastian presents himself as a PHP backend developer; frontend is a supporting
-  // skill. The PanelAlpha job title in the experience card stays as it is on LinkedIn.
+  // skill. 2026-12-17: the PanelAlpha job title from the contract is "Backend Developer", so no
+  // text carries "full-stack" any more.
   it('presents the role as a PHP backend developer', () => {
     expect(content.hero.label).toMatch(/^Backend Developer \/ PHP/)
     const role = content.summary.items[0]!
@@ -37,14 +38,8 @@ describe.each(Object.keys(dictionaries))('positioning (%s)', (locale) => {
     }
   })
 
-  it('does not call the role full-stack outside the PanelAlpha job title', () => {
-    const { featured, ...rest } = content.projects
-    const { context, ...featuredRest } = featured
-    const { role: _jobTitle, ...contextRest } = context
-    const copy = JSON.stringify({
-      ...content,
-      projects: { ...rest, featured: { ...featuredRest, context: contextRest } },
-    })
+  it('does not call the role full-stack anywhere', () => {
+    const copy = JSON.stringify(content)
     expect(copy).not.toMatch(/full[- ]?stack/i)
     expect(copy).not.toContain('Laravel + Vue')
   })

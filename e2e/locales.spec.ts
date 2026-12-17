@@ -4,8 +4,8 @@ import { expect, test, type Page } from '@playwright/test'
 // from the address. Runs against the built dist/ (see playwright.config.ts). The test browser
 // locale is English on purpose: the address must win over it.
 
-// /projects has no <h1> (its page title is the first <h2>), so "the page heading" is the first
-// h1 or h2 of <main>.
+// "The page heading" is the first h1 or h2 of <main>: the home page keeps its h1 in the hero,
+// the subpages carry it in their first SectionHeading.
 // The mobile project keeps the switcher and the nav inside the menu.
 async function openMenuOnMobile(page: Page, projectName: string) {
   if (projectName === 'mobile') await page.locator('header button[aria-expanded]').click()
@@ -120,3 +120,51 @@ test('the prerendered HTML already has lang, canonical and hreflang (no JavaScri
   expect(html).toContain('<link rel="canonical" href="https://kostecki.dev/en/projects">')
   expect(html).toContain('hreflang="x-default" href="https://kostecki.dev/projects"')
 })
+
+// `vite preview` falls back to the SPA shell for any path, so the page-level SEO contract is read
+// from the raw prerendered files: a trailing slash makes preview (and nginx) serve the file itself.
+const SITE = 'https://kostecki.dev'
+for (const page of ['', 'projects', 'skills', 'workflow', 'contact']) {
+  const pl = page === '' ? `${SITE}/` : `${SITE}/${page}`
+  const en = page === '' ? `${SITE}/en/` : `${SITE}/en/${page}`
+  const cases = [
+    { locale: 'pl', url: page === '' ? '/' : `/${page}/`, canonical: pl, ogLocale: 'pl_PL' },
+    { locale: 'en', url: page === '' ? '/en/' : `/en/${page}/`, canonical: en, ogLocale: 'en_US' },
+  ]
+  for (const { locale, url, canonical, ogLocale } of cases) {
+    test(`prerendered ${url} has lang, canonical, hreflang and og:locale in the raw HTML`, async ({
+      request,
+    }) => {
+      const html = await (await request.get(url)).text()
+      expect(html).toContain(`<html lang="${locale}">`)
+      expect(html).toContain(`<link rel="canonical" href="${canonical}">`)
+      expect(html).toContain(`<link rel="alternate" hreflang="pl" href="${pl}">`)
+      expect(html).toContain(`<link rel="alternate" hreflang="en" href="${en}">`)
+      expect(html).toContain(`<link rel="alternate" hreflang="x-default" href="${pl}">`)
+      expect(html).toContain(`<meta property="og:locale" content="${ogLocale}">`)
+      expect(html).not.toContain('content="noindex"')
+    })
+  }
+}
+
+for (const path of [
+  '/projects',
+  '/skills',
+  '/workflow',
+  '/contact',
+  '/en/projects',
+  '/en/skills',
+  '/en/workflow',
+  '/en/contact',
+]) {
+  test(`${path} has exactly one h1, and it is the first heading`, async ({ page }) => {
+    await page.goto(path)
+    await expect(page.locator('main h1')).toHaveCount(1)
+    expect(
+      await page
+        .locator('main h1, main h2')
+        .first()
+        .evaluate((el) => el.tagName),
+    ).toBe('H1')
+  })
+}

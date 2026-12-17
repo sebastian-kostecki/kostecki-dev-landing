@@ -211,11 +211,8 @@ export interface SiteContent {
     skipToContent: string
     languageLabel: string
     downloadCv: string
-    expand: string
-    collapse: string
     homeLabel: string
     navLabel: string
-    projectCardLabel: string
     wipBadge: string
     projectScreenshotAlt: string
     openMenu: string
@@ -224,7 +221,6 @@ export interface SiteContent {
     liveDemo: string
     sourceCode: string
     siteSource: string
-    photoPlaceholder: string
     photoAlt: string
     contactCta: string
     backHome: string
@@ -261,7 +257,6 @@ export interface SiteContent {
   skills: {
     title: string
     coreTitle: string
-    coreDescription: string
     competenciesLabel: string
     core: SkillItem[]
     categories: SkillCategory[]
@@ -288,9 +283,6 @@ export interface SiteContent {
   }
   collaboration: Collaboration
   footer: {
-    servicesTitle: string
-    services: string[]
-    mediaTitle: string
     social: SocialLink[]
     copyright: string
   }

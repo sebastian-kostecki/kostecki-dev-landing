@@ -1,6 +1,8 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import * as mark from '@/brand/mark'
+import { faviconSvg, type BrandMark } from '../../scripts/lib/brand-mark.mjs'
 
 // Phase 6 of after-audit: one source of geometry for the SK mark. The header, the favicon and the
 // OG image must not drift apart, and none of them may still carry the old "</>" mark.
@@ -8,30 +10,31 @@ import { describe, expect, it } from 'vitest'
 const read = (relative: string) =>
   readFileSync(fileURLToPath(new URL(`../../${relative}`, import.meta.url)), 'utf8')
 
-const PATH_DATA = /\bd="([^"]+)"/
-
-function markPath(): string {
-  // Written as a string so the test fails with a clear message while mark.ts does not exist yet.
-  const file = 'src/brand/mark.ts'
-  expect(existsSync(fileURLToPath(new URL(`../../${file}`, import.meta.url))), `${file} exists`).toBe(
-    true,
-  )
-  const match = /export const d =\s*'([^']+)'/.exec(read(file))
-  expect(match, 'mark.ts exports d as a string literal').not.toBeNull()
-  return match![1]!
-}
+const markJson = JSON.parse(read('src/brand/mark.json')) as BrandMark
 
 describe('SK brand mark', () => {
-  it('uses the same path data in mark.ts, favicon.svg and the OG generator', () => {
-    const d = markPath()
-    expect(d.length).toBeGreaterThan(20)
-    expect(PATH_DATA.exec(read('public/favicon.svg'))?.[1]).toBe(d)
+  it('has one source: mark.json, read by mark.ts, the favicon script and the OG script', () => {
+    expect(markJson.d.length).toBeGreaterThan(20)
+    expect(mark.d).toBe(markJson.d)
+    expect(mark.tile).toEqual(markJson.tile)
+    expect(mark.tileBorder).toEqual(markJson.tileBorder)
+    expect(mark.accent).toEqual(markJson.accent)
     const og = read('scripts/generate-og-image.mjs')
     expect(og).toContain('readBrandMark')
-    // The generator takes the geometry from mark.ts through the shared reader, never a copy.
-    expect(og).not.toContain(d)
-    const reader = read('scripts/lib/brand-mark.mjs')
-    expect(reader).toContain('src/brand/mark.ts')
+    // The generator takes the geometry from the shared reader, never a copy.
+    expect(og).not.toContain(markJson.d)
+    expect(read('scripts/lib/brand-mark.mjs')).toContain('mark.json')
+  })
+
+  it('keeps public/favicon.svg equal to what the generator writes from mark.json', () => {
+    // The whole file, not only the path: tile, border and the red accent must not drift either.
+    expect(read('public/favicon.svg')).toBe(faviconSvg(markJson))
+  })
+
+  it('writes the OG role line from the hero label of the Polish dictionary', () => {
+    const og = read('scripts/generate-og-image.mjs')
+    expect(og).toContain('pl.hero.label')
+    expect(og).not.toContain('PHP · Laravel')
   })
 
   it('has no "</>" mark in the header, favicon or OG generator', () => {

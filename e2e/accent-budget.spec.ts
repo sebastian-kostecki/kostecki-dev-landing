@@ -6,9 +6,8 @@ import { expect, test } from '@playwright/test'
 // Counting rule (documented so the budget cannot be read two ways):
 // - The page is cut into bands the height of the viewport, by the element's document Y.
 // - An element counts once when its OWN computed `color`, `background-color` or a visible
-//   `border-*-color` resolves to a red token (`primary`, `primary-glow`, `primary-strong`,
-//   `primary-strong-hover`) with alpha >= 0.2. Fainter tints (bg-primary/10 glows) are
-//   atmosphere, not a highlight, and are not counted.
+//   `border-*-color` resolves to a red token (`primary`, `primary-glow`, `primary-strong`) with
+//   alpha >= 0.2. Fainter tints (bg-primary/10 glows) are atmosphere, not a highlight, and are not counted.
 // - `color` is inherited, so it counts only on an element with its own text node, or on an
 //   svg icon whose parent does not already carry the same red.
 // - Skipped: `.btn-primary` (and its children), anything inside the photo (`.duotone`), focus
@@ -22,9 +21,11 @@ const MAX_PER_BAND = 2
 const TOKENS = ['--color-primary', '--color-primary-glow', '--color-primary-strong']
 
 for (const path of ['/', '/projects', '/skills', '/contact']) {
-  test(`red highlights stay within ${MAX_PER_BAND} per screen on ${path}`, async ({ page }) => {
+  test(`red highlights stay within ${MAX_PER_BAND} per screen on ${path}`, async ({
+    page,
+  }, testInfo) => {
     await page.goto(path)
-    await page.waitForLoadState('networkidle')
+    await expect(page.locator('main h1, main h2').first()).toBeVisible()
 
     const result = await page.evaluate(
       ({ tokens, max }) => {
@@ -54,7 +55,12 @@ for (const path of ['/', '/projects', '/skills', '/contact']) {
         const height = window.innerHeight
         const hits: { band: number; desc: string; kind: string }[] = []
         for (const element of document.body.querySelectorAll('*')) {
-          if (element.closest('.btn-primary, .duotone, [data-hero-accent], [aria-hidden="true"].sr-only')) continue
+          if (
+            element.closest(
+              '.btn-primary, .duotone, [data-hero-accent], [aria-hidden="true"].sr-only',
+            )
+          )
+            continue
           const rect = element.getBoundingClientRect()
           const style = getComputedStyle(element)
           if (
@@ -66,7 +72,9 @@ for (const path of ['/', '/projects', '/skills', '/contact']) {
           )
             continue
           const band = Math.floor((rect.top + window.scrollY) / height)
-          const desc = `${element.tagName.toLowerCase()}.${String(element.getAttribute('class') ?? '')
+          const desc = `${element.tagName.toLowerCase()}.${String(
+            element.getAttribute('class') ?? '',
+          )
             .split(/\s+/)
             .slice(0, 4)
             .join('.')} "${(element.textContent ?? '').trim().slice(0, 30)}"`
@@ -77,10 +85,7 @@ for (const path of ['/', '/projects', '/skills', '/contact']) {
           )
           const parentStyle = element.parentElement ? getComputedStyle(element.parentElement) : null
           const isIcon = element.tagName.toLowerCase() === 'svg'
-          if (
-            (ownText || (isIcon && parentStyle?.color !== style.color)) &&
-            isRed(style.color)
-          ) {
+          if ((ownText || (isIcon && parentStyle?.color !== style.color)) && isRed(style.color)) {
             kinds.push('color')
           }
           if (isRed(style.backgroundColor)) kinds.push('background')
@@ -102,11 +107,21 @@ for (const path of ['/', '/projects', '/skills', '/contact']) {
         const over = [...perBand.entries()]
           .filter(([, list]) => list.length > max)
           .map(([band, list]) => ({ band, count: list.length, list }))
-        return { over, total: hits.length }
+        return { over, total: hits.length, resolvedTokens: reds.length }
       },
       { tokens: TOKENS, max: MAX_PER_BAND },
     )
 
+    // Guards against a vacuous pass: with no resolved token `isRed` is always false.
+    expect(result.resolvedTokens, 'every red token must resolve on :root').toBe(TOKENS.length)
+    // At 1440 px the active nav underline and the language button are red, so zero hits means the
+    // measurement is blind. At 375 px the nav sits in the closed menu and zero hits is legitimate.
+    if (testInfo.project.name === 'desktop') {
+      expect(
+        result.total,
+        `no red element found on ${path}: the measurement is blind`,
+      ).toBeGreaterThan(0)
+    }
     expect(
       result.over,
       `Bands over the red budget (${MAX_PER_BAND}): ${JSON.stringify(result.over, null, 2)}`,

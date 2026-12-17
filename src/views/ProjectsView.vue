@@ -20,7 +20,7 @@ const otherPersonal = computed(() =>
 <template>
   <div>
     <div class="site-container py-24">
-      <SectionHeading :title="content.projects.title" />
+      <SectionHeading :title="content.projects.title" as="h1" />
 
       <div class="space-y-6">
         <PanelAlphaFeature :project="content.projects.featured" />
