@@ -7,9 +7,9 @@ Lublin, Poland · remote / hybrid · kontakt@kostecki.dev · [kostecki.dev](http
 
 ## Profile
 
-I have been writing backend code in PHP and Laravel commercially since 2022, currently at PanelAlpha. Day to day: the platform API, hosting control panel and DNS integrations, WHMCS billing. I do frontend work in Vue and React when a task needs it.
+I have been writing backend code in PHP and Laravel commercially since 2022, currently at PanelAlpha: the platform API, hosting control panel and DNS integrations, WHMCS billing. I'm also responsible for the frontend in Vue 3 and TypeScript.
 
-I run three apps of my own in production on my own VPS. I write code with AI agents. Every change has a plan, tests and a review, visible in public repositories.
+After hours I build three apps of my own, running on my VPS. I write code with AI agents, and the change documentation and tests are in public repositories.
 
 ## Experience
 
@@ -22,8 +22,9 @@ A platform for hosting WordPress and apps from Git on your own servers.
 - Integrations with hosting control panels (cPanel, Plesk, DirectAdmin), WP Cloud, DNS (PowerDNS, Cloudflare, Bunny DNS) and e-mail, SSL, backup and storage services.
 - Lifecycle of WordPress and Git app instances.
 - WHMCS integration and billing logic.
-- Frontend in Vue.js, including the migration to Vue 3 and TypeScript.
+- Frontend of the platform and Single Server Edition in Vue 3 and TypeScript, including the migration from Vue 2.
 - Contributions to the open-source **PanelAlpha Engine** (Apache 2.0), a self-hosting platform that AI agents use through MCP.
+- Backend and frontend of PanelAlpha Single Server Edition, a hosting panel for your own VPS built on the Engine API.
 
 ### ModulesGarden — PHP Developer
 **07–11.2022**
@@ -51,7 +52,7 @@ All three run on my VPS: Traefik, Docker Compose, restic, systemd, Cloudflare.
 ## Working with AI agents
 
 - Documentation for the agent in the repo: a domain glossary, PRD and ADRs in `context/`, rules in `CLAUDE.md`. The agent reaches the app through Laravel Boost (MCP).
-- Every change has a folder in the repo with research, a plan and an implementation review.
+- Every change has a documentation folder in the repo: usually a plan, and for larger ones also research and an implementation review.
 - CI: lint, Larastan 7, Pest, Playwright.
 
 ## Skills
@@ -64,7 +65,7 @@ All three run on my VPS: Traefik, Docker Compose, restic, systemd, Cloudflare.
 | **Frontend** | Vue 3, React 19, TypeScript, Inertia.js, Vuetify, Tailwind CSS, shadcn-vue |
 | **Quality** | Pest, PHPUnit, Larastan / PHPStan, Playwright, GitHub Actions |
 | **Infrastructure** | Linux VPS, Traefik, Docker Compose, restic, systemd |
-| **Tools** | Git, Claude Code, Cursor, PhpStorm, Laravel Boost (MCP) |
+| **Tools** | Git, Claude Code, Claude Design, PhpStorm, Laravel Boost (MCP) |
 
 ## Education
 

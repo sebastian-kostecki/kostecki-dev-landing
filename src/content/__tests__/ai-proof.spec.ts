@@ -53,12 +53,12 @@ describe.each(Object.keys(dictionaries))('aiWorkflow.example (%s)', (locale) => 
     )
   })
 
-  it('has problem, result and time copy', () => {
+  it('has problem and result copy', () => {
     for (const row of example.rows) {
       expect(row.label).not.toBe('')
       expect(row.value).not.toBe('')
     }
-    expect(example.rows).toHaveLength(3)
+    expect(example.rows).toHaveLength(2)
   })
 })
 

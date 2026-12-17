@@ -7,7 +7,7 @@ import { expect, test } from '@playwright/test'
 // labels still accept PL and EN so the same patterns serve the /en/ pages.
 
 const SECTION_ORDER = [
-  /^(Kim jestem|Who I am)$/,
+  /^(O mnie|About me)$/,
   /^(Doświadczenie|Experience)$/,
   /^(Własne produkty|Own products)/,
   /^(Praca z agentami AI|Working with AI agents)$/,
@@ -76,7 +76,7 @@ test('the About section has the photo and the "At a glance" card does not', asyn
   await expect(card.locator('img')).toHaveCount(0)
 
   const about = page.locator('section', {
-    has: page.locator('h2', { hasText: /^(Kim jestem|Who I am)$/ }),
+    has: page.locator('h2', { hasText: /^(O mnie|About me)$/ }),
   })
   await expect(about).toHaveCount(1)
   await expect(about.locator('img')).toHaveCount(1)

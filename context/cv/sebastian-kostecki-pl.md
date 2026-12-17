@@ -7,9 +7,9 @@ Lublin, Polska · zdalnie / hybrydowo · kontakt@kostecki.dev · [kostecki.dev](
 
 ## Profil
 
-Od 2022 roku piszę komercyjnie backend w PHP i Laravelu, obecnie w PanelAlpha. Na co dzień: API platformy, integracje z panelami hostingowymi i DNS, billing WHMCS. Frontend robię w Vue i React, gdy zadanie tego wymaga.
+Od 2022 roku piszę komercyjnie backend w PHP i Laravelu, obecnie w PanelAlpha: API platformy, integracje z panelami hostingowymi i DNS, billing WHMCS. Odpowiadam też za frontend w Vue 3 i TypeScript.
 
-Prowadzę trzy własne aplikacje na produkcji, na swoim VPS-ie. Kod piszę z agentami AI. Każda zmiana ma plan, testy i review, widoczne w publicznych repozytoriach.
+Po godzinach rozwijam trzy swoje aplikacje, działające na moim VPS-ie. Kod piszę z agentami AI, a dokumentacja zmian i testy są w publicznych repozytoriach.
 
 ## Doświadczenie
 
@@ -22,8 +22,9 @@ Platforma do hostingu WordPressa i aplikacji z Gita na własnych serwerach.
 - Integracje z panelami hostingowymi (cPanel, Plesk, DirectAdmin), WP Cloud, DNS (PowerDNS, Cloudflare, Bunny DNS) oraz usługami poczty, SSL, backupu i storage.
 - Cykl życia instancji WordPressa i aplikacji z Gita.
 - Integracja z WHMCS i logika billingu.
-- Frontend w Vue.js, w tym migracja na Vue 3 i TypeScript.
+- Frontend platformy i Single Server Edition w Vue 3 i TypeScript, w tym migracja z Vue 2.
 - Wkład w open-source'owy **PanelAlpha Engine** (Apache 2.0), platformę do self-hostingu, z której agenci AI korzystają przez MCP.
+- Backend i frontend PanelAlpha Single Server Edition, panelu hostingowego na własny VPS opartego na API Engine.
 
 ### ModulesGarden — PHP Developer
 **07–11.2022**
@@ -51,7 +52,7 @@ Wszystkie trzy działają na moim VPS-ie: Traefik, Docker Compose, restic, syste
 ## Praca z agentami AI
 
 - Dokumentacja dla agenta w repo: słownik domeny, PRD i ADR w `context/`, reguły w `CLAUDE.md`. Agent ma dostęp do aplikacji przez Laravel Boost (MCP).
-- Każda zmiana ma w repo folder z researchem, planem i review implementacji.
+- Każda zmiana ma w repo folder z dokumentacją: zwykle plan, przy większych też research i review implementacji.
 - CI: lint, Larastan 7, Pest, Playwright.
 
 ## Umiejętności
@@ -64,7 +65,7 @@ Wszystkie trzy działają na moim VPS-ie: Traefik, Docker Compose, restic, syste
 | **Frontend** | Vue 3, React 19, TypeScript, Inertia.js, Vuetify, Tailwind CSS, shadcn-vue |
 | **Jakość** | Pest, PHPUnit, Larastan / PHPStan, Playwright, GitHub Actions |
 | **Infrastruktura** | Linux VPS, Traefik, Docker Compose, restic, systemd |
-| **Narzędzia** | Git, Claude Code, Cursor, PhpStorm, Laravel Boost (MCP) |
+| **Narzędzia** | Git, Claude Code, Claude Design, PhpStorm, Laravel Boost (MCP) |
 
 ## Wykształcenie
 
