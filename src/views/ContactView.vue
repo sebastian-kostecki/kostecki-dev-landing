@@ -35,7 +35,7 @@ const hasCv = computed(() => content.value.cv.href.length > 0)
           </li>
         </ul>
       </section>
-      <div class="grid gap-4">
+      <div class="grid grid-cols-1 gap-4">
         <SocialLinkRow
           v-for="method in content.contact.methods"
           :key="method.type"
