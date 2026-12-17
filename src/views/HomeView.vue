@@ -36,18 +36,15 @@ const featuredPersonal = computed(() =>
     </section>
 
     <section class="py-24">
-      <div class="site-container grid gap-10 lg:grid-cols-12">
-        <div class="lg:col-span-4">
-          <SectionHeading :title="content.about.title" />
-          <div class="max-w-[11rem] sm:max-w-[15rem]">
-            <DuotonePhoto
-              src="/assets/about/sebastian.webp"
-              :alt="content.ui.photoAlt"
-            />
+      <div class="site-container">
+        <SectionHeading :title="content.about.title" />
+        <div class="grid gap-10 lg:grid-cols-12">
+          <div class="max-w-[11rem] sm:max-w-[15rem] lg:col-span-4">
+            <DuotonePhoto src="/assets/about/sebastian.webp" :alt="content.ui.photoAlt" />
           </div>
-        </div>
-        <div class="space-y-5 text-base leading-relaxed text-muted-foreground lg:col-span-8">
-          <p v-for="(paragraph, i) in content.about.paragraphs" :key="i">{{ paragraph }}</p>
+          <div class="space-y-5 text-base leading-relaxed text-muted-foreground lg:col-span-8">
+            <p v-for="(paragraph, i) in content.about.paragraphs" :key="i">{{ paragraph }}</p>
+          </div>
         </div>
       </div>
     </section>
