@@ -1,18 +1,17 @@
 <script setup lang="ts">
 import { ArrowRight, FileText } from '@lucide/vue'
 import { useContent } from '@/composables/useContent'
+import { useLocalePaths } from '@/router/localized'
 
 const content = useContent()
+const { href } = useLocalePaths()
 </script>
 
 <template>
   <div>
-    <div class="flex items-center gap-3">
-      <span class="h-1.5 w-1.5 rounded-full bg-primary" />
-      <p class="font-mono text-xs tracking-[0.3em] text-primary uppercase">
-        {{ content.hero.label }}
-      </p>
-    </div>
+    <p class="eyebrow">
+      {{ content.hero.label }}
+    </p>
 
     <h1
       class="mt-6 font-mono text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem]"
@@ -25,7 +24,7 @@ const content = useContent()
     >
       {{ content.hero.valueProp }}
       <br />
-      <span class="text-gradient">{{ content.hero.valuePropAccent }}</span>
+      <span class="text-primary" data-hero-accent>{{ content.hero.valuePropAccent }}</span>
     </p>
 
     <p
@@ -36,11 +35,19 @@ const content = useContent()
     </p>
 
     <div class="mt-9 flex flex-wrap items-center gap-3">
-      <RouterLink to="/contact" class="btn-primary">
+      <RouterLink :to="href(content.hero.ctaPrimary.href)" class="btn-primary">
         {{ content.hero.ctaPrimary.label }}
         <ArrowRight class="h-4 w-4" />
       </RouterLink>
-      <RouterLink v-if="content.cv.href" :to="content.cv.href" class="btn-secondary">
+      <a v-if="content.cv.pdf" :href="content.cv.pdf" download class="btn-secondary">
+        <FileText class="h-4 w-4" />
+        {{ content.ui.downloadCv }}
+      </a>
+      <RouterLink
+        v-else-if="content.cv.href"
+        :to="href(content.cv.href)"
+        class="btn-secondary"
+      >
         <FileText class="h-4 w-4" />
         {{ content.ui.downloadCv }}
       </RouterLink>

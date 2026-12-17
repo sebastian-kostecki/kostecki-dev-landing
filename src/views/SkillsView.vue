@@ -8,47 +8,35 @@ const content = useContent()
 </script>
 
 <template>
-  <div class="relative">
-    <div aria-hidden="true" class="gradient-hero absolute inset-x-0 top-0 h-80" />
-    <div class="relative mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:px-8">
-      <SectionHeading
-        :index="content.skills.index"
-        :title="content.skills.title"
-        :subtitle="content.skills.subtitle"
-      />
+  <div>
+    <div class="site-container py-24">
+      <SectionHeading :title="content.skills.title" as="h1" />
 
       <div class="space-y-14">
         <section>
-          <div class="mb-5 flex items-center gap-4">
-            <h3 class="font-mono text-lg font-semibold text-foreground">
-              {{ content.skills.coreTitle }}
-            </h3>
-            <span aria-hidden="true" class="h-px flex-1 bg-border" />
-            <span class="font-mono text-xs text-muted-foreground">
-              {{ content.skills.core.length }}
-            </span>
-          </div>
-          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <h3 class="mb-5 font-mono text-lg font-semibold text-foreground">
+            {{ content.skills.coreTitle }}
+          </h3>
+          <ul class="divide-y divide-border border-y border-border">
             <SkillBadge
               v-for="skill in content.skills.core"
               :key="skill.name"
               :name="skill.name"
               :icon="skill.icon"
               :image="skill.image"
-              :level="skill.level"
               :used-in="skill.usedIn"
             />
-          </div>
+          </ul>
         </section>
 
         <section :aria-label="content.skills.competenciesLabel">
-          <div class="grid gap-5 md:grid-cols-2">
+          <ul class="divide-y divide-border border-y border-border">
             <SkillCompetencyCard
               v-for="category in content.skills.categories"
               :key="category.name"
               :category="category"
             />
-          </div>
+          </ul>
         </section>
       </div>
     </div>

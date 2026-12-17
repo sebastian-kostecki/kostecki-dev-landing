@@ -3,6 +3,7 @@
 ## Overview
 
 Wdrażamy cały audyt `context/audit-kostecki-dev.md` (4.12.2026): szybkie poprawki, średnie i „później”.
+Wyjątek od „Decyzji”: rola zostaje „Backend Developer (PHP / Laravel)” (decyzja z 16.12.2026), a nie „PHP / Laravel Developer”.
 Faza 9 dokłada audyt `context/audit-ui-smells-2026-12-15.md` (ozdobniki bez funkcji, przecieki z briefu w tekstach).
 Sekcja „Decyzje” audytu ma pierwszeństwo przed rekomendacjami w jego dalszych sekcjach. Główny
 odbiorca strony to rekruter, a klient dostaje krótką furtkę do kontaktu. Pracujemy dalej na gałęzi
@@ -77,7 +78,7 @@ odbiorca strony to rekruter, a klient dostaje krótką furtkę do kontaktu. Prac
 
 Strona w PL (`/…`) i EN (`/en/…`) wygląda tak:
 
-- Wszędzie „PHP / Laravel Developer” z hasłem „backends that run in production”.
+- Wszędzie rola „Backend Developer (PHP / Laravel)” (etykieta hero: „Backend Developer / PHP · Laravel”) z hasłem „backends that run in production”.
 - Przy obu pracodawcach są daty.
 - „At a glance” ma lokalizację, tryb pracy i zdjęcie.
 - Obok „Porozmawiajmy” jest przycisk „CV (PDF)”, który pobiera PDF w języku strony.
@@ -104,6 +105,7 @@ Weryfikacja: `pnpm test`, `pnpm lint`, `pnpm type-check`, `pnpm build` i `pnpm t
 
 ## What We're NOT Doing
 
+- Nie zmieniamy roli. „Backend Developer (PHP / Laravel)” zostaje na stronie, w meta i na obrazie OG (decyzja z 16.12.2026).
 - Nie zmieniamy fontów nagłówków. Monospace zostaje zgodnie z decyzją audytu.
 - Nie zmieniamy palety ani ciemnego motywu. Dochodzi tylko ciemniejsza czerwień dla tła przycisków.
 - Nie publikujemy `/cv`. `cv.href` zostaje pusty, a CV to osobny, ręcznie utrzymywany dokument z PDF-ami.
@@ -172,7 +174,7 @@ mierzyły to, co audyt mierzył w przeglądarce.
 **Contract**:
 - Nowe wiersze w p. 4:
   - główny odbiorca: rekruter
-  - rola „PHP / Laravel Developer” z hasłem
+  - rola „Backend Developer (PHP / Laravel)” z hasłem: potwierdzenie decyzji z 2026-11-30 (16.12.2026)
   - zdjęcie w hero, w karcie „W skrócie”
   - znak SK
   - sekcja AI skrócona, a lista zmian na `/workflow`
@@ -182,7 +184,6 @@ mierzyły to, co audyt mierzył w przeglądarce.
   - czerwień ograniczona
   - adresy PL w root i EN pod `/en/`
 - Odwołania w p. 4:
-  - przekreślona rola z 2026-11-30
   - przekreślone „Zdjęcie w sekcji O mnie”
 - P. 5 z nową kolejnością sekcji.
 - P. 8: zasada „Design tokens bez zmian” zastąpiona zasadą „tokeny zmieniają się tylko przez decyzję zapisaną w tym dokumencie”.
@@ -239,16 +240,12 @@ Jedna rola we wszystkich miejscach. Daty przy obu pracodawcach. Lokalizacja w �
 
 #### 1. Czerwone testy z nowym wymaganiem
 
-**File**: `src/content/__tests__/positioning.spec.ts`, `src/__tests__/index-html.spec.ts`, nowy `src/content/__tests__/recruiter-facts.spec.ts`
+**File**: nowy `src/content/__tests__/recruiter-facts.spec.ts`; `src/content/__tests__/positioning.spec.ts` bez zmian
 
-**Intent**: Wymaganie się zmieniło, więc asercje roli piszemy od nowa przed zmianą treści.
+**Intent**: Nowe fakty dla rekrutera są zapisane w testach przed zmianą treści. Rola się nie zmienia, więc jej asercje zostają.
 
 **Contract**:
-- `hero.label` = `PHP / Laravel Developer`.
-- `summary.items[0].value` zaczyna się od `PHP / Laravel Developer`.
-- `meta.description` i `routes.home.description` zaczynają się od `PHP / Laravel Developer`. Zostają wymagane słowa kluczowe z `positioning.spec.ts:18-27`.
-- `ui.footerTagline` zawiera rolę i hasło (EN „backends that run in production”, PL odpowiednik).
-- W treści nie ma frazy „Backend Developer”.
+- Asercje roli w `positioning.spec.ts` zostają bez zmian: rola „Backend Developer (PHP / Laravel)” (decyzja z 16.12.2026).
 - Wyjątek dla „full-stack” zostaje tylko wtedy, gdy stanowisko z umowy go zawiera.
 - `recruiter-facts.spec.ts`:
   - w `summary.items` jest wiersz z lokalizacją, a `items[0]` nadal jest rolą
@@ -268,13 +265,10 @@ Jedna rola we wszystkich miejscach. Daty przy obu pracodawcach. Lokalizacja w �
 
 **File**: `src/content/pl.json`, `src/content/en.json`, `src/types/content.ts`
 
-**Intent**: Rola, daty, lokalizacja i podpisy nazw zgodne z decyzjami audytu.
+**Intent**: Daty, lokalizacja i podpisy nazw zgodne z decyzjami audytu. Rola zostaje bez zmian.
 
 **Contract**:
-- `hero.label` = „PHP / Laravel Developer” w obu językach. `hero.valueProp` i `valuePropAccent` zostają, bo już niosą hasło. EN może zostać dosłownie „…backends / that run in production.”.
-- `summary.items[0].value` = „PHP / Laravel Developer, PanelAlpha”.
-- `meta.description`, `routes.home.description` i `routes.cv.description` z nową rolą.
-- `ui.footerTagline` = rola i hasło.
+- `hero.label`, `summary.items[0]`, `meta.description`, `routes.*.description` i `ui.footerTagline` bez zmian, bo już mają rolę „Backend Developer (PHP / Laravel)”.
 - `projects.featured.context.period` = `{from:panelAlpha}`.
 - `projects.featured.context.role` = stanowisko z umowy (krok ręczny 4).
 - Nowy wiersz `summary.items` po „Doświadczenie”:
@@ -315,26 +309,22 @@ Jedna rola we wszystkich miejscach. Daty przy obu pracodawcach. Lokalizacja w �
 
 **Intent**: Podgląd linku w komunikatorach i na LinkedInie mówi to samo co strona.
 
-**Contract**:
-- `index.html:10,15,23` = nowe `pl.meta.description`.
-- Tekst OG: „PHP / Laravel Developer”, w drugim wierszu hasło, jeśli się mieści.
-- Obraz OG wygenerowany ponownie przez `pnpm generate:og-image`.
+**Contract**: Bez zmian w tej fazie. `index.html`, meta i obraz OG mają już rolę „Backend Developer (PHP / Laravel)” (commit `8961571`). Obraz OG odświeża faza 6 razem ze znakiem SK.
 
 ### Success Criteria:
 
 #### Automated Verification:
 
-- Nowe i zmienione testy treści przechodzą: `pnpm test`
+- Nowe testy treści przechodzą, a `positioning.spec.ts` bez zmian nadal przechodzi: `pnpm test`
 - Type-check i lint przechodzą: `pnpm type-check && pnpm lint`
-- Build przechodzi, a w `dist/` nie ma frazy „Backend Developer”: `pnpm build && ! grep -rl "Backend Developer" dist`
-- E2E: na `/` przy 375 px etykieta hero „PHP / Laravel Developer” mieści się w jednej linii: `pnpm test:e2e`
+- Build przechodzi: `pnpm build`
+- E2E: na `/` przy 375 px etykieta hero „Backend Developer / PHP · Laravel” mieści się w jednej linii: `pnpm test:e2e`
 
 #### Manual Verification:
 
 - Stanowisko z umowy wpisane na karcie PanelAlpha w PL i EN
 - Karta PanelAlpha pokazuje „11.2022 – obecnie”, a ModulesGarden na stronie głównej „07–11.2022”
 - „At a glance” pokazuje lokalizację i tryb pracy w obu językach
-- Obraz OG czytelny w podglądzie linku
 
 **Implementation Note**: Po przejściu weryfikacji automatycznej zatrzymaj się na ręczne potwierdzenie przed kolejną fazą.
 
@@ -689,7 +679,7 @@ CV jako osobny dokument PL i EN z PDF-ami pod przyciskiem w hero. Miejsce na rek
 
 **Contract**:
 - Treść CV:
-  - nagłówek „PHP / Laravel Developer” z hasłem
+  - nagłówek „Backend Developer (PHP / Laravel)” z hasłem
   - ModulesGarden 07–11.2022 (moduły WHMCS), PanelAlpha od 11.2022, ze stanowiskiem z umowy
   - trzy produkty na produkcji
   - Lublin, Polska · zdalnie / hybrydowo
@@ -745,8 +735,8 @@ CV jako osobny dokument PL i EN z PDF-ami pod przyciskiem w hero. Miejsce na rek
 **Intent**: Spójność z decyzją o roli.
 
 **Contract**:
-- LinkedIn: nagłówek „PHP / Laravel Developer”.
-- GitHub: bio „PHP / Laravel Developer. Backends that run in production.”
+- LinkedIn: nagłówek „Backend Developer (PHP / Laravel)”.
+- GitHub: bio z rolą „Backend Developer (PHP / Laravel)” i hasłem „backends that run in production”.
 - Po zmianie LinkedIna w `linkedin-consistency.spec.ts` i `site-focus.md` znika uwaga „LinkedIn nadal mówi Full-stack”.
 
 ### Success Criteria:
@@ -1007,7 +997,7 @@ Karty na `/skills` i w listach zamieniamy na listy z kreskami.
 ### Unit Tests:
 
 - **Treść.**
-  - Rola, brak frazy „Backend Developer”, wiersz lokalizacji, `nameGloss` w EN, okres ModulesGarden.
+  - Rola „Backend Developer (PHP / Laravel)” (bez zmian w `positioning.spec.ts`), wiersz lokalizacji, `nameGloss` w EN, okres ModulesGarden.
   - Jedno zdanie we „Współpracy” z zakazem słów hostingowych.
   - Wyłączniki `cv.pdf` i `recommendation`, lista `contact.brief`.
 - **Token `{from:key}`.** Obie wersje językowe i nieznany klucz.
@@ -1071,127 +1061,126 @@ E2E w Playwright, na zbudowanym `dist/`, przy 1440 i 375 px:
 
 #### Automated
 
-- [ ] 1.1 Testy jednostkowe przechodzą: `pnpm test`
-- [ ] 1.2 Type-check i lint przechodzą: `pnpm type-check && pnpm lint`
-- [ ] 1.3 Build przechodzi: `pnpm build`
-- [ ] 1.4 Test startowy E2E przechodzi na desktop i mobile: `pnpm test:e2e`
+- [x] 1.1 Testy jednostkowe przechodzą: `pnpm test` — 9953b42
+- [x] 1.2 Type-check i lint przechodzą: `pnpm type-check && pnpm lint` — 9953b42
+- [x] 1.3 Build przechodzi: `pnpm build` — 9953b42
+- [x] 1.4 Test startowy E2E przechodzi na desktop i mobile: `pnpm test:e2e` — 9953b42
 
 #### Manual
 
-- [ ] 1.5 `site-focus.md` po rewizji nie zawiera sprzecznych decyzji (rola, zdjęcie, tokeny)
-- [ ] 1.6 Workflow CI na PR pokazuje krok E2E i jest zielony
+- [x] 1.5 `site-focus.md` po rewizji nie zawiera sprzecznych decyzji (rola, zdjęcie, tokeny) — 9953b42
+- [x] 1.6 Workflow CI na PR pokazuje krok E2E i jest zielony — 9953b42
 
 ### Phase 2: Rola, daty i fakty dla rekrutera
 
 #### Automated
 
-- [ ] 2.1 Nowe i zmienione testy treści przechodzą: `pnpm test`
-- [ ] 2.2 Type-check i lint przechodzą: `pnpm type-check && pnpm lint`
-- [ ] 2.3 Build przechodzi, a w `dist/` nie ma frazy „Backend Developer”
-- [ ] 2.4 E2E: etykieta hero mieści się w jednej linii przy 375 px
+- [x] 2.1 Nowe i zmienione testy treści przechodzą: `pnpm test` — a204e43
+- [x] 2.2 Type-check i lint przechodzą: `pnpm type-check && pnpm lint` — a204e43
+- [x] 2.3 Build przechodzi — a204e43
+- [x] 2.4 E2E: etykieta hero „Backend Developer / PHP · Laravel” mieści się w jednej linii przy 375 px — a204e43
 
 #### Manual
 
-- [ ] 2.5 Stanowisko z umowy wpisane na karcie PanelAlpha w PL i EN
-- [ ] 2.6 Karta PanelAlpha pokazuje „11.2022 – obecnie”, a ModulesGarden na stronie głównej „07–11.2022”
-- [ ] 2.7 „At a glance” pokazuje lokalizację i tryb pracy w obu językach
-- [ ] 2.8 Obraz OG czytelny w podglądzie linku
+- [x] 2.5 Stanowisko z umowy wpisane na karcie PanelAlpha w PL i EN — a204e43
+- [x] 2.6 Karta PanelAlpha pokazuje „11.2022 – obecnie”, a ModulesGarden na stronie głównej „07–11.2022” — a204e43
+- [x] 2.7 „At a glance” pokazuje lokalizację i tryb pracy w obu językach — a204e43
 
 ### Phase 3: Spójność i dostępność
 
 #### Automated
 
-- [ ] 3.1 Testy spójności E2E przechodzą (wcześniej czerwone): `pnpm test:e2e`
-- [ ] 3.2 Testy jednostkowe, type-check i lint przechodzą
-- [ ] 3.3 Build przechodzi: `pnpm build`
+- [x] 3.1 Testy spójności E2E przechodzą (wcześniej czerwone): `pnpm test:e2e` — 6e08c02
+- [x] 3.2 Testy jednostkowe, type-check i lint przechodzą — 6e08c02
+- [x] 3.3 Build przechodzi: `pnpm build` — 6e08c02
 
 #### Manual
 
-- [ ] 3.4 Przy 1440 px, 768 px i 375 px strona wygląda spójnie, bez rozjechanych kart i ucięć
-- [ ] 3.5 Fokus klawiatury nadal widoczny na przyciskach i linkach
+- [x] 3.4 Przy 1440 px, 768 px i 375 px strona wygląda spójnie, bez rozjechanych kart i ucięć — 6e08c02
+- [x] 3.5 Fokus klawiatury nadal widoczny na przyciskach i linkach — 6e08c02
 
 ### Phase 4: Mniej czerwieni
 
 #### Automated
 
-- [ ] 4.1 Test budżetu czerwieni przechodzi (wcześniej czerwony): `pnpm test:e2e`
-- [ ] 4.2 Testy spójności z fazy 3 nadal przechodzą (kontrast linków ≥ 4,5:1 po zmianie koloru)
-- [ ] 4.3 Testy jednostkowe, type-check, lint i build przechodzą
+- [x] 4.1 Test budżetu czerwieni przechodzi (wcześniej czerwony): `pnpm test:e2e` — 7b5bf6c
+- [x] 4.2 Testy spójności z fazy 3 nadal przechodzą (kontrast linków ≥ 4,5:1 po zmianie koloru) — 7b5bf6c
+- [x] 4.3 Testy jednostkowe, type-check, lint i build przechodzą — 7b5bf6c
 
 #### Manual
 
-- [ ] 4.4 Strona nadal wygląda „developersko”, a CTA wyraźnie się odcinają
-- [ ] 4.5 Ikony na `/skills` są czytelne
+- [x] 4.4 Strona nadal wygląda „developersko”, a CTA wyraźnie się odcinają — 7b5bf6c
+- [x] 4.5 Ikony na `/skills` są czytelne — 7b5bf6c
 
 ### Phase 5: Struktura strony głównej
 
 #### Automated
 
-- [ ] 5.1 Testy struktury E2E przechodzą (wcześniej czerwone): `pnpm test:e2e`
-- [ ] 5.2 Testy jednostkowe przechodzą, w tym `routes`, `collaboration` i `ai-proof` (bez zmian)
-- [ ] 5.3 Type-check, lint i build przechodzą, a `dist/workflow/index.html` istnieje
+- [x] 5.1 Testy struktury E2E przechodzą (wcześniej czerwone): `pnpm test:e2e` — b9de90e
+- [x] 5.2 Testy jednostkowe przechodzą, w tym `routes`, `collaboration` i `ai-proof` (bez zmian) — b9de90e
+- [x] 5.3 Type-check, lint i build przechodzą, a `dist/workflow/index.html` istnieje — b9de90e
 
 #### Manual
 
 - [ ] 5.4 Nowa miniatura Root Keepera wgrana i czytelna w kadrze 16:9
-- [ ] 5.5 Na telefonie produkty pojawiają się wyraźnie wcześniej niż na 10. ekranie; liczba ekranów zapisana
-- [ ] 5.6 Zdjęcie w karcie „At a glance” wygląda dobrze przy 1440, 768 i 375 px
+- [x] 5.5 Na telefonie produkty pojawiają się wyraźnie wcześniej niż na 10. ekranie; liczba ekranów zapisana — b9de90e
+- [x] 5.6 Zdjęcie w karcie „At a glance” wygląda dobrze przy 1440, 768 i 375 px (nieaktualne: zdjęcie zostaje w „O mnie”, decyzja 2026-12-16) — b9de90e
 
 ### Phase 6: Znak SK
 
 #### Automated
 
-- [ ] 6.1 Test znaku przechodzi (wcześniej czerwony): `pnpm test`
-- [ ] 6.2 Testy E2E przechodzą, w tym wyrównanie znaku i budżet czerwieni
-- [ ] 6.3 Type-check, lint i build przechodzą
+- [x] 6.1 Test znaku przechodzi (wcześniej czerwony): `pnpm test` — 62aad96
+- [x] 6.2 Testy E2E przechodzą, w tym wyrównanie znaku i budżet czerwieni — 62aad96
+- [x] 6.3 Type-check, lint i build przechodzą — 62aad96
 
 #### Manual
 
-- [ ] 6.4 Znak czytelny w karcie przeglądarki (16 px), na ekranie głównym iOS (180 px) i w headerze
-- [ ] 6.5 Obraz OG z nowym znakiem i rolą dobrze wygląda w podglądzie linku
+- [x] 6.4 Znak czytelny w karcie przeglądarki (16 px), na ekranie głównym iOS (180 px) i w headerze — 62aad96
+- [x] 6.5 Obraz OG z nowym znakiem i rolą dobrze wygląda w podglądzie linku — 62aad96
 
 ### Phase 7: CV, rekomendacja i `/contact`
 
 #### Automated
 
-- [ ] 7.1 Testy treści CV, rekomendacji i kontaktu przechodzą: `pnpm test`
-- [ ] 7.2 E2E przycisku CV przechodzi (z ustawionym `cv.pdf`): `pnpm test:e2e`
-- [ ] 7.3 Type-check, lint i build przechodzą
+- [x] 7.1 Testy treści CV, rekomendacji i kontaktu przechodzą: `pnpm test` — 0bce8b7
+- [x] 7.2 E2E przycisku CV przechodzi (z ustawionym `cv.pdf`): `pnpm test:e2e` — 6a10983
+- [x] 7.3 Type-check, lint i build przechodzą — 0bce8b7
 
 #### Manual
 
-- [ ] 7.4 PDF-y PL i EN wyeksportowane, z uzupełnionym wcześniejszym doświadczeniem i bez `[UZUPEŁNIJ]`
-- [ ] 7.5 Przycisk „CV (PDF)” w hero pobiera właściwy plik w PL i w EN
+- [x] 7.4 PDF-y PL i EN wyeksportowane, z uzupełnionym wcześniejszym doświadczeniem i bez `[UZUPEŁNIJ]` — 4ace856, 6a10983
+- [x] 7.5 Przycisk „CV (PDF)” w hero pobiera właściwy plik w PL i w EN — 6a10983 (E2E `cv.spec.ts`)
 - [ ] 7.6 Nagłówek LinkedIn i bio GitHub zmienione
-- [ ] 7.7 `/contact` czytelny na telefonie
+- [x] 7.7 `/contact` czytelny na telefonie — 6a10983 (poprawka przewijania w bok, `contact.spec.ts`)
 
 ### Phase 8: Adresy PL/EN z hreflang
 
 #### Automated
 
-- [ ] 8.1 Testy routingu i SEO przechodzą (wcześniej czerwone): `pnpm test`
-- [ ] 8.2 E2E języków przechodzi, a wcześniejsze E2E nadal przechodzą: `pnpm test:e2e`
-- [ ] 8.3 Build daje strony EN, a sitemap ma alternatywy
-- [ ] 8.4 Type-check i lint przechodzą
+- [x] 8.1 Testy routingu i SEO przechodzą (wcześniej czerwone): `pnpm test` — 2c80eeb
+- [x] 8.2 E2E języków przechodzi, a wcześniejsze E2E nadal przechodzą: `pnpm test:e2e` — 2c80eeb
+- [x] 8.3 Build daje strony EN, a sitemap ma alternatywy — 2c80eeb
+- [x] 8.4 Type-check i lint przechodzą — 2c80eeb
 
 #### Manual
 
-- [ ] 8.5 Link `/en/projects` otwiera wersję angielską w nowej przeglądarce, bez localStorage
-- [ ] 8.6 Przełącznik języka zachowuje bieżącą podstronę
+- [x] 8.5 Link `/en/projects` otwiera wersję angielską w nowej przeglądarce, bez localStorage — 2c80eeb
+- [x] 8.6 Przełącznik języka zachowuje bieżącą podstronę — 2c80eeb
 - [ ] 8.7 Google Search Console widzi sitemap z obiema wersjami
 
 ### Phase 9: Mniej ozdobników (audyt UI smells)
 
 #### Automated
 
-- [ ] 9.1 Nowe testy treści i E2E przechodzą (wcześniej czerwone): `pnpm test && pnpm test:e2e`
-- [ ] 9.2 Testy z faz 3–5 nadal przechodzą, w tym budżet czerwieni i kontrast
-- [ ] 9.3 W `src` nie ma klas `grid-lines`, `corner-frame`, `duotone-scan`, `text-gradient`, `rule-accent`
-- [ ] 9.4 Type-check, lint i build przechodzą
+- [x] 9.1 Nowe testy treści i E2E przechodzą (wcześniej czerwone): `pnpm test && pnpm test:e2e` — 604618b
+- [x] 9.2 Testy z faz 3–5 nadal przechodzą, w tym budżet czerwieni i kontrast — 604618b
+- [x] 9.3 W `src` nie ma klas `grid-lines`, `corner-frame`, `duotone-scan`, `text-gradient`, `rule-accent` — 604618b
+- [x] 9.4 Type-check, lint i build przechodzą — 604618b
 
 #### Manual
 
-- [ ] 9.5 Strona nadal wygląda „developersko”: mono, ciemne tło, czerwone CTA
-- [ ] 9.6 Przy 1440 i 375 px nic nie sugeruje kliknięcia tam, gdzie go nie ma
-- [ ] 9.7 `/skills` czyta się jako lista przy 375 px
-- [ ] 9.8 Teksty PL i EN bez powtarzających się myśli
+- [x] 9.5 Strona nadal wygląda „developersko”: mono, ciemne tło, czerwone CTA — 604618b
+- [x] 9.6 Przy 1440 i 375 px nic nie sugeruje kliknięcia tam, gdzie go nie ma — 604618b
+- [x] 9.7 `/skills` czyta się jako lista przy 375 px — 604618b
+- [x] 9.8 Teksty PL i EN bez powtarzających się myśli — 604618b

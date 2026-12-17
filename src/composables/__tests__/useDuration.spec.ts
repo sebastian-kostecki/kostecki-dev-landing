@@ -100,6 +100,23 @@ describe('fillDurations', () => {
   })
 })
 
+describe('range tokens', () => {
+  it('expands {from:key} to an open range in both languages', () => {
+    expect(fillDurations('{from:panelAlpha}', 'pl')).toBe('11.2022 – obecnie')
+    expect(fillDurations('{from:panelAlpha}', 'en')).toBe('11.2022 – present')
+    expect(fillDurations('{from:modulesGarden}', 'pl')).toBe('07.2022 – obecnie')
+  })
+
+  it('does not depend on the current date', () => {
+    at(2031, 3, 1)
+    expect(fillDurations('{from:panelAlpha}', 'en')).toBe('11.2022 – present')
+  })
+
+  it('leaves an unknown {from:...} key unchanged', () => {
+    expect(fillDurations('x {from:unknown} y', 'en')).toBe('x {from:unknown} y')
+  })
+})
+
 describe('resolveDurations', () => {
   it('preserves structure and non-string values', () => {
     at(2026, 11, 9)

@@ -1,5 +1,7 @@
 # Brand Mark & Favicon — Design Spec
 
+> **Superseded 2026-12-04:** monogram SK, zob. `context/foundation/site-focus.md`.
+
 **Date:** 2026-05-31  
 **Status:** Approved (variant 2)  
 **Scope:** Site icon, favicon, header/footer logo for kostecki.dev

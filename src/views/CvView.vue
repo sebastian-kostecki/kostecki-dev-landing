@@ -19,23 +19,16 @@ function printCv() {
 </script>
 
 <template>
-  <div class="relative">
-    <div aria-hidden="true" class="gradient-hero absolute inset-x-0 top-0 h-80 print:hidden" />
-    <div class="relative mx-auto max-w-4xl px-4 pt-24 pb-24 sm:px-6 lg:px-8 print:p-0">
+  <div>
+    <div class="mx-auto max-w-4xl px-4 pt-24 pb-24 sm:px-6 lg:px-8 print:p-0">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4 print:hidden">
-        <div>
-          <p class="font-mono text-xs tracking-[0.3em] text-primary uppercase">
-            {{ content.cv.title }}
-          </p>
-          <p class="mt-3 max-w-xl text-sm text-muted-foreground">{{ content.cv.intro }}</p>
-        </div>
-        <div class="flex flex-col items-start gap-2 sm:items-end">
-          <button type="button" class="btn-primary" @click="printCv">
-            <Printer class="h-4 w-4" />
-            {{ content.cv.print }}
-          </button>
-          <p class="font-mono text-[11px] text-muted-foreground">{{ content.cv.printHint }}</p>
-        </div>
+        <p class="eyebrow">
+          {{ content.cv.title }}
+        </p>
+        <button type="button" class="btn-primary" @click="printCv">
+          <Printer class="h-4 w-4" />
+          {{ content.cv.print }}
+        </button>
       </div>
 
       <article
@@ -126,7 +119,7 @@ function printCv() {
               >
                 <li v-for="item in project.highlights?.slice(0, 3)" :key="item">{{ item }}</li>
               </ul>
-              <p class="mt-2 font-mono text-[11px] text-muted-foreground">
+              <p class="mt-2 font-mono text-xs text-muted-foreground">
                 {{ project.tags.join(' · ') }}
               </p>
             </div>
@@ -155,7 +148,7 @@ function printCv() {
           </dl>
         </section>
 
-        <p class="mt-8 font-mono text-[10px] text-muted-foreground">{{ content.cv.generated }}</p>
+        <p class="mt-8 font-mono text-xs text-muted-foreground">{{ content.cv.generated }}</p>
       </article>
     </div>
   </div>

@@ -2,19 +2,23 @@
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { Menu, X } from '@lucide/vue'
+import BrandMark from '@/components/ui/BrandMark.vue'
 import LanguageSwitcher from '@/components/ui/LanguageSwitcher.vue'
 import { useContent } from '@/composables/useContent'
+import { useLocalePaths } from '@/router/localized'
 
 const SCROLL_THRESHOLD_PX = 80
 
 const content = useContent()
+const { path, href } = useLocalePaths()
 const route = useRoute()
 const open = ref(false)
 const scrolledPastThreshold = ref(false)
 const isMobile = ref(false)
 
 const hasCv = computed(() => content.value.cv.href.length > 0)
-const isHome = computed(() => route.path === '/')
+const hasCvPdf = computed(() => content.value.cv.pdf.length > 0)
+const isHome = computed(() => route.meta.page === 'home')
 const headerSolid = computed(() => {
   if (!isHome.value) return true
   if (open.value) return true
@@ -22,7 +26,7 @@ const headerSolid = computed(() => {
 })
 
 function isActive(to: string) {
-  return route.path === to
+  return route.path === href(to)
 }
 
 function updateScrollState() {
@@ -68,13 +72,9 @@ onUnmounted(() => {
         : 'border-transparent bg-transparent'
     "
   >
-    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-      <RouterLink to="/" class="group flex items-center gap-3" :aria-label="content.ui.homeLabel">
-        <span
-          class="flex h-8 w-8 items-center justify-center rounded-sm border border-primary/40 bg-primary/10 font-mono text-xs font-bold text-primary transition-colors group-hover:bg-primary/20"
-        >
-          &lt;/&gt;
-        </span>
+    <div class="site-container flex h-16 items-center justify-between">
+      <RouterLink :to="path('home')" class="group flex items-center gap-3" :aria-label="content.ui.homeLabel">
+        <BrandMark class="transition-opacity group-hover:opacity-80" />
         <span class="font-mono text-sm font-semibold tracking-tight text-foreground">
           {{ content.ui.brandName }}
         </span>
@@ -84,18 +84,12 @@ onUnmounted(() => {
         <RouterLink
           v-for="link in content.nav"
           :key="link.to"
-          :to="link.to"
-          class="group relative flex items-baseline gap-1.5 py-2 font-mono text-sm transition-colors"
+          :to="href(link.to)"
+          class="group relative py-2 font-mono text-sm transition-colors"
           :class="
             isActive(link.to) ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
           "
         >
-          <span
-            class="text-[10px]"
-            :class="isActive(link.to) ? 'text-primary' : 'text-muted-foreground/60'"
-          >
-            {{ link.index }}
-          </span>
           {{ link.label }}
           <span
             aria-hidden="true"
@@ -107,7 +101,19 @@ onUnmounted(() => {
 
       <div class="hidden items-center gap-3 md:flex">
         <LanguageSwitcher />
-        <RouterLink v-if="hasCv" :to="content.cv.href" class="btn-secondary !px-3 !py-2 text-xs">
+        <a
+          v-if="hasCvPdf"
+          :href="content.cv.pdf"
+          download
+          class="btn-secondary !px-3 !py-1.5 text-xs"
+        >
+          {{ content.ui.downloadCv }}
+        </a>
+        <RouterLink
+          v-else-if="hasCv"
+          :to="href(content.cv.href)"
+          class="btn-secondary !px-3 !py-1.5 text-xs"
+        >
           {{ content.ui.downloadCv }}
         </RouterLink>
       </div>
@@ -125,32 +131,40 @@ onUnmounted(() => {
     </div>
 
     <div v-if="open" class="border-t border-border/60 bg-background md:hidden">
-      <nav
-        class="mx-auto flex max-w-6xl flex-col px-4 py-2 sm:px-6"
-        :aria-label="content.ui.navLabel"
-      >
+      <nav class="site-container flex flex-col py-2" :aria-label="content.ui.navLabel">
         <RouterLink
           v-for="link in content.nav"
           :key="link.to"
-          :to="link.to"
-          class="flex items-baseline gap-2 border-b border-border/40 py-3 font-mono text-sm transition-colors last:border-0"
+          :to="href(link.to)"
+          class="border-b border-border/40 py-3 font-mono text-sm transition-colors last:border-0"
           :class="
-            isActive(link.to) ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
+            isActive(link.to) ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
           "
           @click="open = false"
         >
-          <span class="text-[10px] text-muted-foreground/60">{{ link.index }}</span>
           {{ link.label }}
         </RouterLink>
         <div class="flex items-center gap-3 py-3">
           <LanguageSwitcher />
-          <RouterLink
-            v-if="hasCv"
-            :to="content.cv.href"
-            class="btn-secondary !px-3 !py-2 text-xs"
+          <a
+            v-if="hasCvPdf"
+            :href="content.cv.pdf"
+            download
+            class="btn-secondary !px-3 !py-1.5 text-xs"
             @click="open = false"
           >
             {{ content.ui.downloadCv }}
+          </a>
+          <RouterLink
+            v-else-if="hasCv"
+            :to="href(content.cv.href)"
+            class="btn-secondary !px-3 !py-1.5 text-xs"
+            @click="open = false"
+          >
+            {{ content.ui.downloadCv }}
+          </RouterLink>
+          <RouterLink :to="path('contact')" class="btn-primary !px-3 !py-1.5 text-xs" @click="open = false">
+            {{ content.ui.contactCta }}
           </RouterLink>
         </div>
       </nav>

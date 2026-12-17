@@ -22,7 +22,7 @@ dostaje krótką furtkę do kontaktu. Audyt wskazał trzy grupy problemów:
 
 ## Desired End State
 
-- **Rola i daty.** Wszędzie „PHP / Laravel Developer” z hasłem „backends that run in production”. Przy obu pracodawcach są daty.
+- **Rola i daty.** Rola „Backend Developer (PHP / Laravel)” zostaje (decyzja z 16.12.2026), z hasłem „backends that run in production”. Przy obu pracodawcach są daty.
 - **Hero.** Karta „At a glance” ze zdjęciem i lokalizacją, a obok „Porozmawiajmy” przycisk „CV (PDF)”.
 - **Wygląd.** Przyciski mają kontrast AA, a header, sekcje i stopka zaczynają się w jednej kolumnie. Etykiety są bez numerów, tekst ma minimum 12 px, obszar klikania minimum 24 px. Czerwień jest tylko na przyciskach, zdjęciu i 1–2 wyróżnieniach na ekran.
 - **Struktura.** Projekty są przed skróconą sekcją AI, a pełna lista zmian na `/workflow`. „Współpraca” to jedno zdanie, a `/contact` podpowiada, co napisać.
@@ -82,7 +82,7 @@ buduje linki wewnętrzne. Prerender ustawia język przed renderem i zapisuje `di
 | Phase | What it delivers | Key risk |
 | --- | --- | --- |
 | 1. Fundament i Playwright | Commit audytu, rewizja `site-focus.md`, Playwright w CI | Instalacja Chromium wydłuża CI ponad limit 15 minut |
-| 2. Rola, daty, fakty | „PHP / Laravel Developer” wszędzie, token `{from:…}`, lokalizacja, `nameGloss`, OG | Słowa kluczowe wymagane w meta przez `positioning.spec.ts` |
+| 2. Rola, daty, fakty | Rola bez zmian, stanowisko z umowy na karcie PanelAlpha, token `{from:…}`, lokalizacja, `nameGloss` | Stanowisko z umowy zależy od Sebastiana |
 | 3. Spójność i dostępność | Kontrast, kontener, etykiety, 12 px, 24 px, siatki, z testami E2E | Testy pomiarowe w Playwright niestabilne przez fonty i ładowanie |
 | 4. Mniej czerwieni | Neutralne etykiety, linki i ikony, przygaszona poświata | Strona traci charakter; test budżetu zbyt sztywny |
 | 5. Struktura strony głównej | Projekty przed AI, `/workflow`, jednozdaniowa „Współpraca”, zdjęcie w karcie, kontakt w menu | Zrzut Root Keepera opóźnia zamknięcie fazy |

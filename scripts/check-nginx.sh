@@ -67,10 +67,33 @@ check_status() {
 }
 
 # /cv jest ukryte (cv.href puste w src/content); po opublikowaniu dopisz je tutaj.
-for p in / /projects /projects/ /skills /contact /sitemap.xml /llms.txt /favicon.svg; do
+for p in / /projects /projects/ /skills /contact /sitemap.xml /llms.txt /favicon.svg \
+  /en /en/ /en/projects /en/projects/ /en/skills /en/workflow /en/contact; do
   check_status "$p" 200
 done
 check_status /nie-ma 404
+check_status /en/nie-ma 404
+
+# Wersja EN to osobne prerenderowane pliki, nie fallback: <html lang="en"> i kanoniczny adres /en/…
+for p in /en/ /en/projects; do
+  if ! body_en="$(curl -sS --max-time 5 "$BASE$p")"; then
+    fail "$p: curl nie pobrał treści"
+  elif printf '%s\n' "$body_en" | grep -q '<html lang="en">' &&
+    printf '%s\n' "$body_en" | grep -q "<link rel=\"canonical\" href=\"https://kostecki.dev$p\">"; then
+    echo "ok   $p  prerenderowane EN (lang=en, canonical)"
+  else
+    fail "$p: treść nie jest prerenderowaną stroną EN"
+  fi
+done
+
+# Nieznany adres pod /en/ dostaje polski 404.html (jedna error_page)
+if ! body404_en="$(curl -sS --max-time 5 "$BASE/en/nie-ma")"; then
+  fail "/en/nie-ma: curl nie pobrał treści"
+elif printf '%s\n' "$body404_en" | grep -q '<title>Nie znaleziono'; then
+  echo "ok   /en/nie-ma  polski 404.html"
+else
+  fail "/en/nie-ma: treść 404 nie jest polskim 404.html"
+fi
 
 # 404 ma zwracać prerenderowane 404.html (widok „nie znaleziono”), a nie domyślną stronę nginx
 if ! body404="$(curl -sS --max-time 5 "$BASE/nie-ma")"; then

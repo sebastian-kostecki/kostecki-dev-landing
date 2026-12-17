@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowUpRight, Check } from '@lucide/vue'
+import { ArrowUpRight } from '@lucide/vue'
 import { Icon } from '@iconify/vue'
 import type { Project } from '@/types/content'
 import { useContent } from '@/composables/useContent'
@@ -13,35 +13,31 @@ const content = useContent()
 </script>
 
 <template>
-  <article class="panel panel-hover overflow-hidden rounded-md">
+  <article class="panel overflow-hidden rounded-md">
     <div class="grid" :class="project.image ? 'lg:grid-cols-[1fr_1.1fr]' : ''">
       <div class="flex flex-col p-6 sm:p-8">
-        <p class="font-mono text-xs tracking-[0.25em] text-primary uppercase">
-          {{ content.ui.featuredProjectLabel }}
+        <h3 class="font-mono text-2xl font-bold text-card-foreground">{{ project.title }}</h3>
+        <p v-if="project.nameGloss" class="mt-1 font-mono text-xs text-muted-foreground">
+          {{ project.nameGloss }}
         </p>
-        <h3 class="mt-4 font-mono text-2xl font-bold text-card-foreground">{{ project.title }}</h3>
         <p class="mt-4 leading-relaxed text-muted-foreground">{{ project.subtitle }}</p>
 
-        <ul v-if="project.highlights?.length" class="mt-5 grid gap-2.5">
+        <ul
+          v-if="project.highlights?.length"
+          class="mt-5 list-disc space-y-2.5 pl-5 marker:text-muted-foreground"
+        >
           <li
             v-for="highlight in project.highlights"
             :key="highlight"
-            class="flex gap-3 text-sm leading-relaxed text-muted-foreground"
+            class="text-sm leading-relaxed text-muted-foreground"
           >
-            <Check class="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-            <span>{{ highlight }}</span>
+            {{ highlight }}
           </li>
         </ul>
 
-        <div class="mt-6 flex flex-wrap gap-1.5">
-          <span
-            v-for="tag in project.tags"
-            :key="tag"
-            class="rounded-sm border border-border bg-secondary/60 px-2 py-1 font-mono text-[11px] text-secondary-foreground"
-          >
-            {{ tag }}
-          </span>
-        </div>
+        <ul class="tag-list mt-6">
+          <li v-for="tag in project.tags" :key="tag">{{ tag }}</li>
+        </ul>
 
         <div class="mt-auto flex flex-wrap items-center gap-4 pt-7">
           <a

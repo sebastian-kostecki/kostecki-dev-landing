@@ -1,7 +1,8 @@
-import { readFile, writeFile } from 'node:fs/promises'
+import { writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
+import { faviconSvg, readBrandMark } from './lib/brand-mark.mjs'
 
 // ICO container with PNG images inside (supported by every current browser and by Windows
 // since Vista): a 6-byte header, a 16-byte entry per image, then the PNG files as they are.
@@ -31,7 +32,11 @@ function pngsToIco(pngs, sizes) {
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const svgPath = join(root, 'public', 'favicon.svg')
-const svg = await readFile(svgPath)
+// favicon.svg is written from src/brand/mark.json, so every icon format shares one geometry.
+const mark = await readBrandMark()
+const svgSource = faviconSvg(mark)
+await writeFile(svgPath, svgSource)
+const svg = Buffer.from(svgSource)
 
 const png16 = await sharp(svg).resize(16, 16).png().toBuffer()
 const png32 = await sharp(svg).resize(32, 32).png().toBuffer()
@@ -40,4 +45,4 @@ const png180 = await sharp(svg).resize(180, 180).png().toBuffer()
 await writeFile(join(root, 'public', 'favicon.ico'), pngsToIco([png16, png32], [16, 32]))
 await writeFile(join(root, 'public', 'apple-touch-icon.png'), png180)
 
-console.log('Generated public/favicon.ico and public/apple-touch-icon.png')
+console.log('Generated public/favicon.svg, public/favicon.ico and public/apple-touch-icon.png')

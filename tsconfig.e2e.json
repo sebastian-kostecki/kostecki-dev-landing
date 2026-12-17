@@ -1,0 +1,9 @@
+// TSConfig for Playwright tests and config: Node plus DOM types (page.evaluate callbacks).
+{
+  "extends": "./tsconfig.node.json",
+  "include": ["playwright.config.*", "e2e/**/*"],
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.e2e.tsbuildinfo"
+  }
+}

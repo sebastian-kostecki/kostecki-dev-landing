@@ -31,6 +31,12 @@ const meta: PageMeta = {
   canonical: 'https://kostecki.dev/projects',
 }
 
+const alternates = [
+  { hreflang: 'pl', href: 'https://kostecki.dev/projects' },
+  { hreflang: 'en', href: 'https://kostecki.dev/en/projects' },
+  { hreflang: 'x-default', href: 'https://kostecki.dev/projects' },
+]
+
 describe('injectPage', () => {
   it('replaces every tag and fills #app', () => {
     const out = injectPage(template, { appHtml: '<main>treść</main>', meta })
@@ -48,6 +54,41 @@ describe('injectPage', () => {
     expect(out).not.toContain('old')
     expect(out).not.toContain('application/ld+json')
     expect(out).not.toContain('noindex')
+  })
+
+  it('sets <html lang> from the page, in both directions', () => {
+    const en = injectPage(template, {
+      appHtml: '',
+      meta: { ...meta, lang: 'en', ogLocale: 'en_US', ogLocaleAlternate: 'pl_PL' },
+    })
+    expect(en).toContain('<html lang="en">')
+    expect(en).not.toContain('<html lang="pl">')
+    expect(injectPage(template, { appHtml: '', meta })).toContain('<html lang="pl">')
+  })
+
+  it('writes the hreflang alternates: pl, en and x-default', () => {
+    const out = injectPage(template, { appHtml: '', meta, alternates })
+    const links = out.match(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">/g)
+    expect(links).toEqual([
+      '<link rel="alternate" hreflang="pl" href="https://kostecki.dev/projects">',
+      '<link rel="alternate" hreflang="en" href="https://kostecki.dev/en/projects">',
+      '<link rel="alternate" hreflang="x-default" href="https://kostecki.dev/projects">',
+    ])
+    expect(out.indexOf('hreflang')).toBeLessThan(out.indexOf('</head>'))
+  })
+
+  it('replaces hreflang links the template already has instead of duplicating them', () => {
+    const withOld = template.replace(
+      '<title>',
+      '<link rel="alternate" hreflang="pl" href="https://kostecki.dev/old">\n    <title>',
+    )
+    const out = injectPage(withOld, { appHtml: '', meta, alternates })
+    expect(out.match(/hreflang=/g)).toHaveLength(3)
+    expect(out).not.toContain('/old')
+  })
+
+  it('writes no hreflang without alternates (404)', () => {
+    expect(injectPage(template, { appHtml: '', meta })).not.toContain('hreflang')
   })
 
   it('escapes quotes, ampersands and angle brackets in attributes', () => {

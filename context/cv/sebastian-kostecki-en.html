@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sebastian Kostecki — CV</title>
+<style>
+  @page { size: A4; margin: 14mm 16mm; }
+  :root { --ink: #111; --muted: #555; --line: #ddd; --accent: #b3261e; }
+  * { box-sizing: border-box; }
+  body { font: 10.5pt/1.4 "Work Sans", "Segoe UI", Arial, sans-serif; color: var(--ink); margin: 0; }
+  h1 { font-size: 20pt; margin: 0; letter-spacing: -0.01em; }
+  .role { font-size: 11.5pt; color: var(--accent); margin: 2px 0 4px; font-weight: 600; }
+  .contact { color: var(--muted); font-size: 9.5pt; }
+  .contact a { color: var(--muted); text-decoration: none; }
+  h2 { font-size: 9pt; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: 3px; margin: 14px 0 6px; }
+  h3 { font-size: 11pt; margin: 8px 0 1px; }
+  .meta { color: var(--muted); font-size: 9.5pt; margin: 0 0 4px; }
+  p { margin: 0 0 6px; }
+  ul { margin: 2px 0 6px; padding-left: 16px; }
+  li { margin: 0 0 2px; }
+  .todo { background: #fff3cd; color: #7a5a00; padding: 0 4px; border-radius: 3px; font-size: 9pt; }
+  table { border-collapse: collapse; width: 100%; font-size: 9.8pt; }
+  td { padding: 2px 8px 2px 0; vertical-align: top; }
+  td:first-child { font-weight: 600; white-space: nowrap; width: 150px; }
+  .product { margin-bottom: 6px; }
+  .product strong { font-size: 10.5pt; }
+  .product .links { color: var(--muted); font-size: 9.5pt; }
+  .product .links a { color: var(--muted); }
+  .product, li, tr, .rodo { break-inside: avoid; }
+  h2, h3, .meta { break-after: avoid; }
+  .rodo { margin-top: 14px; font-size: 8pt; color: var(--muted); }
+  a { color: var(--ink); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sebastian Kostecki</h1>
+  <div class="role">Backend Developer (PHP / Laravel)</div>
+  <div class="contact">
+    Lublin, Poland · remote / hybrid · <a href="mailto:kontakt@kostecki.dev">kontakt@kostecki.dev</a> ·
+    <a href="https://kostecki.dev">kostecki.dev</a> ·
+    <a href="https://www.linkedin.com/in/kostecki-sebastian">linkedin.com/in/kostecki-sebastian</a> ·
+    <a href="https://github.com/sebastian-kostecki">github.com/sebastian-kostecki</a>
+  </div>
+</header>
+
+<h2>Profile</h2>
+<p>I have been writing backend code in PHP and Laravel commercially since 2022, currently at PanelAlpha: the platform API, hosting control panel and DNS integrations, WHMCS billing. I'm also responsible for the frontend in Vue 3 and TypeScript.</p>
+<p>After hours I build three apps of my own, running on my VPS. I write code with AI agents, and the change documentation and tests are in public repositories.</p>
+
+<h2>Experience</h2>
+<h3>PanelAlpha — Backend Developer</h3>
+<p class="meta">11.2022 – present</p>
+<p>A platform for hosting WordPress and apps from Git on your own servers.</p>
+<ul>
+  <li>Platform backend and API in Laravel.</li>
+  <li>Integrations with hosting control panels (cPanel, Plesk, DirectAdmin), WP Cloud, DNS (PowerDNS, Cloudflare, Bunny DNS) and e-mail, SSL, backup and storage services.</li>
+  <li>Lifecycle of WordPress and Git app instances.</li>
+  <li>WHMCS integration and billing logic.</li>
+  <li>Frontend of the platform and Single Server Edition in Vue 3 and TypeScript, including the migration from Vue 2.</li>
+  <li>Contributions to the open-source <strong>PanelAlpha Engine</strong> (Apache 2.0), a self-hosting platform that AI agents use through MCP.</li>
+  <li>Backend and frontend of PanelAlpha Single Server Edition, a hosting panel for your own VPS built on the Engine API.</li>
+</ul>
+
+<h3>ModulesGarden — PHP Developer</h3>
+<p class="meta">07–11.2022</p>
+<p>Five WHMCS modules (billing and automation), each written on my own: Domain Data From Plesk, Invoice Sub Status, Automated Refunds, Auto Upgrade For Early Payments, BulkUpdater. PHP, Smarty, jQuery, WHMCS SDK.</p>
+
+<h3>Earlier experience</h3>
+<ul>
+  <li><strong>Teacher of religion</strong>, Bolesław Chrobry Primary School, Lublin, 09.2016 – 08.2022</li>
+  <li><strong>Teacher of philosophy and religion</strong>, Jan III Sobieski High School, Lublin, 09.2016 – 08.2022</li>
+  <li><strong>Teacher of religion</strong>, Middle School in Żmudź, 09.2015 – 08.2016</li>
+</ul>
+
+<h2>Apps of my own in production</h2>
+<div class="product">
+  <strong>Domowy Skarbnik</strong> <span class="links">· <a href="https://budget.kostecki.dev">budget.kostecki.dev</a> · <a href="https://github.com/sebastian-kostecki/household-treasurer">GitHub</a></span><br>
+  A yearly household budget: plan vs actual, liquidity across accounts and term deposits, CSV/XLSX statement import from mBank and BNP Paribas. Laravel 13, PHP 8.5, PostgreSQL, Vue 3, TypeScript, Inertia. Amounts in minor units, ADRs, a CHANGELOG, Pest tests in CI.
+</div>
+<div class="product">
+  <strong>Root Keeper</strong> <span class="links">· <a href="https://genealogy.kostecki.dev">genealogy.kostecki.dev</a> · <a href="https://github.com/sebastian-kostecki/root-keeper">GitHub</a></span><br>
+  A family tree where every date has a source in a scanned record. Partial dates, relationship rules validated on the server, passkey sign-in. Laravel 13, PostgreSQL, React 19, TypeScript, Inertia. CI: lint, Larastan 7, Pest, Playwright.
+</div>
+<div class="product">
+  <strong>Menu Maker</strong> <span class="links">· <a href="https://menu.kostecki.dev">menu.kostecki.dev</a> · <a href="https://github.com/sebastian-kostecki/menu-maker">GitHub</a></span><br>
+  A weekly meal plan from your own recipes. AI scales ingredients to the household size, and the app generates a PDF with the plan and the shopping list. Laravel 13, PostgreSQL, Vue 3, Inertia. CI: Larastan, Pest, Playwright visual tests.
+</div>
+<p class="meta">All three run on my VPS: Traefik, Docker Compose, restic, systemd, Cloudflare.</p>
+
+<h2>Working with AI agents</h2>
+<ul>
+  <li>Documentation for the agent in the repo: a domain glossary, PRD and ADRs in <code>context/</code>, rules in <code>CLAUDE.md</code>. The agent reaches the app through Laravel Boost (MCP).</li>
+  <li>Every change has a documentation folder in the repo: usually a plan, and for larger ones also research and an implementation review.</li>
+  <li>CI: lint, Larastan 7, Pest, Playwright.</li>
+</ul>
+
+<h2>Skills</h2>
+<table>
+  <tr><td>Backend</td><td>PHP 8.x, Laravel (up to 13), REST API, MySQL, PostgreSQL, Docker</td></tr>
+  <tr><td>Hosting integrations</td><td>cPanel, Plesk, DirectAdmin, PowerDNS, Cloudflare, Bunny DNS, Let's Encrypt, mailcow, Fastly</td></tr>
+  <tr><td>WordPress and billing</td><td>WP Cloud, backups, themes and plugins; WHMCS, Stripe</td></tr>
+  <tr><td>Frontend</td><td>Vue 3, React 19, TypeScript, Inertia.js, Vuetify, Tailwind CSS, shadcn-vue</td></tr>
+  <tr><td>Quality</td><td>Pest, PHPUnit, Larastan / PHPStan, Playwright, GitHub Actions</td></tr>
+  <tr><td>Infrastructure</td><td>Linux VPS, Traefik, Docker Compose, restic, systemd</td></tr>
+  <tr><td>Tools</td><td>Git, Claude Code, Claude Design, PhpStorm, Laravel Boost (MCP)</td></tr>
+</table>
+
+<h2>Education</h2>
+<p>John Paul II Catholic University of Lublin, Theology, Master's degree, 2010 – 2015.</p>
+
+<h2>Courses and certificates</h2>
+<ul>
+  <li>10xDevs, Przeprogramowani: certificate 09.2025, currently in the next edition.</li>
+  <li>AI Devs (pair programming with AI), BRAVE.courses: certificate 05.2023.</li>
+</ul>
+
+<h2>Languages</h2>
+<p>Polish (native), English (B1).</p>
+
+<p class="rodo">I consent to the processing of my personal data for the purpose of the recruitment for the position I am applying for.</p>
+
+</body>
+</html>

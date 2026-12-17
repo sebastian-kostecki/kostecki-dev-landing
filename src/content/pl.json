@@ -17,9 +17,13 @@
       "title": "Umiejętności — Sebastian Kostecki",
       "description": "PHP, Laravel, PostgreSQL, MySQL, TypeScript, Docker i Vue.js oraz integracje hostingowe, testy, CI i własna infrastruktura."
     },
+    "workflow": {
+      "title": "Workflow z agentami AI — Sebastian Kostecki",
+      "description": "Wybrane zmiany z publicznych repozytoriów, każda z folderem dokumentacji, i licznik całego archiwum pracy z agentami AI."
+    },
     "contact": {
       "title": "Kontakt — Sebastian Kostecki",
-      "description": "Zainteresowany współpracą lub rozmową o backendzie w PHP i Laravelu? Napisz na LinkedIn, GitHub lub e-mail."
+      "description": "Kontakt w sprawie pracy albo projektu w PHP i Laravelu: e-mail, LinkedIn, GitHub."
     },
     "notFound": {
       "title": "Nie znaleziono — kostecki.dev",
@@ -33,12 +37,9 @@
   "ui": {
     "skipToContent": "Przejdź do treści",
     "languageLabel": "Język",
-    "downloadCv": "CV",
-    "expand": "Rozwiń",
-    "collapse": "Zwiń",
+    "downloadCv": "CV (PDF)",
     "homeLabel": "Strona główna",
     "navLabel": "Główna nawigacja",
-    "projectCardLabel": "Projekt własny",
     "wipBadge": "WIP",
     "projectScreenshotAlt": "Zrzut ekranu projektu",
     "openMenu": "Otwórz menu",
@@ -50,42 +51,35 @@
     "notFoundTitle": "Nie znaleziono strony",
     "notFoundBody": "Strona, której szukasz, nie istnieje albo została przeniesiona.",
     "brandName": "kostecki.dev",
-    "footerTagline": "Backend Developer (PHP / Laravel) — API, integracje i automatyzacja infrastruktury.",
-    "footerStack": "Laravel · PHP · Docker",
+    "footerTagline": "Backend Developer (PHP / Laravel), Lublin.",
     "siteSource": "Źródło",
-    "featuredProjectLabel": "Projekt własny na produkcji",
-    "provesLabel": "Udowadnia",
-    "photoPlaceholder": "Zdjęcie",
-    "photoAlt": "Sebastian Kostecki"
+    "photoAlt": "Sebastian Kostecki",
+    "contactCta": "Porozmawiajmy"
   },
   "nav": [
     {
       "to": "/",
-      "label": "Start",
-      "index": "01"
+      "label": "Start"
     },
     {
       "to": "/projects",
-      "label": "Projekty",
-      "index": "02"
+      "label": "Projekty"
     },
     {
       "to": "/skills",
-      "label": "Umiejętności",
-      "index": "03"
+      "label": "Umiejętności"
     },
     {
       "to": "/contact",
-      "label": "Kontakt",
-      "index": "04"
+      "label": "Kontakt"
     }
   ],
   "hero": {
-    "label": "Backend Developer / PHP · Laravel",
+    "label": "Backend Developer (PHP / Laravel)",
     "name": "Sebastian Kostecki",
-    "valueProp": "Backend w PHP i Laravelu,",
-    "valuePropAccent": "który działa na produkcji.",
-    "subtitle": "Integracje z panelami hostingowymi, moduły WHMCS, feature od modelu danych po działającą logikę u klienta. Kod piszę z agentami AI, w procesie z testami i review, który ma publiczne dowody.",
+    "valueProp": "Backend w",
+    "valuePropAccent": "PHP i Laravelu.",
+    "subtitle": "Rozwijam API i integracje z panelami hostingowymi oraz odpowiadam za frontend w Vue 3 i TypeScript. Kod piszę z agentami AI, z testami i review.",
     "ctaPrimary": {
       "label": "Porozmawiajmy",
       "href": "/contact"
@@ -103,16 +97,20 @@
         "value": "{years:modulesGarden} komercyjnie: ModulesGarden, potem PanelAlpha"
       },
       {
+        "label": "Lokalizacja",
+        "value": "Lublin, Polska · zdalnie / hybrydowo"
+      },
+      {
         "label": "Stack",
-        "value": "PHP 8.5 · Laravel 13 · PostgreSQL / MySQL · Vue / React · Docker"
+        "value": "PHP 8.5 · Laravel 13 · PostgreSQL / MySQL · Vue / React · TypeScript · Docker"
       },
       {
         "label": "Na produkcji",
-        "value": "PanelAlpha oraz 3 własne produkty na własnym VPS-ie"
+        "value": "PanelAlpha i 3 moje produkty na własnym VPS-ie"
       },
       {
         "label": "Praca z AI",
-        "value": "Claude Code i MCP, proces z testami i review"
+        "value": "Claude Code, MCP (Laravel Boost), testy Pest i Playwright w CI"
       },
       {
         "label": "Kontakt",
@@ -123,10 +121,9 @@
   },
   "cv": {
     "href": "",
+    "pdf": "/cv/sebastian-kostecki-pl.pdf",
     "title": "CV",
-    "intro": "Wersja do druku tej strony. Wszystko poniżej pochodzi z tych samych danych co reszta serwisu.",
     "print": "Zapisz jako PDF",
-    "printHint": "Otwiera okno drukowania; wybierz „Zapisz jako PDF”.",
     "summaryTitle": "Profil",
     "experienceTitle": "Doświadczenie",
     "productsTitle": "Własne produkty na produkcji",
@@ -134,21 +131,18 @@
     "generated": "Wygenerowano z kostecki.dev"
   },
   "about": {
-    "index": "01 / O mnie",
-    "title": "Kim jestem",
+    "title": "O mnie",
     "paragraphs": [
-      "Od {since:modulesGarden} buduję backend w PHP, głównie w Laravelu. Rozwijam PanelAlpha, platformę do hostingu projektów na własnych serwerach, od WordPressa po dowolne aplikacje z Gita. Najbliżej mi do integracji z panelami hostingowymi (cPanel, Plesk, DirectAdmin); przyczyniam się też do open-source'owego PanelAlpha Engine. Zawsze chciałem programować i tworzyć coś własnego: lubię technologie i rozwiązywanie problemów.",
-      "Lubię przejąć feature i dowieźć go od modelu danych po działającą logikę biznesową. Gdy trzeba, robię też frontend: ostatnio migruję interfejs PanelAlpha na Vue 3 i TypeScript. W kontaktach cenię konkret. Biorę odpowiedzialność za zadanie i doprowadzam je do końca; pracuję na żywym produkcie, więc liczy się dla mnie kod, który faktycznie działa u klientów.",
-      "Po godzinach rozwijam trzy własne produkty działające na produkcji, Domowy Skarbnik, Root Keeper i Menu Maker, na własnym VPS-ie za Traefikiem. Na bieżąco uczę się pracy z AI: czytam, testuję narzędzia i biorę udział w kursach (m.in. 10xDevs). Kod z agentami AI piszę w procesie z testami i review — to ja odpowiadam za to, co trafia na produkcję.",
-      "Mieszkam w Lublinie. Poza kodem — rodzina, spacery i góry, praca na świeżym powietrzu i dobra książka."
+      "Od {since:modulesGarden} buduję backend w PHP, głównie w Laravelu. Rozwijam PanelAlpha, platformę do hostingu WordPressa i aplikacji z Gita. Piszę integracje z panelami hostingowymi (cPanel, Plesk, DirectAdmin) i kod do open-source'owego PanelAlpha Engine.",
+      "Prowadzę feature od modelu danych przez API po interfejs. Na froncie PanelAlpha migruję interfejs na Vue 3 i TypeScript.",
+      "Po godzinach rozwijam trzy swoje aplikacje: Domowy Skarbnik, Root Keeper i Menu Maker. Działają na moim VPS-ie za Traefikiem. Pracy z agentami AI uczę się na kursach (10xDevs, wcześniej AI Devs) i właśnie na tych projektach.",
+      "Mieszkam w Lublinie. Wolny czas spędzam z rodziną na świeżym powietrzu, najchętniej na wsi, i przy książce."
     ]
   },
   "aiWorkflow": {
-    "index": "AI / Workflow",
     "title": "Praca z agentami AI",
-    "subtitle": "Agenci (Claude Code, Claude Design) piszą dużą część mojego kodu, ale to ja odpowiadam za to, co trafia na produkcję. Proces dopracowuję na kursie 10xDevs, a jego ślady są w publicznych repozytoriach.",
+    "subtitle": "Agenci (Claude Code, Claude Design) piszą dużą część mojego kodu. Ja ustalam kontekst i plan, czytam diff i decyduję, co trafia na produkcję. Dokumentacja zmian leży w publicznych repozytoriach.",
     "example": {
-      "eyebrow": "Przykład od planu do wdrożenia",
       "title": "Root Keeper: bezpieczeństwo danych produkcyjnych",
       "rows": [
         {
@@ -158,10 +152,6 @@
         {
           "label": "Co powstało",
           "value": "Deploy odmawia startu bez sekretów i robi kopię bazy przed migracją. Archiwa są szyfrowane AES-256, alarm mailowy dociera, a odtworzenie z kopii zostało przećwiczone i opisane w runbooku."
-        },
-        {
-          "label": "Czas",
-          "value": "Od planu do pierwszego chronionego wdrożenia: około 9 godzin, tego samego dnia."
         }
       ],
       "url": "https://github.com/sebastian-kostecki/root-keeper/tree/main/context/archive/2026-09-22-production-data-safety",
@@ -170,6 +160,7 @@
       "prLabel": "Pull request"
     },
     "proof": {
+      "title": "Archiwum zmian",
       "lead": "Każda zmiana zostawia w repozytorium folder z dokumentacją. Kilka, które pokazują, jak to działa:",
       "items": [
         {
@@ -180,7 +171,7 @@
         {
           "project": "Root Keeper",
           "url": "https://github.com/sebastian-kostecki/root-keeper/tree/main/context/archive/2026-10-01-restore-from-backup",
-          "shows": "Odtwarzanie z kopii jako przepływ testowany w CI, nie skrypt w szufladzie."
+          "shows": "Odtwarzanie z kopii jako przepływ testowany w CI."
         },
         {
           "project": "Root Keeper",
@@ -190,12 +181,12 @@
         {
           "project": "Root Keeper",
           "url": "https://github.com/sebastian-kostecki/root-keeper/tree/main/context/archive/2026-10-22-e2e-in-ci",
-          "shows": "Playwright wpięty w pipeline przy każdym PR, nie odpalany ręcznie."
+          "shows": "Playwright wpięty w pipeline przy każdym PR."
         },
         {
           "project": "Domowy Skarbnik",
           "url": "https://github.com/sebastian-kostecki/household-treasurer/tree/main/context/archive/2026-11-04-import-category-suggestions",
-          "shows": "Podpowiedzi kategorii przy imporcie jako logika domenowa (model, ADR, testy), nie tylko UI."
+          "shows": "Podpowiedzi kategorii przy imporcie jako logika domenowa (model, ADR, testy)."
         }
       ],
       "counterLabel": "Zarchiwizowane zmiany w trzech publicznych repozytoriach",
@@ -241,70 +232,59 @@
       },
       {
         "title": "Bramki jakości",
-        "body": "Lint, Larastan na poziomie 7, testy Pest i e2e w Playwright w CI. Czerwony test to sygnał, nie przeszkoda do obejścia.",
+        "body": "Lint, Larastan na poziomie 7, testy Pest i e2e w Playwright w CI.",
         "link": {
           "title": "Workflowy CI",
           "url": "https://github.com/sebastian-kostecki/root-keeper/tree/main/.github/workflows"
         }
       }
     ],
-    "closing": "Agent przyspiesza pisanie. Kontekst, testy i review decydują, co z tego zostaje."
+    "moreLink": "Zobacz pełne archiwum zmian"
   },
   "skills": {
-    "index": "03 / Umiejętności",
     "title": "Umiejętności i narzędzia",
-    "subtitle": "Stack, w którym buduję i utrzymuję produkcyjny backend — oraz kompetencje uzupełniające z pracy komercyjnej.",
     "coreTitle": "Stack podstawowy",
-    "coreDescription": "Stack, w którym buduję i utrzymuję produkcyjny backend — oraz frontend, gdy feature tego wymaga.",
     "competenciesLabel": "Kompetencje",
     "core": [
       {
         "name": "PHP",
         "icon": "simple-icons:php",
-        "level": "Język główny",
-        "usedIn": "PanelAlpha, moduły WHMCS, Root Keeper, Domowy Skarbnik"
+        "usedIn": "PanelAlpha, moduły WHMCS, Root Keeper, Domowy Skarbnik, Menu Maker"
       },
       {
         "name": "Laravel",
         "icon": "simple-icons:laravel",
-        "level": "Backend produkcyjny",
         "usedIn": "PanelAlpha, Root Keeper, Domowy Skarbnik, Menu Maker"
       },
       {
         "name": "PostgreSQL",
         "icon": "simple-icons:postgresql",
-        "level": "Produkty własne",
-        "usedIn": "Root Keeper, Domowy Skarbnik"
+        "usedIn": "Root Keeper, Domowy Skarbnik, Menu Maker"
       },
       {
         "name": "MySQL",
         "icon": "simple-icons:mysql",
-        "level": "Produkt komercyjny",
         "usedIn": "PanelAlpha"
       },
       {
         "name": "TypeScript",
         "icon": "simple-icons:typescript",
-        "level": "Vue i React",
-        "usedIn": "Root Keeper (React), Domowy Skarbnik (Vue), ta strona"
+        "usedIn": "PanelAlpha (Vue), Root Keeper (React), Domowy Skarbnik (Vue), ta strona"
       },
       {
         "name": "Docker",
         "icon": "simple-icons:docker",
-        "level": "Środowiska",
         "usedIn": "PanelAlpha Engine, deploy na własnym VPS-ie"
       },
       {
         "name": "Vue.js",
         "icon": "simple-icons:vuedotjs",
-        "level": "Frontend feature'ów",
-        "usedIn": "PanelAlpha, Domowy Skarbnik, ta strona"
+        "usedIn": "PanelAlpha, Domowy Skarbnik, Menu Maker, ta strona"
       }
     ],
     "categories": [
       {
         "name": "Integracje infrastrukturalne",
-        "description": "Integruję panele hostingowe, usługi DNS, automatyzację SSL oraz infrastrukturę e-mail.",
         "tags": [
           "cPanel",
           "Plesk",
@@ -321,17 +301,15 @@
       },
       {
         "name": "WordPress",
-        "description": "Ogarniam WordPressy — WP Cloud, backupy, themes i plugins.",
-        "tags": ["WordPress", "WP Cloud", "Backups", "Themes", "Plugins"]
+        "tags": ["WP Cloud", "Kopie zapasowe", "Motywy", "Wtyczki"]
       },
       {
         "name": "Billing",
-        "description": "Tworzę moduły rozszerzające billing, automatyzację i operacyjne procesy WHMCS, w tym Stripe.",
         "tags": ["WHMCS", "Stripe"]
       },
       {
-        "name": "Frontend uzupełniający",
-        "description": "Implementuję warstwę UI w Vue 3 i TypeScript, gdy funkcja obejmuje zmiany po stronie backendu i frontendu.",
+        "name": "Frontend",
+        "description": "W PanelAlpha odpowiadam też za frontend w Vue 3 i TypeScript, w tym migrację z Vue 2.",
         "tags": [
           "Vue.js",
           "React",
@@ -344,7 +322,6 @@
       },
       {
         "name": "Jakość i testy",
-        "description": "Piszę testy i pilnuję ich w CI: od testów feature po e2e w przeglądarce.",
         "tags": ["Pest", "PHPUnit", "Larastan / PHPStan", "Playwright", "GitHub Actions"]
       },
       {
@@ -361,28 +338,23 @@
   },
   "projects": {
     "homeExperience": {
-      "index": "02 / Doświadczenie",
-      "title": "Doświadczenie",
-      "subtitle": "Zakres mojej pracy przy PanelAlpha, w tym wkład w open-source'owy PanelAlpha Engine, oraz moduły WHMCS dla ModulesGarden."
+      "title": "Doświadczenie"
     },
-    "index": "01 / Projekty",
     "title": "Wybrane projekty",
-    "subtitle": "Produkty i narzędzia, które rozwijałem komercyjnie — uzupełnione wybranymi projektami własnymi.",
     "featured": {
-      "eyebrow": "Główny projekt komercyjny",
       "title": "PanelAlpha",
       "context": {
-        "role": "Full-stack Developer",
-        "period": "{years:panelAlpha}"
+        "role": "Backend Developer",
+        "period": "{from:panelAlpha}"
       },
-      "description": "Platforma do hostingu i zarządzania projektami na własnych serwerach, od WordPressa po dowolne aplikacje z Gita.",
+      "description": "Platforma do hostingu i zarządzania projektami na własnych serwerach, od WordPressa po aplikacje z Gita.",
       "contributionTitle": "Mój wkład",
       "responsibilities": [
         "Backend Laravel i rozwój API platformy",
         "Integracje z panelami hostingowymi (cPanel, Plesk, DirectAdmin), WP Cloud i DNS (PowerDNS, Cloudflare, Bunny DNS) oraz usługami e-mail, SSL, backup i storage",
-        "Hosting projektów z Gita i WordPressa: cykl życia instancji",
-        "Integracja WHMCS i powiązana logika billingowa",
-        "Frontend platformy w Vue.js: migracja na Vue 3 i TypeScript, projekty interfejsu w Claude Design"
+        "Cykl życia instancji WordPressa i aplikacji z Gita",
+        "Integracja z WHMCS i logika billingu",
+        "Frontend platformy i Single Server Edition w Vue 3 i TypeScript, w tym migracja z Vue 2"
       ],
       "tags": ["PHP", "Laravel", "MySQL", "Vue.js", "TypeScript", "Vuetify", "WHMCS"],
       "link": {
@@ -391,7 +363,7 @@
         "primary": true
       },
       "openSourceContribution": {
-        "text": "Wkład w open-source'owy PanelAlpha Engine (auto-deploy po git push, menedżer plików, dyrektywy PHP per domena, statystyki transferu) oraz PanelAlpha Single Server Edition: backend i frontend panelu hostingowego na własny VPS, działającego na API Engine.",
+        "text": "Wkład w open-source'owy PanelAlpha Engine: auto-deploy po git push, menedżer plików, dyrektywy PHP per domena, statystyki transferu. W PanelAlpha Single Server Edition, panelu hostingowym na własny VPS opartym na API Engine, piszę backend i frontend.",
         "context": "Engine obsługują też agenci AI przez MCP.",
         "links": [
           { "title": "PanelAlpha Engine", "url": "https://github.com/panelalpha/panelalpha-engine" },
@@ -400,47 +372,45 @@
       }
     },
     "commercialGroup": {
-      "eyebrow": "Realizacje komercyjne",
       "title": "Moduły WHMCS dla ModulesGarden",
       "context": {
         "employer": "ModulesGarden",
         "role": "PHP Developer",
         "period": "07–11.2022"
       },
-      "description": "Narzędzia rozszerzające billing, automatyzację i obsługę infrastruktury w WHMCS.",
-      "authorship": "Każdy z poniższych modułów zaimplementowałem samodzielnie w ramach pracy dla ModulesGarden.",
-      "compactLabel": "samodzielnie zaimplementowanych modułów WHMCS",
+      "description": "Moduły do WHMCS: faktury, zwroty, zmiany pakietów i dane z Plesk.",
+      "authorship": "Każdy z nich napisałem sam, pracując w ModulesGarden.",
       "tags": ["PHP", "HTML", "CSS", "JavaScript", "jQuery", "Smarty", "WHMCS"],
       "items": [
         {
           "title": "Domain Data From Plesk",
-          "description": "Udostępnia dane domen z Plesk w procesach obsługiwanych przez WHMCS."
+          "description": "Pobiera dane domen z Plesk do WHMCS."
         },
         {
           "title": "Invoice Sub Status",
-          "description": "Rozszerza obsługę faktur o bardziej szczegółowe statusy."
+          "description": "Dodaje do faktur szczegółowe statusy."
         },
         {
           "title": "Automated Refunds",
-          "description": "Automatyzuje obsługę zwrotów w WHMCS."
+          "description": "Automatyzuje zwroty w WHMCS."
         },
         {
           "title": "Auto Upgrade For Early Payments For WHMCS",
-          "description": "Automatyzuje skonfigurowany proces podniesienia pakietu przy wcześniejszej płatności."
+          "description": "Podnosi pakiet klienta, gdy zapłaci przed terminem."
         },
         {
           "title": "BulkUpdater",
-          "description": "Umożliwia masowe aktualizowanie rekordów w WHMCS."
+          "description": "Masowo aktualizuje rekordy w WHMCS."
         }
       ]
     },
     "personal": {
-      "index": "02 / Projekty własne",
       "title": "Projekty własne",
-      "subtitle": "Produkty, które rozwijam po godzinach. Trzy z nich działają na produkcji na moim VPS-ie.",
+      "subtitle": "Rozwijam je po godzinach. Trzy działają na produkcji, na moim VPS-ie.",
       "items": [
         {
           "title": "Domowy Skarbnik",
+          "nameGloss": "",
           "subtitle": "Roczny budżet domowy: plan kontra wykonanie, płynność na kontach i lokatach oraz import wyciągów CSV/XLSX z mBanku i BNP Paribas.",
           "image": "/assets/projects/domowy-skarbnik.webp",
           "imageAlt": "Pulpit Domowego Skarbnika z przykładowymi danymi",
@@ -463,7 +433,7 @@
               "url": "https://github.com/sebastian-kostecki/household-treasurer"
             }
           ],
-          "proves": "Laravel 13 + PostgreSQL + Inertia od zera do produkcji, z ADR, changelogiem i testami Pest w CI."
+          "proves": "Laravel 13, PostgreSQL i Inertia od zera do produkcji, z ADR i testami Pest w CI."
         },
         {
           "title": "Root Keeper",
@@ -497,7 +467,7 @@
               "url": "https://github.com/sebastian-kostecki/root-keeper"
             }
           ],
-          "proves": "Ten sam backend z innym frontendem (React 19 + TypeScript), pipeline'y CI: lint, Larastan, Pest, Playwright e2e."
+          "proves": "Laravel z interfejsem w React 19 i TypeScript, CI z lintem, Larastanem, Pest i Playwright."
         },
         {
           "title": "Menu Maker",
@@ -507,19 +477,20 @@
           "featured": true,
           "highlights": [
             "Tydzień posiłków losowany z własnych przepisów, z podmianą dania i resztkami na kolejny dzień",
-            "Składniki liczone w kodzie i dopracowywane przez AI w kolejce; gdy AI zawiedzie, zostają wyliczone ilości",
+            "Składniki liczone w kodzie i dopracowywane przez AI w kolejce. Gdy AI zawiedzie, zostają wyliczone ilości",
             "Jeden PDF z planem, zbiorczą listą zakupów i opcjonalnie przepisami",
-            "Larastan, testy Pest i wizualna bramka Playwright w CI; wdrożenie na VPS za Traefikiem"
+            "Larastan, testy Pest i wizualna bramka Playwright w CI, wdrożenie na VPS za Traefikiem"
           ],
           "tags": ["Laravel 13", "PHP 8.5", "PostgreSQL", "Vue 3", "Inertia", "Pest", "Playwright"],
           "links": [
           { "title": "Wersja live", "url": "https://menu.kostecki.dev", "primary": true },
           { "title": "GitHub", "url": "https://github.com/sebastian-kostecki/menu-maker" }
           ],
-          "proves": "AI w produkcyjnym przepływie: skalowanie w kolejce z wynikiem liczonym w kodzie, gdy model zawiedzie, oraz wizualna bramka Playwright w CI."
+          "proves": "AI w kolejce z bezpiecznym wynikiem z kodu, gdy model zawiedzie."
         },
         {
           "title": "Nawigator dnia",
+          "nameGloss": "",
           "subtitle": "Aplikacja w zasobniku Windows na dzień pracy programisty: przypisane zadania z GitLaba i GitHuba, lista „Do zrobienia” i licznik czasu pracy. Tylko do odczytu, bez przechowywania tokenów.",
           "image": null,
           "tags": ["Tauri 2", "Rust", "React 19", "TypeScript", "SQLite", "Windows"],
@@ -533,7 +504,8 @@
         },
         {
           "title": "Rozgadana Jana",
-          "subtitle": "Blog o wierze, rodzinie i książkach — własny motyw WordPress (PHP), minimalistyczny i pod treści.",
+          "nameGloss": "",
+          "subtitle": "Blog o wierze, rodzinie i książkach. Własny motyw i wtyczka WordPress w PHP.",
           "image": "/assets/projects/rozgadana-jana.png",
           "tags": ["WordPress", "PHP", "Custom theme", "Custom plugin"],
           "links": [
@@ -560,36 +532,37 @@
       ]
     },
     "homeProducts": {
-      "index": "03 / Własne produkty",
       "title": "Własne produkty na produkcji",
-      "subtitle": "Produkty, które buduję po godzinach i utrzymuję na własnym VPS-ie. Pełne opisy na stronie projektów."
+      "subtitle": "Buduję je po godzinach i sam utrzymuję. Pełne opisy na stronie projektów."
     }
   },
   "collaboration": {
-    "index": "04 / Współpraca",
     "title": "Współpraca",
-    "subtitle": "Po godzinach biorę projekty w dwóch obszarach.",
-    "services": [
-      {
-        "title": "Backend Laravel dla produktu",
-        "scope": "Od modelu danych do wdrożenia.",
-        "outcome": "Dostajesz backend, który działa na produkcji, z testami w CI, opisanymi decyzjami i powtarzalnym wdrożeniem."
-      },
-      {
-        "title": "Praca z agentami AI w zespole",
-        "scope": "Kontekst w repozytorium, reguły dla agentów, bramki jakości w CI.",
-        "outcome": "Zespół pisze kod z agentami szybciej, a testy i review w CI decydują, co trafia na produkcję."
-      }
-    ],
+    "sentence": "Pomogę z backendem w Laravelu albo z wdrożeniem pracy z agentami AI w zespole, a odpisuję zwykle w ciągu dnia.",
     "cta": {
       "label": "Napisz, nad czym pracujesz",
       "href": "/contact"
     }
   },
+  "recommendation": {
+    "quote": "",
+    "author": "",
+    "role": "",
+    "url": ""
+  },
   "contact": {
-    "index": "04 / Kontakt",
+    "index": "Kontakt",
     "title": "Porozmawiajmy",
-    "subtitle": "Zainteresowany współpracą lub rozmową o backendzie w PHP i Laravelu? Napisz — zwykle odpisuję w ciągu dnia.",
+    "subtitle": "Napisz w sprawie oferty pracy albo projektu w PHP i Laravelu. Zwykle odpisuję w ciągu dnia.",
+    "brief": {
+      "title": "Co warto podać w pierwszej wiadomości",
+      "items": [
+        "Cel: co ma powstać lub zmienić się w projekcie",
+        "Termin: kiedy ma być gotowe albo od kiedy zaczynamy",
+        "Budżet orientacyjny: widełki wystarczą",
+        "Obecny stack: język, framework i miejsce, gdzie to działa"
+      ]
+    },
     "methods": [
       {
         "type": "linkedin",
@@ -612,12 +585,6 @@
     ]
   },
   "footer": {
-    "servicesTitle": "Specjalizacja",
-    "services": [
-      "Produkcyjny backend w PHP (Laravel)",
-      "API, integracje zewnętrzne i hosting projektów"
-    ],
-    "mediaTitle": "Profile",
     "social": [
       {
         "name": "LinkedIn",

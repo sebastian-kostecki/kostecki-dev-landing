@@ -26,7 +26,7 @@ Ustalone 4 grudnia 2026: strona jest przede wszystkim dla rekrutera. Te wybory m
 | Temat | Decyzja |
 | --- | --- |
 | Główny odbiorca | Rekruter; klient dostaje krótką furtkę do kontaktu |
-| Tytuł roli | „PHP / Laravel Developer” z hasłem „backends that run in production” na stronie, GitHubie i w CV; na LinkedInie sam tytuł |
+| Tytuł roli | ~~„PHP / Laravel Developer”~~ Rewizja 16.12.2026: „Backend Developer (PHP / Laravel)” zostaje, z hasłem „backends that run in production” na stronie, GitHubie i w CV; na LinkedInie sam tytuł |
 | Nagłówki | Monospace zostaje |
 | Zdjęcie | Czerwona nakładka zostaje; zdjęcie przechodzi do hero |
 | Logo | Własny znak zamiast `</>` |
@@ -118,8 +118,8 @@ Zacznij od szybkich poprawek — to jeden wieczór pracy i usuwa większość rz
 ### Szybkie (ok. 1 wieczór)
 
 - [ ] Tło przycisków #D62F3D zamiast #E63946 (kontrast 4,85:1)
-- [ ] „PHP / Laravel Developer” w hero, meta, OG image i stopce; hasło „backends that run in production” zostaje; na karcie PanelAlpha stanowisko z umowy
-- [ ] LinkedIn: nagłówek „PHP / Laravel Developer”; GitHub: „PHP / Laravel Developer. Backends that run in production.”
+- [ ] „Backend Developer (PHP / Laravel)” w hero, meta, OG image i stopce (już jest); hasło „backends that run in production” zostaje; na karcie PanelAlpha stanowisko z umowy
+- [ ] LinkedIn: nagłówek „Backend Developer (PHP / Laravel)”; GitHub: rola „Backend Developer (PHP / Laravel)” z hasłem „backends that run in production”
 - [ ] Daty na stronie głównej: „11.2022 – obecnie” przy PanelAlpha, „07–11.2022” przy ModulesGarden
 - [ ] Przycisk „CV (PDF)” w hero obok „Let's talk”, plik EN lub PL zależnie od języka strony
 - [ ] Kontener sekcji na stronie głównej wyrównany do headera (różnica 32 px)

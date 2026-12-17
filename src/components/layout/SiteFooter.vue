@@ -1,18 +1,24 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
+import BrandMark from '@/components/ui/BrandMark.vue'
 import { useContent } from '@/composables/useContent'
+import { useLocalePaths } from '@/router/localized'
 import { SITE_REPO_URL } from '@/seo/page-meta'
 
 const content = useContent()
+const { href } = useLocalePaths()
 const year = new Date().getFullYear()
 </script>
 
 <template>
   <footer class="w-full bg-background print:hidden">
-    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="site-container py-12">
       <div class="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p class="font-mono text-sm font-semibold text-foreground">{{ content.ui.brandName }}</p>
+          <p class="flex items-center gap-3 font-mono text-sm font-semibold text-foreground">
+            <BrandMark />
+            {{ content.ui.brandName }}
+          </p>
           <p class="mt-2 max-w-xs text-sm text-muted-foreground">{{ content.ui.footerTagline }}</p>
         </div>
 
@@ -20,8 +26,8 @@ const year = new Date().getFullYear()
           <RouterLink
             v-for="link in content.nav"
             :key="link.to"
-            :to="link.to"
-            class="font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
+            :to="href(link.to)"
+            class="inline-flex min-h-6 items-center font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
           >
             {{ link.label }}
           </RouterLink>
@@ -47,13 +53,11 @@ const year = new Date().getFullYear()
           © {{ year }} — {{ content.footer.copyright }}
         </p>
         <p class="font-mono text-xs text-muted-foreground">
-          {{ content.ui.footerStack }}
-          <span aria-hidden="true" class="mx-2 text-primary">/</span>
           <a
             :href="SITE_REPO_URL"
             target="_blank"
             rel="noopener noreferrer"
-            class="transition-colors hover:text-primary"
+            class="inline-flex min-h-6 items-center transition-colors hover:text-primary"
           >
             {{ content.ui.siteSource }}
           </a>

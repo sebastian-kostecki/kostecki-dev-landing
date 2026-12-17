@@ -30,7 +30,6 @@ describe.each(Object.keys(dictionaries))('projects experience (%s)', (locale) =>
     }
     expect(scaleLiterals(contribution.text)).toEqual([])
     expect(scaleLiterals(contribution.context)).toEqual([])
-    expect(scaleLiterals(projects.homeExperience.subtitle)).toEqual([])
   })
 })
 

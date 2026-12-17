@@ -7,13 +7,14 @@
   --color-card-foreground: #ffffff;
   --color-primary: #e63946;
   --color-primary-foreground: #ffffff;
+  /* Button background: white text on it must reach 4.5:1 (4.85:1 rest, 5.84:1 hover). */
+  --color-primary-strong: #d62f3d;
+  --color-primary-strong-hover: #c02834;
   --color-primary-glow: #ff6b75;
   --color-secondary: #1a1a1e;
   --color-secondary-foreground: #ffffff;
   --color-muted: #1a1a1e;
   --color-muted-foreground: #a1a1aa;
-  --color-accent: #e63946;
-  --color-accent-hover: #ff4d5a;
   --color-border: rgb(255 255 255 / 0.1);
   --color-bg: #0c0c0e;
   --font-sans: 'Work Sans Variable', 'Work Sans', ui-sans-serif, system-ui, sans-serif;
@@ -66,40 +67,20 @@
     background:
       radial-gradient(
         ellipse 70% 55% at 15% -10%,
-        color-mix(in oklab, var(--color-primary) 30%, transparent),
+        color-mix(in oklab, var(--color-primary) 10%, transparent),
         transparent 70%
       ),
       radial-gradient(
         ellipse 60% 50% at 90% 10%,
-        color-mix(in oklab, var(--color-primary-glow) 16%, transparent),
+        color-mix(in oklab, var(--color-primary-glow) 5%, transparent),
         transparent 70%
       );
   }
 
-  .grid-lines {
-    background-image:
-      linear-gradient(
-        to right,
-        color-mix(in oklab, var(--color-foreground) 5%, transparent) 1px,
-        transparent 1px
-      ),
-      linear-gradient(
-        to bottom,
-        color-mix(in oklab, var(--color-foreground) 5%, transparent) 1px,
-        transparent 1px
-      );
-    background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black, transparent 85%);
-  }
-
+  /* Flat card: the card color and a border, nothing else. */
   .panel {
-    background: linear-gradient(
-      160deg,
-      color-mix(in oklab, var(--color-card) 92%, var(--color-primary) 8%),
-      var(--color-card)
-    );
+    background: var(--color-card);
     border: 1px solid var(--color-border);
-    box-shadow: inset 0 1px 0 0 color-mix(in oklab, var(--color-foreground) 6%, transparent);
   }
 
   .panel-hover {
@@ -115,27 +96,54 @@
     transform: translateY(-2px);
   }
 
-  .text-gradient {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-glow));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  /* One horizontal container for header, sections and footer. Padding lives here, not on <section>. */
+  .site-container {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
   }
 
-  .rule-accent {
-    background: linear-gradient(
-      to right,
-      color-mix(in oklab, var(--color-primary) 70%, transparent),
-      transparent
-    );
+  /* Small mono label (section labels, card eyebrows): neutral grey, red is kept for highlights. */
+  .eyebrow {
+    @apply font-mono text-xs tracking-[0.1em] text-muted-foreground uppercase;
   }
 
-  .container {
-    @apply mx-auto w-full max-w-6xl;
+  /* Text link with a 24 px minimum hit area: white with a faint underline, red only on hover. */
+  .link-inline {
+    @apply inline-flex min-h-6 items-center gap-1.5 font-mono text-xs font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:text-primary-glow hover:decoration-primary-glow;
+  }
+
+  /* Tags as plain mono text separated by a dot. No frames, no fill. */
+  .tag-list {
+    @apply flex flex-wrap gap-y-1 font-mono text-xs text-muted-foreground;
+  }
+
+  .tag-list > li:not(:last-child)::after {
+    content: '·';
+    margin-inline: 0.5rem;
+  }
+
+  /* A last card without a pair stretches over the whole row at the given breakpoint. */
+  @media (min-width: 40rem) {
+    .fill-last-2-sm > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .fill-last-3-lg > :last-child:nth-child(3n) {
+      grid-column: auto;
+    }
+
+    .fill-last-3-lg > :last-child:nth-child(3n + 1) {
+      grid-column: 1 / -1;
+    }
+
+    .fill-last-3-lg > :last-child:nth-child(3n + 2) {
+      grid-column: span 2;
+    }
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3 font-mono text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-primary-strong px-6 py-3 font-mono text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-strong-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background;
   }
 
   .btn-secondary {
@@ -146,7 +154,7 @@
     @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-primary focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:font-semibold focus:text-primary-foreground;
   }
 
-  /* Photo treated in the site palette: black to red duotone with faint scanlines. */
+  /* Photo treated in the site palette: grayscale under a red tint. */
   .duotone-img {
     filter: grayscale(1) contrast(1.15) brightness(0.95);
   }
@@ -157,48 +165,12 @@
     opacity: 0.55;
   }
 
-  .duotone-scan {
-    background-image: repeating-linear-gradient(
-      to bottom,
-      color-mix(in oklab, var(--color-foreground) 4%, transparent) 0 1px,
-      transparent 1px 3px
-    );
-  }
-
-  .corner-frame {
-    position: relative;
-  }
-
-  .corner-frame::before,
-  .corner-frame::after {
-    content: '';
-    position: absolute;
-    width: 1.25rem;
-    height: 1.25rem;
-    border: 1px solid var(--color-primary);
-    pointer-events: none;
-  }
-
-  .corner-frame::before {
-    top: -0.75rem;
-    left: -0.75rem;
-    border-right: 0;
-    border-bottom: 0;
-  }
-
-  .corner-frame::after {
-    right: -0.75rem;
-    bottom: -0.75rem;
-    border-top: 0;
-    border-left: 0;
-  }
-
   .cv-section {
     @apply mt-8 border-t border-border pt-6 first-of-type:border-t-0;
   }
 
   .cv-heading {
-    @apply mb-4 font-mono text-xs font-semibold tracking-[0.25em] text-primary uppercase;
+    @apply mb-4 font-mono text-xs font-semibold tracking-[0.1em] text-primary uppercase;
   }
 }
 

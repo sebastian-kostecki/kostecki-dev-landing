@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import pl from '@/content/pl.json'
+import en from '@/content/en.json'
 import { employer } from '@/content/career'
 import { scaleLiterals } from '@/content/content-rules'
 import { SITE_URL } from '@/seo/page-meta'
@@ -43,5 +44,22 @@ describe('buildJsonLd', () => {
   it('has no scale literals outside URLs', () => {
     const text = JSON.stringify(buildJsonLd(content)).replace(/https?:\/\/[^\s"]+/g, ' ')
     expect(scaleLiterals(text)).toEqual([])
+  })
+})
+
+describe('buildJsonLd from the page dictionary', () => {
+  const english = en as unknown as SiteContent
+  const enGraph = (buildJsonLd(english) as { '@graph': Record<string, unknown>[] })['@graph']
+  const enPerson = enGraph.find((node) => node['@type'] === 'Person')!
+
+  it('takes the role and skills from the English dictionary', () => {
+    expect(enPerson.jobTitle).toBe(english.hero.label)
+    expect(enPerson.knowsAbout).toEqual(english.skills.core.map((skill) => skill.name))
+  })
+
+  it('points the English person at /en/ and keeps one @id for both languages', () => {
+    expect(enPerson.url).toBe(`${SITE_URL}/en/`)
+    expect(enPerson['@id']).toBe(person['@id'])
+    expect(person.url).toBe(`${SITE_URL}/`)
   })
 })

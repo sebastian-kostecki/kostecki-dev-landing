@@ -1,27 +1,24 @@
 import { ref } from 'vue'
+import type { Router } from 'vue-router'
 
 export type Locale = 'pl' | 'en'
 
-const STORAGE_KEY = 'kostecki-locale'
-
-function detectInitial(): Locale {
-  if (typeof window === 'undefined') return 'pl'
-  const stored = window.localStorage.getItem(STORAGE_KEY)
-  if (stored === 'pl' || stored === 'en') return stored
-  const browser = window.navigator.language?.toLowerCase() ?? ''
-  return browser.startsWith('en') ? 'en' : 'pl'
-}
-
-// Module-level singleton so every component shares the same locale state.
-const locale = ref<Locale>(detectInitial())
+// Module-level singleton so every component shares the same locale state. The address is the
+// only source of the language: nothing is read from localStorage or the browser language.
+const locale = ref<Locale>('pl')
 
 export function useLocale() {
-  function setLocale(next: Locale) {
-    locale.value = next
-    if (typeof window !== 'undefined') {
-      window.localStorage.setItem(STORAGE_KEY, next)
-      document.documentElement.lang = next
-    }
-  }
-  return { locale, setLocale }
+  return { locale }
+}
+
+/** Sets the language of the page that is about to render, from `route.meta.locale`. */
+export function setLocaleFromRoute(route: { meta: { locale?: Locale; [key: string]: unknown } }) {
+  locale.value = route.meta.locale ?? 'pl'
+}
+
+/** Sets the language before each navigation resolves, so the view renders with the right dictionary. */
+export function installLocaleGuard(router: Router) {
+  router.beforeEach((to) => {
+    setLocaleFromRoute(to)
+  })
 }

@@ -1,14 +1,15 @@
 <script setup lang="ts">
-import { ArrowUpRight } from '@lucide/vue'
+import { ArrowRight, ArrowUpRight } from '@lucide/vue'
 import { computed } from 'vue'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import { useContent } from '@/composables/useContent'
 import { useLocale } from '@/composables/useLocale'
-import { archiveFolderLabel } from '@/content/archive-proof'
+import { useLocalePaths } from '@/router/localized'
 import archive from '@/generated/archive.json'
 
 const content = useContent()
 const { locale } = useLocale()
+const { path } = useLocalePaths()
 
 const archiveTotal = computed(() =>
   new Intl.NumberFormat(locale.value === 'pl' ? 'pl-PL' : 'en-US').format(archive.total),
@@ -28,25 +29,21 @@ function stepIndex(index: number) {
 </script>
 
 <template>
-  <section class="px-4 py-24 sm:px-6 lg:px-8" aria-labelledby="ai-workflow-heading">
-    <div class="mx-auto max-w-6xl">
+  <section class="py-24" aria-labelledby="ai-workflow-heading">
+    <div class="site-container">
       <SectionHeading
         heading-id="ai-workflow-heading"
-        :index="content.aiWorkflow.index"
         :title="content.aiWorkflow.title"
         :subtitle="content.aiWorkflow.subtitle"
       />
 
       <article class="panel mb-12 rounded-md p-6 sm:p-8">
-        <p class="font-mono text-xs tracking-[0.25em] text-primary uppercase">
-          {{ content.aiWorkflow.example.eyebrow }}
-        </p>
-        <h3 class="mt-3 font-mono text-xl font-semibold text-card-foreground">
+        <h3 class="font-mono text-xl font-semibold text-card-foreground">
           {{ content.aiWorkflow.example.title }}
         </h3>
         <dl class="mt-6 grid gap-5 md:grid-cols-3">
           <div v-for="row in content.aiWorkflow.example.rows" :key="row.label">
-            <dt class="font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase">
+            <dt class="eyebrow text-muted-foreground">
               {{ row.label }}
             </dt>
             <dd class="mt-2 text-sm leading-relaxed text-foreground">{{ row.value }}</dd>
@@ -59,7 +56,7 @@ function stepIndex(index: number) {
             :href="link.url"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-primary transition-colors hover:text-primary-glow"
+            class="link-inline"
           >
             {{ link.title }}
             <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
@@ -68,30 +65,7 @@ function stepIndex(index: number) {
       </article>
 
       <div class="mb-12">
-        <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-          {{ content.aiWorkflow.proof.lead }}
-        </p>
-
-        <ul class="mt-6 grid gap-4 md:grid-cols-2">
-          <li
-            v-for="item in content.aiWorkflow.proof.items"
-            :key="item.url"
-            class="panel rounded-md p-5"
-          >
-            <a
-              :href="item.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 break-all font-mono text-xs font-medium text-primary transition-colors hover:text-primary-glow"
-            >
-              {{ item.project }} / {{ archiveFolderLabel(item.url) }}
-              <ArrowUpRight class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            </a>
-            <p class="mt-3 text-sm leading-relaxed text-muted-foreground">{{ item.shows }}</p>
-          </li>
-        </ul>
-
-        <div class="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-2">
           <span class="font-mono text-4xl font-semibold text-foreground">{{ archiveTotal }}</span>
           <span class="text-sm text-muted-foreground">
             {{ content.aiWorkflow.proof.counterLabel }}
@@ -102,7 +76,7 @@ function stepIndex(index: number) {
             :href="link.url"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-primary transition-colors hover:text-primary-glow"
+            class="link-inline"
           >
             {{ link.title }}
             <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
@@ -110,33 +84,38 @@ function stepIndex(index: number) {
         </div>
       </div>
 
-      <ol class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <ol class="divide-y divide-border border-y border-border">
         <li
           v-for="(step, i) in content.aiWorkflow.steps"
           :key="step.title"
-          class="panel flex flex-col rounded-md p-5"
+          class="grid gap-x-6 gap-y-2 py-5 md:grid-cols-[3rem_15rem_1fr]"
         >
-          <span class="font-mono text-xs tracking-[0.2em] text-primary">{{ stepIndex(i) }}</span>
-          <h3 class="mt-3 font-mono text-base font-semibold text-card-foreground">
+          <span class="eyebrow">{{ stepIndex(i) }}</span>
+          <h3 class="font-mono text-base font-semibold text-foreground">
             {{ step.title }}
           </h3>
-          <p class="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{{ step.body }}</p>
-          <a
-            v-if="step.link"
-            :href="step.link.url"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-primary transition-colors hover:text-primary-glow"
-          >
-            {{ step.link.title }}
-            <ArrowUpRight class="h-3.5 w-3.5" />
-          </a>
+          <div>
+            <p class="text-sm leading-relaxed text-muted-foreground">{{ step.body }}</p>
+            <a
+              v-if="step.link"
+              :href="step.link.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-3 link-inline"
+            >
+              {{ step.link.title }}
+              <ArrowUpRight class="h-3.5 w-3.5" />
+            </a>
+          </div>
         </li>
       </ol>
 
-      <p class="mt-8 max-w-3xl font-mono text-sm leading-relaxed text-foreground">
-        {{ content.aiWorkflow.closing }}
-      </p>
+      <div class="mt-8">
+        <RouterLink :to="path('workflow')" class="link-inline">
+          {{ content.aiWorkflow.moreLink }}
+          <ArrowRight class="h-3.5 w-3.5" aria-hidden="true" />
+        </RouterLink>
+      </div>
     </div>
   </section>
 </template>

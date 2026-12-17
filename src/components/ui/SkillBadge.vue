@@ -5,24 +5,24 @@ defineProps<{
   name: string
   icon?: string
   image?: string
-  level?: string
   usedIn?: string
 }>()
 </script>
 
 <template>
-  <div class="panel panel-hover group flex items-center gap-3 rounded-md px-4 py-3">
+  <li class="flex items-start gap-4 py-4">
     <span
       v-if="icon || image"
-      class="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-primary/25 bg-primary/10 text-primary"
+      class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center text-foreground"
     >
-      <Icon v-if="icon" :icon="icon" class="h-4 w-4" />
-      <img v-else-if="image" :src="image" :alt="name" class="h-4 w-4 object-contain" />
+      <Icon v-if="icon" :icon="icon" class="h-5 w-5" />
+      <img v-else-if="image" :src="image" :alt="name" class="h-5 w-5 object-contain" />
     </span>
-    <div class="min-w-0">
-      <p class="truncate font-mono text-sm font-medium text-card-foreground">{{ name }}</p>
-      <p v-if="level" class="truncate text-xs text-muted-foreground">{{ level }}</p>
-      <p v-if="usedIn" class="mt-1.5 text-xs leading-snug text-foreground/70">{{ usedIn }}</p>
+    <div class="min-w-0 flex-1 sm:grid sm:grid-cols-[10rem_1fr] sm:gap-4">
+      <p class="font-mono text-sm font-medium text-foreground">{{ name }}</p>
+      <p v-if="usedIn" class="mt-1 text-sm leading-snug text-muted-foreground sm:mt-0">
+        {{ usedIn }}
+      </p>
     </div>
-  </div>
+  </li>
 </template>

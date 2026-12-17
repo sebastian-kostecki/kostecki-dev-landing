@@ -17,9 +17,13 @@
       "title": "Skills — Sebastian Kostecki",
       "description": "PHP, Laravel, PostgreSQL, MySQL, TypeScript, Docker and Vue.js, plus hosting integrations, testing, CI and self-hosted infrastructure."
     },
+    "workflow": {
+      "title": "AI agent workflow — Sebastian Kostecki",
+      "description": "Selected changes from my public repositories, each with its documentation folder, plus a counter of the whole archive of work with AI agents."
+    },
     "contact": {
       "title": "Contact — Sebastian Kostecki",
-      "description": "Interested in working together or chatting about PHP and Laravel backends? Reach out on LinkedIn, GitHub or by e-mail."
+      "description": "Get in touch about a job or a PHP and Laravel project: e-mail, LinkedIn, GitHub."
     },
     "notFound": {
       "title": "Not found — kostecki.dev",
@@ -33,12 +37,9 @@
   "ui": {
     "skipToContent": "Skip to content",
     "languageLabel": "Language",
-    "downloadCv": "CV",
-    "expand": "Expand",
-    "collapse": "Collapse",
+    "downloadCv": "CV (PDF)",
     "homeLabel": "Home",
     "navLabel": "Main navigation",
-    "projectCardLabel": "Side project",
     "wipBadge": "WIP",
     "projectScreenshotAlt": "Screenshot of project",
     "openMenu": "Open menu",
@@ -50,42 +51,35 @@
     "notFoundTitle": "Page not found",
     "notFoundBody": "The page you're looking for doesn't exist or has been moved.",
     "brandName": "kostecki.dev",
-    "footerTagline": "PHP & Laravel backend developer — APIs, integrations and infrastructure automation.",
-    "footerStack": "Laravel · PHP · Docker",
+    "footerTagline": "Backend Developer (PHP / Laravel), Lublin.",
     "siteSource": "Source",
-    "featuredProjectLabel": "Personal project in production",
-    "provesLabel": "Proves",
-    "photoPlaceholder": "Photo",
-    "photoAlt": "Sebastian Kostecki"
+    "photoAlt": "Sebastian Kostecki",
+    "contactCta": "Let's talk"
   },
   "nav": [
     {
       "to": "/",
-      "label": "Home",
-      "index": "01"
+      "label": "Home"
     },
     {
       "to": "/projects",
-      "label": "Projects",
-      "index": "02"
+      "label": "Projects"
     },
     {
       "to": "/skills",
-      "label": "Skills",
-      "index": "03"
+      "label": "Skills"
     },
     {
       "to": "/contact",
-      "label": "Contact",
-      "index": "04"
+      "label": "Contact"
     }
   ],
   "hero": {
-    "label": "Backend Developer / PHP · Laravel",
+    "label": "Backend Developer (PHP / Laravel)",
     "name": "Sebastian Kostecki",
-    "valueProp": "PHP and Laravel backends",
-    "valuePropAccent": "that run in production.",
-    "subtitle": "Hosting control panel integrations, WHMCS modules, features from the data model to logic running for customers. I write code with AI agents, in a process with tests and review that leaves public evidence.",
+    "valueProp": "Backends in",
+    "valuePropAccent": "PHP and Laravel.",
+    "subtitle": "I build APIs and hosting control panel integrations, and I'm responsible for the frontend in Vue 3 and TypeScript. I write code with AI agents, with tests and review.",
     "ctaPrimary": {
       "label": "Let's talk",
       "href": "/contact"
@@ -103,16 +97,20 @@
         "value": "{years:modulesGarden} commercially: ModulesGarden, then PanelAlpha"
       },
       {
+        "label": "Location",
+        "value": "Lublin, Poland · remote / hybrid"
+      },
+      {
         "label": "Stack",
-        "value": "PHP 8.5 · Laravel 13 · PostgreSQL / MySQL · Vue / React · Docker"
+        "value": "PHP 8.5 · Laravel 13 · PostgreSQL / MySQL · Vue / React · TypeScript · Docker"
       },
       {
         "label": "In production",
-        "value": "PanelAlpha and 3 products of my own on my own VPS"
+        "value": "PanelAlpha and 3 of my products on my own VPS"
       },
       {
         "label": "AI workflow",
-        "value": "Claude Code and MCP, a process with tests and review"
+        "value": "Claude Code, MCP (Laravel Boost), Pest and Playwright tests in CI"
       },
       {
         "label": "Contact",
@@ -123,10 +121,9 @@
   },
   "cv": {
     "href": "",
+    "pdf": "/cv/sebastian-kostecki-en.pdf",
     "title": "CV",
-    "intro": "A print-ready version of this site, built from the same data as every other page.",
     "print": "Save as PDF",
-    "printHint": "Opens the print dialog; choose “Save as PDF”.",
     "summaryTitle": "Profile",
     "experienceTitle": "Experience",
     "productsTitle": "Products of my own in production",
@@ -134,21 +131,18 @@
     "generated": "Generated from kostecki.dev"
   },
   "about": {
-    "index": "01 / About",
-    "title": "Who I am",
+    "title": "About me",
     "paragraphs": [
-      "For {years:modulesGarden} I've been building PHP backends, mostly in Laravel. I work on PanelAlpha, a platform for hosting projects on your own servers, from WordPress to any app from Git. I'm closest to hosting control panel integrations (cPanel, Plesk, DirectAdmin), and I also contribute to the open-source PanelAlpha Engine. I've always wanted to program and build things of my own: I like technology and solving problems.",
-      "I like owning a feature from the data model through to working business logic. When needed, I do frontend work too: lately I've been migrating the PanelAlpha interface to Vue 3 and TypeScript. In working with others I value directness. I take responsibility for a task and see it through to the end; I work on a live product, so I care about code that actually works for customers.",
-      "After hours I build three products of my own that run in production, Domowy Skarbnik, Root Keeper and Menu Maker, on my own VPS behind Traefik. I keep learning to work with AI: I read, test tools and take part in courses (10xDevs among them). I write code with AI agents in a process with tests and review — I'm the one accountable for what reaches production.",
-      "I live in Lublin. Outside of code — family, walks and the mountains, working outdoors, and a good book."
+      "For {years:modulesGarden} I've been building PHP backends, mostly in Laravel. I work on PanelAlpha, a platform for hosting WordPress and apps from Git. I build integrations with hosting control panels (cPanel, Plesk, DirectAdmin) and write code for the open-source PanelAlpha Engine.",
+      "I take a feature from the data model through the API to the interface. On the PanelAlpha frontend I'm migrating the interface to Vue 3 and TypeScript.",
+      "After hours I build three apps of my own: Domowy Skarbnik, Root Keeper and Menu Maker. They run on my VPS behind Traefik. I learn to work with AI agents in courses (10xDevs, AI Devs before that) and on these very projects.",
+      "I live in Lublin. I spend my free time outdoors with my family, preferably in the countryside, and with a book."
     ]
   },
   "aiWorkflow": {
-    "index": "AI / Workflow",
     "title": "Working with AI agents",
-    "subtitle": "Agents (Claude Code, Claude Design) write a large share of my code, but I own what reaches production. I am refining the process in the 10xDevs course, and its traces are in my public repositories.",
+    "subtitle": "Agents (Claude Code, Claude Design) write a large share of my code. I set the context and the plan, read the diff and decide what reaches production. The documentation of my changes lives in public repositories.",
     "example": {
-      "eyebrow": "One change, from plan to production",
       "title": "Root Keeper: production data safety",
       "rows": [
         {
@@ -158,10 +152,6 @@
         {
           "label": "What was built",
           "value": "Deploys now refuse to start without the required secrets and back up the database before migrating. Archives are AES-256 encrypted, the alert mail arrives, and a restore was drilled and written up in a runbook."
-        },
-        {
-          "label": "Time",
-          "value": "From plan to the first protected deploy: about 9 hours, on the same day."
         }
       ],
       "url": "https://github.com/sebastian-kostecki/root-keeper/tree/main/context/archive/2026-09-22-production-data-safety",
@@ -170,6 +160,7 @@
       "prLabel": "Pull request"
     },
     "proof": {
+      "title": "Change archive",
       "lead": "Every change leaves a documentation folder in the repository. A few that show how it works:",
       "items": [
         {
@@ -180,7 +171,7 @@
         {
           "project": "Root Keeper",
           "url": "https://github.com/sebastian-kostecki/root-keeper/tree/main/context/archive/2026-10-01-restore-from-backup",
-          "shows": "Restoring from a backup as a flow tested in CI, not a script in a drawer."
+          "shows": "Restoring from a backup as a flow tested in CI."
         },
         {
           "project": "Root Keeper",
@@ -190,12 +181,12 @@
         {
           "project": "Root Keeper",
           "url": "https://github.com/sebastian-kostecki/root-keeper/tree/main/context/archive/2026-10-22-e2e-in-ci",
-          "shows": "Playwright wired into the pipeline on every PR, not run by hand."
+          "shows": "Playwright wired into the pipeline on every PR."
         },
         {
           "project": "Domowy Skarbnik",
           "url": "https://github.com/sebastian-kostecki/household-treasurer/tree/main/context/archive/2026-11-04-import-category-suggestions",
-          "shows": "Category suggestions on import as domain logic (model, ADR, tests), not just UI."
+          "shows": "Category suggestions on import as domain logic (model, ADR, tests)."
         }
       ],
       "counterLabel": "Archived changes across three public repositories",
@@ -241,70 +232,59 @@
       },
       {
         "title": "Quality gates",
-        "body": "Lint, Larastan level 7, Pest tests and Playwright e2e in CI. A red test is a signal, not an obstacle to work around.",
+        "body": "Lint, Larastan level 7, Pest tests and Playwright e2e in CI.",
         "link": {
           "title": "CI workflows",
           "url": "https://github.com/sebastian-kostecki/root-keeper/tree/main/.github/workflows"
         }
       }
     ],
-    "closing": "The agent speeds up writing. Context, tests and review decide what stays."
+    "moreLink": "See the full change archive"
   },
   "skills": {
-    "index": "03 / Skills",
     "title": "Skills & Tools",
-    "subtitle": "The stack I use to build and maintain production backends — plus supporting competencies from commercial work.",
     "coreTitle": "Core stack",
-    "coreDescription": "The stack I use to build and maintain production backends — and frontend when a feature requires it.",
     "competenciesLabel": "Competencies",
     "core": [
       {
         "name": "PHP",
         "icon": "simple-icons:php",
-        "level": "Core language",
-        "usedIn": "PanelAlpha, WHMCS modules, Root Keeper, Domowy Skarbnik"
+        "usedIn": "PanelAlpha, WHMCS modules, Root Keeper, Domowy Skarbnik, Menu Maker"
       },
       {
         "name": "Laravel",
         "icon": "simple-icons:laravel",
-        "level": "Production backends",
         "usedIn": "PanelAlpha, Root Keeper, Domowy Skarbnik, Menu Maker"
       },
       {
         "name": "PostgreSQL",
         "icon": "simple-icons:postgresql",
-        "level": "Own products",
-        "usedIn": "Root Keeper, Domowy Skarbnik"
+        "usedIn": "Root Keeper, Domowy Skarbnik, Menu Maker"
       },
       {
         "name": "MySQL",
         "icon": "simple-icons:mysql",
-        "level": "Commercial product",
         "usedIn": "PanelAlpha"
       },
       {
         "name": "TypeScript",
         "icon": "simple-icons:typescript",
-        "level": "Vue and React",
-        "usedIn": "Root Keeper (React), Domowy Skarbnik (Vue), this site"
+        "usedIn": "PanelAlpha (Vue), Root Keeper (React), Domowy Skarbnik (Vue), this site"
       },
       {
         "name": "Docker",
         "icon": "simple-icons:docker",
-        "level": "Environments",
         "usedIn": "PanelAlpha Engine, deploys on my own VPS"
       },
       {
         "name": "Vue.js",
         "icon": "simple-icons:vuedotjs",
-        "level": "Feature frontends",
-        "usedIn": "PanelAlpha, Domowy Skarbnik, this site"
+        "usedIn": "PanelAlpha, Domowy Skarbnik, Menu Maker, this site"
       }
     ],
     "categories": [
       {
         "name": "Infrastructure integrations",
-        "description": "I integrate hosting panels, DNS services, SSL automation, and e-mail infrastructure.",
         "tags": [
           "cPanel",
           "Plesk",
@@ -321,17 +301,15 @@
       },
       {
         "name": "WordPress",
-        "description": "I handle WordPress sites — WP Cloud, backups, themes, and plugins.",
-        "tags": ["WordPress", "WP Cloud", "Backups", "Themes", "Plugins"]
+        "tags": ["WP Cloud", "Backups", "Themes", "Plugins"]
       },
       {
         "name": "Billing",
-        "description": "I build modules that extend billing, automation, and operational workflows in WHMCS, including Stripe.",
         "tags": ["WHMCS", "Stripe"]
       },
       {
-        "name": "Supporting frontend",
-        "description": "I implement UI work in Vue 3 and TypeScript when a feature spans both backend and frontend changes.",
+        "name": "Frontend",
+        "description": "At PanelAlpha I'm also responsible for the frontend in Vue 3 and TypeScript, including the migration from Vue 2.",
         "tags": [
           "Vue.js",
           "React",
@@ -344,7 +322,6 @@
       },
       {
         "name": "Quality and testing",
-        "description": "I write tests and keep them enforced in CI, from feature tests to browser e2e.",
         "tags": ["Pest", "PHPUnit", "Larastan / PHPStan", "Playwright", "GitHub Actions"]
       },
       {
@@ -361,28 +338,23 @@
   },
   "projects": {
     "homeExperience": {
-      "index": "02 / Experience",
-      "title": "Experience",
-      "subtitle": "The scope of my work on PanelAlpha, including contributions to the open-source PanelAlpha Engine, and WHMCS modules for ModulesGarden."
+      "title": "Experience"
     },
-    "index": "01 / Projects",
     "title": "Selected projects",
-    "subtitle": "Products and tools I have developed commercially, supported by selected personal projects.",
     "featured": {
-      "eyebrow": "Flagship commercial project",
       "title": "PanelAlpha",
       "context": {
-        "role": "Full-stack Developer",
-        "period": "{years:panelAlpha}"
+        "role": "Backend Developer",
+        "period": "{from:panelAlpha}"
       },
-      "description": "A platform for hosting and managing projects on your own servers, from WordPress to any app from Git.",
+      "description": "A platform for hosting and managing projects on your own servers, from WordPress to apps from Git.",
       "contributionTitle": "My contribution",
       "responsibilities": [
         "Laravel backend and platform API development",
         "Integrations with hosting panels (cPanel, Plesk, DirectAdmin), WP Cloud and DNS (PowerDNS, Cloudflare, Bunny DNS), plus email, SSL, backup, and storage services",
-        "Hosting projects from Git and WordPress: instance lifecycle",
-        "WHMCS integration and related billing logic",
-        "Platform frontend in Vue.js: migration to Vue 3 and TypeScript, interface designs in Claude Design"
+        "Instance lifecycle for WordPress and apps from Git",
+        "WHMCS integration and billing logic",
+        "Frontend of the platform and Single Server Edition in Vue 3 and TypeScript, including the migration from Vue 2"
       ],
       "tags": ["PHP", "Laravel", "MySQL", "Vue.js", "TypeScript", "Vuetify", "WHMCS"],
       "link": {
@@ -391,7 +363,7 @@
         "primary": true
       },
       "openSourceContribution": {
-        "text": "Contributions to the open-source PanelAlpha Engine (auto-deploy on git push, file manager, per-domain PHP directives, transfer statistics) and PanelAlpha Single Server Edition: backend and frontend of a hosting panel for your own VPS, built on the Engine API.",
+        "text": "Contributions to the open-source PanelAlpha Engine: auto-deploy on git push, file manager, per-domain PHP directives, transfer statistics. In PanelAlpha Single Server Edition, a hosting panel for your own VPS built on the Engine API, I write the backend and the frontend.",
         "context": "AI agents can operate Engine over MCP.",
         "links": [
           { "title": "PanelAlpha Engine", "url": "https://github.com/panelalpha/panelalpha-engine" },
@@ -400,47 +372,45 @@
       }
     },
     "commercialGroup": {
-      "eyebrow": "Commercial work",
       "title": "WHMCS modules for ModulesGarden",
       "context": {
         "employer": "ModulesGarden",
         "role": "PHP Developer",
         "period": "07–11.2022"
       },
-      "description": "Tools extending billing, automation, and infrastructure workflows in WHMCS.",
-      "authorship": "I independently implemented each module below while working for ModulesGarden.",
-      "compactLabel": "independently implemented WHMCS modules",
+      "description": "WHMCS modules: invoices, refunds, package upgrades and Plesk data.",
+      "authorship": "I wrote each of them myself while working at ModulesGarden.",
       "tags": ["PHP", "HTML", "CSS", "JavaScript", "jQuery", "Smarty", "WHMCS"],
       "items": [
         {
           "title": "Domain Data From Plesk",
-          "description": "Exposes Plesk domain data in workflows handled through WHMCS."
+          "description": "Pulls domain data from Plesk into WHMCS."
         },
         {
           "title": "Invoice Sub Status",
-          "description": "Extends invoice handling with more granular statuses."
+          "description": "Adds detailed statuses to invoices."
         },
         {
           "title": "Automated Refunds",
-          "description": "Automates refund processing in WHMCS."
+          "description": "Automates refunds in WHMCS."
         },
         {
           "title": "Auto Upgrade For Early Payments For WHMCS",
-          "description": "Automates the configured upgrade flow for early payments."
+          "description": "Upgrades a client's package when they pay before the due date."
         },
         {
           "title": "BulkUpdater",
-          "description": "Supports bulk updates of records in WHMCS."
+          "description": "Updates WHMCS records in bulk."
         }
       ]
     },
     "personal": {
-      "index": "02 / Personal projects",
       "title": "Personal projects",
-      "subtitle": "Products I build after hours. Three of them run in production on my own VPS.",
+      "subtitle": "I build them after hours. Three run in production, on my VPS.",
       "items": [
         {
           "title": "Domowy Skarbnik",
+          "nameGloss": "household budget app",
           "subtitle": "A yearly household budget: plan vs actual, liquidity across accounts and term deposits, and CSV/XLSX statement import from mBank and BNP Paribas.",
           "image": "/assets/projects/domowy-skarbnik.webp",
           "imageAlt": "Domowy Skarbnik dashboard with sample data",
@@ -463,7 +433,7 @@
               "url": "https://github.com/sebastian-kostecki/household-treasurer"
             }
           ],
-          "proves": "Laravel 13 + PostgreSQL + Inertia from scratch to production, with ADRs, a changelog and Pest tests in CI."
+          "proves": "Laravel 13, PostgreSQL and Inertia from scratch to production, with ADRs and Pest tests in CI."
         },
         {
           "title": "Root Keeper",
@@ -497,7 +467,7 @@
               "url": "https://github.com/sebastian-kostecki/root-keeper"
             }
           ],
-          "proves": "The same backend with a different frontend (React 19 + TypeScript), CI pipelines: lint, Larastan, Pest, Playwright e2e."
+          "proves": "Laravel with a React 19 and TypeScript frontend, CI with lint, Larastan, Pest and Playwright."
         },
         {
           "title": "Menu Maker",
@@ -507,19 +477,20 @@
           "featured": true,
           "highlights": [
             "A week of meals drawn from your own recipes, with recipe swaps and leftovers for the next day",
-            "Ingredients computed in code and refined by AI in a queue; if AI fails, the computed quantities stay",
+            "Ingredients computed in code and refined by AI in a queue. If AI fails, the computed quantities stay",
             "One PDF with the plan, a consolidated shopping list and optional recipe pages",
-            "Larastan, Pest tests and a Playwright visual gate in CI; deployed to a VPS behind Traefik"
+            "Larastan, Pest tests and a Playwright visual gate in CI, deployed to a VPS behind Traefik"
           ],
           "tags": ["Laravel 13", "PHP 8.5", "PostgreSQL", "Vue 3", "Inertia", "Pest", "Playwright"],
           "links": [
           { "title": "Live app", "url": "https://menu.kostecki.dev", "primary": true },
           { "title": "GitHub", "url": "https://github.com/sebastian-kostecki/menu-maker" }
           ],
-          "proves": "AI in a production flow: scaling in a queue with a code-computed fallback when the model fails, and a Playwright visual gate in CI."
+          "proves": "AI in a queue, with a safe result computed in code when the model fails."
         },
         {
           "title": "Nawigator dnia",
+          "nameGloss": "Windows tray app for a developer's day",
           "subtitle": "A Windows tray app for a developer's working day: GitLab and GitHub assignments, a to-do list and a work-time counter. Read-only, with no tokens stored.",
           "image": null,
           "tags": ["Tauri 2", "Rust", "React 19", "TypeScript", "SQLite", "Windows"],
@@ -533,7 +504,8 @@
         },
         {
           "title": "Rozgadana Jana",
-          "subtitle": "A blog about faith, family, and books — custom WordPress theme in PHP, minimal and content-first.",
+          "nameGloss": "blog about faith, family and books",
+          "subtitle": "A blog about faith, family and books. Custom WordPress theme and plugin in PHP.",
           "image": "/assets/projects/rozgadana-jana.png",
           "tags": ["WordPress", "PHP", "Custom theme", "Custom plugin"],
           "links": [
@@ -560,36 +532,37 @@
       ]
     },
     "homeProducts": {
-      "index": "03 / Own products",
       "title": "Own products in production",
-      "subtitle": "Products I build after hours and run on my own VPS. Full descriptions are on the projects page."
+      "subtitle": "I build them after hours and run them myself. Full descriptions are on the projects page."
     }
   },
   "collaboration": {
-    "index": "04 / Work with me",
     "title": "Work with me",
-    "subtitle": "After hours, I take on projects in two areas.",
-    "services": [
-      {
-        "title": "Laravel backend for your product",
-        "scope": "From the data model to deployment.",
-        "outcome": "You get a backend that runs in production, with tests in CI, documented decisions and a repeatable deploy."
-      },
-      {
-        "title": "AI agents in your team's workflow",
-        "scope": "Context in the repo, rules for agents, quality gates in CI.",
-        "outcome": "Your team ships faster with agents, while tests and review in CI decide what reaches production."
-      }
-    ],
+    "sentence": "I can help with a Laravel backend or with bringing AI agents into your team's work, and I usually reply within a day.",
     "cta": {
       "label": "Tell me what you're building",
       "href": "/contact"
     }
   },
+  "recommendation": {
+    "quote": "",
+    "author": "",
+    "role": "",
+    "url": ""
+  },
   "contact": {
-    "index": "04 / Contact",
+    "index": "Contact",
     "title": "Let's talk",
-    "subtitle": "Interested in working together or chatting about PHP and Laravel backends? Get in touch — I usually reply within a day.",
+    "subtitle": "Write to me about a job offer or a PHP and Laravel project. I usually reply within a day.",
+    "brief": {
+      "title": "What to include in your first message",
+      "items": [
+        "Goal: what should be built or changed",
+        "Timeline: when it should be ready, or when you want to start",
+        "Rough budget: a range is enough",
+        "Current stack: language, framework and where it runs"
+      ]
+    },
     "methods": [
       {
         "type": "linkedin",
@@ -612,12 +585,6 @@
     ]
   },
   "footer": {
-    "servicesTitle": "Specialization",
-    "services": [
-      "Production PHP backends (Laravel)",
-      "APIs, external integrations, and project hosting"
-    ],
-    "mediaTitle": "Profiles",
     "social": [
       {
         "name": "LinkedIn",

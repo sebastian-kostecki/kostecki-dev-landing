@@ -8,4 +8,7 @@ import './assets/main.css'
 
 registerIcons()
 
-createApp(App).use(router).mount('#app')
+// The language comes from the address (a router guard), so mount only after the first
+// navigation has resolved: the app never renders once in the wrong language.
+const app = createApp(App).use(router)
+void router.isReady().then(() => app.mount('#app'))

@@ -1,5 +1,6 @@
 import { employer } from '@/content/career'
-import { SITE_URL } from '@/seo/page-meta'
+import { localizedPath } from '@/router/localized'
+import { canonicalUrl, SITE_URL } from '@/seo/page-meta'
 import type { SiteContent } from '@/types/content'
 
 export function buildJsonLd(content: SiteContent): object {
@@ -17,7 +18,7 @@ export function buildJsonLd(content: SiteContent): object {
         '@id': `${SITE_URL}/#person`,
         name: content.hero.name,
         jobTitle: content.hero.label,
-        url: `${SITE_URL}/`,
+        url: canonicalUrl(localizedPath('home', content.meta.lang)),
         ...(email ? { email: email.href } : {}),
         worksFor: { '@type': 'Organization', name: employer.name, url: employer.url },
         knowsAbout: content.skills.core.map((skill) => skill.name),
