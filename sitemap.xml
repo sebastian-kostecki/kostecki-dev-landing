@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://kostecki.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kostecki.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kostecki.dev/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kostecki.dev/"/>
+  </url>
+  <url>
+    <loc>https://kostecki.dev/projects</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kostecki.dev/projects"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kostecki.dev/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kostecki.dev/projects"/>
+  </url>
+  <url>
+    <loc>https://kostecki.dev/skills</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kostecki.dev/skills"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kostecki.dev/en/skills"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kostecki.dev/skills"/>
+  </url>
+  <url>
+    <loc>https://kostecki.dev/workflow</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kostecki.dev/workflow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kostecki.dev/en/workflow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kostecki.dev/workflow"/>
+  </url>
+  <url>
+    <loc>https://kostecki.dev/contact</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kostecki.dev/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kostecki.dev/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kostecki.dev/contact"/>
+  </url>
+  <url>
+    <loc>https://kostecki.dev/en/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kostecki.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kostecki.dev/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kostecki.dev/"/>
+  </url>
+  <url>
+    <loc>https://kostecki.dev/en/projects</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kostecki.dev/projects"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kostecki.dev/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kostecki.dev/projects"/>
+  </url>
+  <url>
+    <loc>https://kostecki.dev/en/skills</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kostecki.dev/skills"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kostecki.dev/en/skills"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kostecki.dev/skills"/>
+  </url>
+  <url>
+    <loc>https://kostecki.dev/en/workflow</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kostecki.dev/workflow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kostecki.dev/en/workflow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kostecki.dev/workflow"/>
+  </url>
+  <url>
+    <loc>https://kostecki.dev/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kostecki.dev/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kostecki.dev/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kostecki.dev/contact"/>
+  </url>
+</urlset>
